@@ -14,7 +14,7 @@ the part worth reading — what is still risky.
 | [s05](s05.md) | green | browser event log is an exact retelling of the scenario |
 | [s06.5](s06.5.md) | green | RTP computed exactly: 0.46σ from a 500M-round simulation; s03 16 min → 2 min |
 | [s06](s06.md) | green | 50-case corpus, 8 visual baselines, fault injection lands on disjoint gates |
-| s07 | not built | asset generator, validators, spritesheet packer |
+| [s07](s07.md) | green | generated packs replace fixtures; S5/S6 green on real pipeline output |
 | s08 | not built | `slotforge build`, market fan-out, self-healing loop |
 | s09 | not built | 3 briefs × 2 markets, fully autonomous |
 

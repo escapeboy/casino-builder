@@ -4,13 +4,14 @@ import { defineConfig } from 'vite';
 /**
  * The game shell.
  *
- * `publicDir` points at the fixture asset pack, so `fixtures/classic-5x3/*` is
- * served at `/classic-5x3/*`. S7 swaps this for a generated pack by pointing
- * `--pack` at a different directory; nothing in the shell changes.
+ * `publicDir` points at the **generated** asset packs (S7), so
+ * `assets/<gameId>/*` is served at `/<gameId>/*`. The packs are byte-reproducible
+ * output of `pack-cli`, committed so the shell runs without a build step; a
+ * different pack is one `?pack=` away and nothing in the shell changes.
  */
 export default defineConfig({
   root: resolve(import.meta.dirname, 'shell'),
-  publicDir: resolve(import.meta.dirname, 'fixtures'),
+  publicDir: resolve(import.meta.dirname, 'assets'),
   build: {
     outDir: resolve(import.meta.dirname, 'dist-shell'),
     emptyOutDir: true,

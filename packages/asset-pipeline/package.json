@@ -10,7 +10,11 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@slotforge/spec": "workspace:*",
     "zod": "^4.1.12"
+  },
+  "scripts": {
+    "build": "tsup"
   }
 }

@@ -14,6 +14,7 @@ rejected and why, and what it costs.
 | [0007](ADR-0007-pools-store-seeds-and-are-constructed.md) | Pool tickets store seeds, and pools are constructed rather than sampled | S4 |
 | [0008](ADR-0008-strip-order-is-part-of-the-math.md) | Strip order is part of the maths, not a cosmetic detail | S3 |
 | [0009](ADR-0009-rtp-is-computed-not-sampled.md) | RTP is computed, not sampled (supersedes 0006's remedy) | S6.5 |
+| [0010](ADR-0010-asset-scoring-is-honestly-stubbed.md) | Rasteriser choice; asset scoring stubbed and labelled as such | S7 |
 
 ## The three that came from being wrong
 

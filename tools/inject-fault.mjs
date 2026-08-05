@@ -19,15 +19,17 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BACKUP_DIR = join(ROOT, 'tmp', 'fault-backup');
 
 const FAULTS = {
-  /** Repaint one symbol. Changes pixels, changes no number. */
+  /**
+   * Serve the wrong artwork for one symbol. Changes pixels, changes no number.
+   * Since S7 the pack is generated PNGs, so the fault swaps one symbol's bitmap
+   * for another's rather than editing SVG source.
+   */
   texture: {
-    file: 'packages/presentation/fixtures/classic-5x3/sym-h1.svg',
-    describes: 'recolour the PHARAOH symbol',
+    file: 'packages/presentation/assets/classic-5x3/sym-h1.png',
+    donor: 'packages/presentation/assets/classic-5x3/sym-h2.png',
+    binary: true,
+    describes: 'serve the ANUBIS bitmap in place of PHARAOH',
     expect: 'the visual regression gate',
-    apply(text) {
-      if (!text.includes('#e6bd52')) throw new Error('sym-h1.svg no longer has the fill this fault targets');
-      return text.replaceAll('#e6bd52', '#1a7fd4');
-    },
   },
   /** Change one payout. Changes numbers, and therefore every scenario. */
   payout: {
@@ -61,7 +63,16 @@ function apply(name) {
   }
   mkdirSync(BACKUP_DIR, { recursive: true });
   copyFileSync(target, backup);
-  writeFileSync(target, fault.apply(readFileSync(target, 'utf8')));
+  if (fault.binary) {
+    const donor = join(ROOT, fault.donor);
+    if (!existsSync(donor)) throw new Error(`fault "${name}" needs ${fault.donor}, which is missing`);
+    if (readFileSync(donor).equals(readFileSync(target))) {
+      throw new Error(`fault "${name}" is a no-op: ${fault.file} and ${fault.donor} are identical`);
+    }
+    copyFileSync(donor, target);
+  } else {
+    writeFileSync(target, fault.apply(readFileSync(target, 'utf8')));
+  }
 
   process.stdout.write(
     `applied fault "${name}": ${fault.describes}\n  file:   ${fault.file}\n  expect: ${fault.expect} to fail\n`,

@@ -1,0 +1,200 @@
+{
+  "packVersion": "slotforge-pack/1",
+  "gameId": "classic-5x3",
+  "themeId": "sands-of-anubis",
+  "generator": "stub-procedural-svg",
+  "generatorRequiresNetwork": false,
+  "scorer": "threshold-passthrough",
+  "scorerIsRealJudgement": false,
+  "packHash": "38b06fdcc56a7506002e36fa094dad5265c6c0e32665aeb9d8fd9f509ff1dcdb",
+  "sheets": [
+    {
+      "file": "symbols.sheet.json",
+      "width": 1024,
+      "height": 1024,
+      "used": 0.625
+    }
+  ],
+  "slots": [
+    {
+      "id": "background",
+      "kind": "background",
+      "file": "background.png",
+      "width": 1280,
+      "height": 720,
+      "frame": null,
+      "occupancy": 1,
+      "bytes": 19568
+    },
+    {
+      "id": "reel-frame",
+      "kind": "frame",
+      "file": "reel-frame.png",
+      "width": 1024,
+      "height": 576,
+      "frame": null,
+      "occupancy": 0.9161580403645834,
+      "bytes": 5785
+    },
+    {
+      "id": "sym-a",
+      "kind": "symbol",
+      "file": "sym-a.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8529052734375,
+      "bytes": 4287
+    },
+    {
+      "id": "sym-h1",
+      "kind": "symbol",
+      "file": "sym-h1.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8807373046875,
+      "bytes": 7033
+    },
+    {
+      "id": "sym-h2",
+      "kind": "symbol",
+      "file": "sym-h2.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8807373046875,
+      "bytes": 7509
+    },
+    {
+      "id": "sym-h3",
+      "kind": "symbol",
+      "file": "sym-h3.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8807373046875,
+      "bytes": 7814
+    },
+    {
+      "id": "sym-h4",
+      "kind": "symbol",
+      "file": "sym-h4.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8807373046875,
+      "bytes": 7692
+    },
+    {
+      "id": "sym-j",
+      "kind": "symbol",
+      "file": "sym-j.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8529052734375,
+      "bytes": 4034
+    },
+    {
+      "id": "sym-k",
+      "kind": "symbol",
+      "file": "sym-k.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 0,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8529052734375,
+      "bytes": 4398
+    },
+    {
+      "id": "sym-q",
+      "kind": "symbol",
+      "file": "sym-q.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8529052734375,
+      "bytes": 4844
+    },
+    {
+      "id": "sym-sc",
+      "kind": "symbol",
+      "file": "sym-sc.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8807373046875,
+      "bytes": 8078
+    },
+    {
+      "id": "sym-wild",
+      "kind": "symbol",
+      "file": "sym-wild.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8807373046875,
+      "bytes": 8038
+    }
+  ]
+}

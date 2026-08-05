@@ -21,19 +21,19 @@ install_browser() {
   gate_info "chromium ready"
 }
 
-check_fixture_pack() {
-  local pack="$REPO_ROOT/packages/presentation/fixtures/classic-5x3/pack.json"
-  [ -f "$pack" ] || gate_fail "fixture asset pack missing at $pack"
+check_asset_pack() {
+  local pack="$REPO_ROOT/packages/presentation/assets/classic-5x3/pack.json"
+  [ -f "$pack" ] || gate_fail "generated asset pack missing at $pack — run pack-cli (S7)"
   local declared present
   declared=$(node -e "process.stdout.write(String(require('$pack').slots.length))")
-  present=$(find "$REPO_ROOT/packages/presentation/fixtures/classic-5x3" -name '*.svg' | wc -l | tr -d ' ')
+  present=$(find "$REPO_ROOT/packages/presentation/assets/classic-5x3" -name '*.png' | wc -l | tr -d ' ')
   [ "$declared" = "$present" ] \
-    || gate_fail "pack.json declares $declared slots but $present svg files exist"
-  gate_info "fixture pack: $declared slots"
+    || gate_fail "pack.json declares $declared slots but $present png files exist"
+  gate_info "generated pack: $declared slots"
 }
 
 run_step "presentation typechecks"   pnpm --filter @slotforge/presentation exec tsc --noEmit
-run_step "fixture asset pack"        check_fixture_pack
+run_step "generated asset pack"      check_asset_pack
 run_step "golden corpus is current"  pnpm vitest run packages/presentation/test/golden.test.ts
 run_step "contract suite (node)"     pnpm vitest run packages/presentation/test/contract.test.ts
 run_step "playwright browser"        install_browser

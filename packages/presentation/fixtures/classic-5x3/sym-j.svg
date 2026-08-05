@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <rect x="12" y="12" width="232" height="232" rx="28" fill="#2b4c7e" stroke="#d4a437" stroke-width="6"/>
-  
-  <text x="128" y="166" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-weight="700"
-        font-size="90" fill="#f4e9d0">J</text>
-</svg>

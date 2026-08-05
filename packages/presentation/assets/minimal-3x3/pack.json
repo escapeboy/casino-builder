@@ -1,0 +1,126 @@
+{
+  "packVersion": "slotforge-pack/1",
+  "gameId": "minimal-3x3",
+  "themeId": "three-reel-classic",
+  "generator": "stub-procedural-svg",
+  "generatorRequiresNetwork": false,
+  "scorer": "threshold-passthrough",
+  "scorerIsRealJudgement": false,
+  "packHash": "e042354a5332d779d21e31a37fdc7240e5bf990428ff624675aa1a4b115dcf45",
+  "sheets": [
+    {
+      "file": "symbols.sheet.json",
+      "width": 1024,
+      "height": 1024,
+      "used": 0.375
+    }
+  ],
+  "slots": [
+    {
+      "id": "background",
+      "kind": "background",
+      "file": "background.png",
+      "width": 1280,
+      "height": 720,
+      "frame": null,
+      "occupancy": 1,
+      "bytes": 18703
+    },
+    {
+      "id": "sym-b",
+      "kind": "symbol",
+      "file": "sym-b.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8807373046875,
+      "bytes": 6884
+    },
+    {
+      "id": "sym-c",
+      "kind": "symbol",
+      "file": "sym-c.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8529052734375,
+      "bytes": 5888
+    },
+    {
+      "id": "sym-l",
+      "kind": "symbol",
+      "file": "sym-l.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8529052734375,
+      "bytes": 5388
+    },
+    {
+      "id": "sym-p",
+      "kind": "symbol",
+      "file": "sym-p.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8529052734375,
+      "bytes": 5750
+    },
+    {
+      "id": "sym-s",
+      "kind": "symbol",
+      "file": "sym-s.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8807373046875,
+      "bytes": 7323
+    },
+    {
+      "id": "sym-w",
+      "kind": "symbol",
+      "file": "sym-w.png",
+      "width": 256,
+      "height": 256,
+      "frame": {
+        "sheet": "symbols.sheet.json",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "occupancy": 0.8807373046875,
+      "bytes": 8086
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "width": 1024,
+  "height": 1024,
+  "used": 0.625,
+  "frames": [
+    {
+      "id": "sym-a",
+      "width": 256,
+      "height": 256,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "sym-h1",
+      "width": 256,
+      "height": 256,
+      "x": 256,
+      "y": 0
+    },
+    {
+      "id": "sym-h2",
+      "width": 256,
+      "height": 256,
+      "x": 512,
+      "y": 0
+    },
+    {
+      "id": "sym-h3",
+      "width": 256,
+      "height": 256,
+      "x": 768,
+      "y": 0
+    },
+    {
+      "id": "sym-h4",
+      "width": 256,
+      "height": 256,
+      "x": 0,
+      "y": 256
+    },
+    {
+      "id": "sym-j",
+      "width": 256,
+      "height": 256,
+      "x": 0,
+      "y": 512
+    },
+    {
+      "id": "sym-k",
+      "width": 256,
+      "height": 256,
+      "x": 0,
+      "y": 768
+    },
+    {
+      "id": "sym-q",
+      "width": 256,
+      "height": 256,
+      "x": 256,
+      "y": 256
+    },
+    {
+      "id": "sym-sc",
+      "width": 256,
+      "height": 256,
+      "x": 512,
+      "y": 256
+    },
+    {
+      "id": "sym-wild",
+      "width": 256,
+      "height": 256,
+      "x": 768,
+      "y": 256
+    }
+  ]
+}
