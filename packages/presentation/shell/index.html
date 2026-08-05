@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SlotForge shell</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0d0a04;
+        font-family: Georgia, 'Times New Roman', serif;
+        color: #f4e9d0;
+      }
+      #stage {
+        display: grid;
+        place-items: center;
+        height: 100%;
+      }
+      #stage canvas {
+        max-width: 100%;
+        max-height: 100%;
+      }
+      #fatal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        place-items: center;
+        padding: 2rem;
+        background: #2a0b0b;
+        white-space: pre-wrap;
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="fatal"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

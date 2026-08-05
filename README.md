@@ -1,0 +1,127 @@
+# SlotForge
+
+A factory for slot games: a spec goes in, a certifiable, playable PixiJS game
+comes out — and every claim along the way is checked by a script that exits
+non-zero when it is wrong.
+
+The premise is not that a model can write a slot game. It is that **the parts
+worth trusting are the ones a machine can re-check**: one seed fully determines
+a round, the maths and the rendering are separated by a serializable contract,
+and a test asserts the rendered event log is an exact retelling of the decided
+outcome.
+
+---
+
+## Status
+
+Stages S0–S5 are built and their gates are green. S6–S9 are not built yet.
+
+| stage | what it is | gate |
+|---|---|---|
+| S0 Scaffold | pnpm monorepo, TS strict, gate protocol | ✅ `gates/s00.sh` |
+| S1 GameSpec | schema + 27 semantic rules | ✅ `gates/s01.sh` |
+| S2 Engine core | RNG, evaluation, state machine, `RoundScenario` | ✅ `gates/s02.sh` |
+| S3 Simulator + tuner | 431M rounds/min, RTP driven to ±0.05% | ✅ `gates/s03.sh` |
+| S4 Pools | 10⁶-ticket pools, 12 integrity gates | ✅ `gates/s04.sh` |
+| S5 Presentation | PixiJS shell, event-log contract test in a browser | ✅ `gates/s05.sh` |
+| S6 Verification harness | visual regression, perf smoke, 50 golden seeds | ⬜ not built |
+| S7 Asset pipeline | generator, validators, spritesheet packer | ⬜ not built |
+| S8 Orchestrator | `slotforge build`, market fan-out, self-healing | ⬜ not built |
+| S9 Factory validation | 3 briefs × 2 markets, fully autonomous | ⬜ not built |
+
+`README` claims nothing a gate does not check. See
+[`docs/stage-reports/`](docs/stage-reports/) for what each stage actually
+measured, including its open risks.
+
+---
+
+## Quickstart
+
+```bash
+pnpm install
+pnpm ci:all          # typecheck + lint + test across every package
+./gates/run-all.sh   # every gate, in order, stopping at the first red one
+```
+
+Run a single gate:
+
+```bash
+./gates/run-all.sh s02
+```
+
+### Play a round in a browser
+
+```bash
+pnpm --filter @slotforge/presentation dev
+# http://127.0.0.1:5178/?seed=<64-hex-or-any-label>
+```
+
+Query parameters: `?seed=`, `?scenario=<base64 RoundScenario>`, `?config=`,
+`?pack=`, `?autoplay=0`, `?headlessFast=1`. The page exposes
+`window.__slotforge` — `{ready, done, error, scenario, eventLog, replay()}` —
+which is the only surface the Playwright gate uses.
+
+### Tune a game's RTP
+
+```bash
+pnpm --filter @slotforge/math build
+node packages/math/dist/tune-cli.mjs \
+  --spec examples/classic-5x3.json --config standard-9650 \
+  --write --out rtp-report.json
+```
+
+Prints every measurement with its own error bar, writes the tuned strips back to
+the spec, and emits a schema-validated compliance report. **This is slow on
+purpose** (see ADR-0006).
+
+### Generate and verify an outcome pool
+
+```bash
+node packages/math/dist/pool-cli.mjs generate \
+  --spec examples/classic-5x3.json --pool-id demo --count 1000000 --out tmp/pools
+node packages/math/dist/pool-cli.mjs verify \
+  --spec examples/classic-5x3.json --manifest tmp/pools/demo.manifest.json
+```
+
+---
+
+## Layout
+
+```
+packages/
+  spec/            GameSpec schema + semantic validation (the contract)
+  engine-core/     headless: RNG, evaluation, state machine, RoundScenario
+  math/            simulator, RTP tuner, pool generator + pool gates
+  presentation/    PixiJS player, director, event bus, Vite shell, fixtures
+  asset-pipeline/  (S7)
+  orchestrator/    (S8)
+e2e/               Playwright browser gates + golden scenario corpus
+gates/             s00 … s05, run-all.sh
+docs/              architecture.md, decisions/ (ADRs), stage-reports/
+examples/          classic-5x3.json, minimal-3x3.json
+```
+
+Start with [`docs/architecture.md`](docs/architecture.md) for the contract
+diagram and the gate map.
+
+---
+
+## The rules this repo is built to
+
+1. **Determinism everywhere.** One seed → reel stops → evaluation → event
+   sequence. Same seed, byte-identical output.
+2. **Headless-first.** `engine-core` compiles with no DOM and no Node types, so
+   platform leakage does not typecheck.
+3. **Gates are executable.** Exit 0 or it did not pass. A gate is never weakened
+   to make it pass; when one is genuinely wrong, an ADR is written *first*
+   (see [ADR-0006](docs/decisions/ADR-0006-rtp-verification-must-be-sized-to-the-tolerance.md)).
+4. **Scenario is the contract.** Clients replay; they never compute outcomes.
+5. **Presentation cannot lie.** `verifyEventLog` is the machine replacement for
+   "does the game look right".
+6. **Money is integers.** Minor units for cash, basis points for RTP, coin
+   multipliers for paytables — no float touches a pass/fail path.
+
+The most useful thing in this repo is probably
+[`docs/decisions/`](docs/decisions/): three of those ADRs exist because a gate
+was measuring noise, a hill-climb could not fit inside its own tolerance, or a
+"no change" diff was hiding a 17 bps change in the game.

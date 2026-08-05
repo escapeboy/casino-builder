@@ -1,0 +1,40 @@
+{
+  "name": "slotforge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r --filter \"./packages/**\" exec tsc --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "build": "pnpm -r --filter \"./packages/**\" build",
+    "ci:all": "pnpm typecheck && pnpm lint && pnpm test",
+    "gates": "./gates/run-all.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.62.1",
+    "@slotforge/engine-core": "workspace:*",
+    "@slotforge/presentation": "workspace:*",
+    "@slotforge/spec": "workspace:*",
+    "@types/node": "^22.18.9",
+    "@types/pngjs": "^6.0.5",
+    "eslint": "^9.39.0",
+    "eslint-config-prettier": "^10.1.8",
+    "fast-check": "^4.3.0",
+    "pixelmatch": "^7.2.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.6.2",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vite": "^7.3.6",
+    "vitest": "^3.2.4"
+  }
+}

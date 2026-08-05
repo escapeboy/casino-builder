@@ -1,0 +1,33 @@
+# Stage reports
+
+One report per stage: what was built, what the gate actually printed, which
+decisions were recorded, where the implementation deviates from the brief, and —
+the part worth reading — what is still risky.
+
+| stage | status | headline |
+|---|---|---|
+| [s00](s00.md) | green | monorepo, gate protocol, headlessness enforced by the compiler |
+| [s01](s01.md) | green | 27 semantic rules, each with a negative case pinning its error path |
+| [s02](s02.md) | green | 10,000 seeds byte-identical; 80M spins/min on one thread |
+| [s03](s03.md) | green | RTP 96.494% verified at 3.01σ — after three design defects were found and fixed |
+| [s04](s04.md) | green | 10⁶-ticket pool, 12 gates, one flipped byte detected |
+| [s05](s05.md) | green | browser event log is an exact retelling of the scenario |
+| s06 | not built | visual regression, perf smoke, 50 golden seeds |
+| s07 | not built | asset generator, validators, spritesheet packer |
+| s08 | not built | `slotforge build`, market fan-out, self-healing loop |
+| s09 | not built | 3 briefs × 2 markets, fully autonomous |
+
+## Reading them in order
+
+If you only read one thing, read **[s03](s03.md)**. Three of its findings
+changed the design, and each is the same species of bug: a check that looked
+green while measuring the wrong thing.
+
+- ±0.05% at 10⁸ spins is a 0.98σ claim — the gate was a coin flip.
+- A cheapest-to-dearest cell swap moves RTP ~20 bps, four times the tolerance,
+  so the hill-climb could not physically land inside the band it was aiming at.
+- The tuner was optimising its own sampling noise: it converged to 96.521% and
+  verified at 96.423%.
+
+None of those are visible from a passing test. They were found by making each
+artefact state its own error bar and then reading it.

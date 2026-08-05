@@ -1,0 +1,87 @@
+{
+  "gameId": "classic-5x3",
+  "rtpConfigId": "standard-9650",
+  "specFingerprint": "k66:bf31f851",
+  "seeds": [
+    {
+      "id": "zero-win",
+      "describes": "a losing round",
+      "seed": "430f34a6f7e8415257bf9556f7861be7bf064b0051658bb243fcc40c857b7c94",
+      "roundId": "r430f34a6f7e84152",
+      "totalWin": 0,
+      "steps": 1
+    },
+    {
+      "id": "small-win",
+      "describes": "a win under 2x bet",
+      "seed": "fff8106fb1e092f60c42eb40cd9f83db6e8f6c86e5a80a1a7416f2be3a40fea0",
+      "roundId": "rfff8106fb1e092f6",
+      "totalWin": 150,
+      "steps": 1
+    },
+    {
+      "id": "single-line-win",
+      "describes": "exactly one paying line",
+      "seed": "fff8106fb1e092f60c42eb40cd9f83db6e8f6c86e5a80a1a7416f2be3a40fea0",
+      "roundId": "rfff8106fb1e092f6",
+      "totalWin": 150,
+      "steps": 1
+    },
+    {
+      "id": "multi-line-win",
+      "describes": "three or more paying lines at once",
+      "seed": "ac565abe32050d9cc07b1d1125c08bcccb5f08b56efe5d6b1d435e7700123fc8",
+      "roundId": "rac565abe32050d9c",
+      "totalWin": 165,
+      "steps": 1
+    },
+    {
+      "id": "max-lines-win",
+      "describes": "six or more paying lines at once",
+      "seed": "163f26c1be407f50f3a3157ec77c23538a610f2b664a30ea629e4d4d4d23f5e3",
+      "roundId": "r163f26c1be407f50",
+      "totalWin": 9875,
+      "steps": 13
+    },
+    {
+      "id": "big-win",
+      "describes": "a round paying 50x bet or more",
+      "seed": "163f26c1be407f50f3a3157ec77c23538a610f2b664a30ea629e4d4d4d23f5e3",
+      "roundId": "r163f26c1be407f50",
+      "totalWin": 9875,
+      "steps": 13
+    },
+    {
+      "id": "near-miss",
+      "describes": "two scatters — one short of the feature",
+      "seed": "cc6cb7bb4eb1c34081bd34b09880f81bc3b2b147d66d2d0526823b7814f740ab",
+      "roundId": "rcc6cb7bb4eb1c340",
+      "totalWin": 0,
+      "steps": 1
+    },
+    {
+      "id": "scatter-pay",
+      "describes": "a scatter pay that also triggers the feature",
+      "seed": "83c94a5dcff8fab2fd925bd84c125af761b9747f1c5238f929e241f0857c394a",
+      "roundId": "r83c94a5dcff8fab2",
+      "totalWin": 1100,
+      "steps": 13
+    },
+    {
+      "id": "feature-trigger",
+      "describes": "free spins entered and exited",
+      "seed": "83c94a5dcff8fab2fd925bd84c125af761b9747f1c5238f929e241f0857c394a",
+      "roundId": "r83c94a5dcff8fab2",
+      "totalWin": 1100,
+      "steps": 13
+    },
+    {
+      "id": "feature-retrigger",
+      "describes": "free spins retriggered mid-feature",
+      "seed": "44e3751ce0a74b9fced94878ad30cc316612aeb24d4e0568a8773a706cad8da4",
+      "roundId": "r44e3751ce0a74b9f",
+      "totalWin": 2870,
+      "steps": 19
+    }
+  ]
+}

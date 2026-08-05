@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Playwright
+playwright-report/
+test-results/
+.playwright/
+
+# Generated games and large math artifacts
+games/*/
+!games/.gitkeep
+*.pool
+*.pool.gz
+
+# Local scratch
+.DS_Store
+.env
+.env.*
+!.env.example
+tmp/

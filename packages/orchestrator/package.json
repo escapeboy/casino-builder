@@ -1,0 +1,23 @@
+{
+  "name": "@slotforge/orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "bin": {
+    "slotforge": "./bin/slotforge.js"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@slotforge/asset-pipeline": "workspace:*",
+    "@slotforge/engine-core": "workspace:*",
+    "@slotforge/math": "workspace:*",
+    "@slotforge/presentation": "workspace:*",
+    "@slotforge/spec": "workspace:*",
+    "zod": "^4.1.12"
+  }
+}
