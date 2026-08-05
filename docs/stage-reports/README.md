@@ -12,6 +12,7 @@ the part worth reading — what is still risky.
 | [s03](s03.md) | green | RTP verified at 3.01σ — after **four** design defects were found and fixed |
 | [s04](s04.md) | green | 10⁶-ticket pool, 12 gates, one flipped byte detected |
 | [s05](s05.md) | green | browser event log is an exact retelling of the scenario |
+| [s06.5](s06.5.md) | green | RTP computed exactly: 0.46σ from a 500M-round simulation; s03 16 min → 2 min |
 | [s06](s06.md) | green | 50-case corpus, 8 visual baselines, fault injection lands on disjoint gates |
 | s07 | not built | asset generator, validators, spritesheet packer |
 | s08 | not built | `slotforge build`, market fan-out, self-healing loop |

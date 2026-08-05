@@ -21,7 +21,7 @@ Stages S0–S6 are built and their gates are green. S7–S9 are not built yet.
 | S0 Scaffold | pnpm monorepo, TS strict, gate protocol | ✅ `gates/s00.sh` |
 | S1 GameSpec | schema + 27 semantic rules | ✅ `gates/s01.sh` |
 | S2 Engine core | RNG, evaluation, state machine, `RoundScenario` | ✅ `gates/s02.sh` |
-| S3 Simulator + tuner | 431M rounds/min, RTP driven to ±0.05% | ✅ `gates/s03.sh` |
+| S3 Simulator + tuner | 431M rounds/min; RTP **computed exactly**, simulation as verifier | ✅ `gates/s03.sh` |
 | S4 Pools | 10⁶-ticket pools, 12 integrity gates | ✅ `gates/s04.sh` |
 | S5 Presentation | PixiJS shell, event-log contract test in a browser | ✅ `gates/s05.sh` |
 | S6 Verification harness | 50-case golden corpus, visual regression, perf smoke, fault injection | ✅ `gates/s06.sh` |
@@ -70,9 +70,9 @@ node packages/math/dist/tune-cli.mjs \
   --write --out rtp-report.json
 ```
 
-Prints every measurement with its own error bar, writes the tuned strips back to
-the spec, and emits a schema-validated compliance report. **This is slow on
-purpose** (see ADR-0006).
+Converges in milliseconds — RTP is computed, not sampled (ADR-0009) — then runs
+one independent simulation as a cross-check and emits a schema-validated
+compliance report stating the sigma distance between the two.
 
 ### Generate and verify an outcome pool
 

@@ -13,6 +13,7 @@ rejected and why, and what it costs.
 | [0006](ADR-0006-rtp-verification-must-be-sized-to-the-tolerance.md) | RTP verification is sized from the tolerance, not fixed at 10⁸ spins | S3 |
 | [0007](ADR-0007-pools-store-seeds-and-are-constructed.md) | Pool tickets store seeds, and pools are constructed rather than sampled | S4 |
 | [0008](ADR-0008-strip-order-is-part-of-the-math.md) | Strip order is part of the maths, not a cosmetic detail | S3 |
+| [0009](ADR-0009-rtp-is-computed-not-sampled.md) | RTP is computed, not sampled (supersedes 0006's remedy) | S6.5 |
 
 ## The three that came from being wrong
 

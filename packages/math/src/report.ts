@@ -1,12 +1,13 @@
 import { z } from 'zod';
-import { ROUND_SCENARIO_CONTRACT_VERSION } from '@slotforge/engine-core';
+import { ROUND_SCENARIO_CONTRACT_VERSION, compileGame } from '@slotforge/engine-core';
 import { getRtpConfig, type GameSpec } from '@slotforge/spec';
+import type { AnalyticTuneResult } from './analytic/tuner';
 import { hashSpec } from './hash';
-import type { SimulationMetrics } from './metrics';
+import type { Accumulator } from './metrics';
+import { rtpBpsOf, summarize } from './metrics';
 import { SHARD_COUNT } from './simulate';
-import type { TuneResult, TunerIteration } from './tuner';
 
-export const RTP_REPORT_VERSION = 'rtp-report/1.0.0' as const;
+export const RTP_REPORT_VERSION = 'rtp-report/2.0.0' as const;
 
 const WinBucketSchema = z.strictObject({
   label: z.string(),
@@ -28,20 +29,6 @@ const MetricsSchema = z.strictObject({
   winDistribution: z.array(WinBucketSchema).min(1),
 });
 
-const IterationSchema = z.strictObject({
-  iteration: z.int().min(1),
-  phase: z.enum(['bracket', 'bisect', 'probe', 'refine', 'climb', 'verify']),
-  tilt: z.number(),
-  spins: z.int().min(1),
-  seed: z.string().min(1),
-  rtpBps: z.number(),
-  targetBps: z.number(),
-  deltaBps: z.number(),
-  standardErrorBps: z.number(),
-  stripDelta: z.string(),
-  accepted: z.boolean(),
-});
-
 export const RtpReportSchema = z.strictObject({
   reportVersion: z.literal(RTP_REPORT_VERSION),
   roundScenarioContract: z.string().min(1),
@@ -49,7 +36,6 @@ export const RtpReportSchema = z.strictObject({
   game: z.strictObject({
     id: z.string().min(1),
     name: z.string().min(1),
-    /** SHA-256 of the canonical spec *as reported* — i.e. the tuned spec. */
     specHash: z.string().regex(/^[0-9a-f]{64}$/),
   }),
 
@@ -63,68 +49,94 @@ export const RtpReportSchema = z.strictObject({
     freeSpinStripLengths: z.array(z.int().min(1)).nullable(),
   }),
 
-  /** Everything needed to reproduce the numbers below, byte for byte. */
-  seedPolicy: z.strictObject({
-    generator: z.literal('xoshiro256**'),
-    seedFormat: z.literal('64 lowercase hex characters (256-bit state)'),
-    shardCount: z.int().min(1),
-    shardSeedDerivation: z.string().min(1),
-    tuningSeed: z.string().min(1),
-    verificationSeed: z.string().min(1),
-    /** Results are independent of thread count; shards are fixed. */
-    workerCountAffectsResult: z.literal(false),
+  /**
+   * The certified figure. Computed, not sampled — so it carries no error bar
+   * and no seed policy, which is the whole point of it replacing a measurement.
+   */
+  analytic: z.strictObject({
+    method: z.literal('exact-decomposition'),
+    rtpBps: z.number(),
+    deltaBps: z.number(),
+    inTolerance: z.boolean(),
+    expectedWinMinor: z.number(),
+    totalBetMinor: z.number(),
+    components: z.strictObject({
+      basePattern: z.number(),
+      baseTotalPay: z.number(),
+      feature: z.number(),
+    }),
+    feature: z
+      .strictObject({
+        triggerProbability: z.number(),
+        triggerOneIn: z.number(),
+        expectedSpinsPerTrigger: z.number(),
+        expectedWinPerSpin: z.number(),
+      })
+      .nullable(),
+    /** The max-win cap does not decompose; stated, never silently omitted. */
+    excludesMaxWinCap: z.literal(true),
+    evaluations: z.int().min(1),
   }),
 
-  verification: z.strictObject({
+  /**
+   * Independent confirmation that the analytic model still describes the engine.
+   * Never the search signal — the tuner never sees these numbers.
+   */
+  crossCheck: z.strictObject({
     rounds: z.int().min(1),
-    metrics: MetricsSchema,
-    measuredRtpBps: z.number(),
+    seed: z.string().min(1),
+    simulatedRtpBps: z.number(),
     deltaBps: z.number(),
     standardErrorBps: z.number(),
-    /** How many standard errors the tolerance band is worth (ADR-0006). */
-    toleranceInSigmas: z.number(),
-    inTolerance: z.boolean(),
-  }),
-
-  tuning: z.strictObject({
-    converged: z.boolean(),
-    reason: z.string().min(1),
-    measurements: z.int().min(1),
-    iterationSpins: z.int().min(1),
-    iterations: z.array(IterationSchema).min(1),
+    sigmas: z.number(),
+    agrees: z.boolean(),
+    metrics: MetricsSchema,
+    seedPolicy: z.strictObject({
+      generator: z.literal('xoshiro256**'),
+      shardCount: z.int().min(1),
+      shardSeedDerivation: z.string().min(1),
+      workerCountAffectsResult: z.literal(false),
+    }),
   }),
 });
 
 export type RtpReport = z.infer<typeof RtpReportSchema>;
 
 export interface BuildReportInput {
-  readonly result: TuneResult;
-  readonly iterationSpins: number;
-  readonly tuningSeed: string;
-  readonly verificationSeed: string;
-}
-
-function standardErrorBps(metrics: SimulationMetrics): number {
-  if (metrics.rounds <= 1) return Number.POSITIVE_INFINITY;
-  return (metrics.volatilityIndex / 1.96 / Math.sqrt(metrics.rounds)) * 10000;
+  readonly result: AnalyticTuneResult;
+  readonly crossCheckAccumulator: Accumulator;
+  readonly crossCheckSeed: string;
+  /** Agreement threshold in standard errors. Default 4. */
+  readonly sigmaLimit?: number;
 }
 
 /**
  * Builds the compliance artefact for one tuned RTP config.
  *
- * The report states its own statistical strength: `standardErrorBps` and
- * `toleranceInSigmas` are included so a reader can see whether "within
- * tolerance" is a measurement or a coin flip (ADR-0006). A report that hides
- * its own error bar is the thing this stage exists to prevent.
+ * Structure follows the two-source design: an **exact** figure, and an
+ * independent measurement whose only job is to contradict it if the model is
+ * wrong. The report states the sigma distance between them, so a reader can see
+ * that the agreement was checked rather than assumed.
  */
 export function buildRtpReport(input: BuildReportInput): RtpReport {
   const { result } = input;
   const spec: GameSpec = result.spec;
   const config = getRtpConfig(spec, result.rtpConfigId);
-  const metrics = result.verification;
-  const stderr = standardErrorBps(metrics);
+  const game = compileGame(spec, result.rtpConfigId);
 
-  const report: RtpReport = {
+  const acc = input.crossCheckAccumulator;
+  const metrics = summarize(acc, game.totalBet);
+  const simulated = rtpBpsOf(acc);
+  const rounds = Number(acc.rounds);
+  const standardError =
+    rounds > 1 ? (metrics.volatilityIndex / 1.96 / Math.sqrt(rounds)) * 10000 : Number.POSITIVE_INFINITY;
+  const delta = result.analyticRtpBps - simulated;
+  const sigmas = Number.isFinite(standardError) && standardError > 0 ? Math.abs(delta) / standardError : 0;
+  const limit = input.sigmaLimit ?? 4;
+
+  const analyticDelta = result.analyticRtpBps - config.targetRtpBps;
+
+  return RtpReportSchema.parse({
     reportVersion: RTP_REPORT_VERSION,
     roundScenarioContract: ROUND_SCENARIO_CONTRACT_VERSION,
     game: { id: spec.id, name: spec.name, specHash: hashSpec(spec) },
@@ -137,33 +149,45 @@ export function buildRtpReport(input: BuildReportInput): RtpReport {
       stripLengths: config.baseStrips.map((s) => s.length),
       freeSpinStripLengths: config.freeSpinStrips?.map((s) => s.length) ?? null,
     },
-    seedPolicy: {
-      generator: 'xoshiro256**',
-      seedFormat: '64 lowercase hex characters (256-bit state)',
-      shardCount: SHARD_COUNT,
-      shardSeedDerivation: 'seedFromString(`${baseSeed}#${shardIndex}`)',
-      tuningSeed: input.tuningSeed,
-      verificationSeed: input.verificationSeed,
-      workerCountAffectsResult: false,
+    analytic: {
+      method: 'exact-decomposition',
+      rtpBps: result.analyticRtpBps,
+      deltaBps: analyticDelta,
+      inTolerance: Math.abs(analyticDelta) <= config.toleranceBps,
+      expectedWinMinor: result.analytic.expectedWinMinor,
+      totalBetMinor: result.analytic.totalBetMinor,
+      components: {
+        basePattern: result.analytic.baseSpin.patternWin,
+        baseTotalPay: result.analytic.baseSpin.totalPayWin,
+        feature: result.analytic.feature?.expectedWin ?? 0,
+      },
+      feature: result.analytic.feature
+        ? {
+            triggerProbability: result.analytic.feature.triggerProbability,
+            triggerOneIn: 1 / result.analytic.feature.triggerProbability,
+            expectedSpinsPerTrigger:
+              result.analytic.feature.expectedSpins / result.analytic.feature.triggerProbability,
+            expectedWinPerSpin: result.analytic.feature.expectedWinPerSpin,
+          }
+        : null,
+      excludesMaxWinCap: true,
+      evaluations: result.iterations.length,
     },
-    verification: {
-      rounds: metrics.rounds,
+    crossCheck: {
+      rounds,
+      seed: input.crossCheckSeed,
+      simulatedRtpBps: simulated,
+      deltaBps: delta,
+      standardErrorBps: standardError,
+      sigmas,
+      agrees: sigmas <= limit,
       metrics: { ...metrics, winDistribution: [...metrics.winDistribution] },
-      measuredRtpBps: result.verifiedRtpBps,
-      deltaBps: result.verifiedRtpBps - config.targetRtpBps,
-      standardErrorBps: stderr,
-      toleranceInSigmas: Number.isFinite(stderr) && stderr > 0 ? config.toleranceBps / stderr : 0,
-      inTolerance: result.ok,
+      seedPolicy: {
+        generator: 'xoshiro256**',
+        shardCount: SHARD_COUNT,
+        shardSeedDerivation: 'seedFromString(`${baseSeed}#${shardIndex}`)',
+        workerCountAffectsResult: false,
+      },
     },
-    tuning: {
-      converged: result.ok,
-      reason: result.reason,
-      measurements: result.iterations.length,
-      iterationSpins: input.iterationSpins,
-      iterations: result.iterations as TunerIteration[],
-    },
-  };
-
-  // Fail loudly here rather than shipping a malformed compliance artefact.
-  return RtpReportSchema.parse(report);
+  });
 }

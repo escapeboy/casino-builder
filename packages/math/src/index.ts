@@ -4,9 +4,13 @@
 export const PACKAGE_NAME = '@slotforge/math' as const;
 
 export * from './metrics';
+export * from './analytic/rtp';
+export * from './analytic/tuner';
+export * from './analytic/distributions';
+export * from './analytic/lines';
 export * from './simulate';
 export * from './strips';
-export * from './tuner';
+export * from './moves';
 export * from './hash';
 export * from './report';
 export * from './pool/format';
