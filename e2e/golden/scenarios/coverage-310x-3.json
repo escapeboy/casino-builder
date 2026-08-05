@@ -1,0 +1,236 @@
+{
+  "id": "coverage-310x-3",
+  "describes": "coverage: a round in the (3,10]x band",
+  "seed": "a12b52b7981dfceffb81a611984d12ba87bc15743d024855e322e2c8815f3f37",
+  "scenario": {
+    "contractVersion": "round-scenario/1.0.0",
+    "gameId": "classic-5x3",
+    "roundId": "ra12b52b7981dfcef",
+    "provenance": {
+      "mode": "live-rng",
+      "seed": "a12b52b7981dfceffb81a611984d12ba87bc15743d024855e322e2c8815f3f37"
+    },
+    "steps": [
+      {
+        "kind": "base-spin",
+        "index": 0,
+        "stops": [
+          138,
+          455,
+          306,
+          149,
+          91
+        ],
+        "grid": [
+          [
+            "J",
+            "H2",
+            "Q"
+          ],
+          [
+            "K",
+            "WILD",
+            "H1"
+          ],
+          [
+            "H2",
+            "WILD",
+            "K"
+          ],
+          [
+            "H4",
+            "H3",
+            "H2"
+          ],
+          [
+            "H3",
+            "SC",
+            "H2"
+          ]
+        ],
+        "wins": [
+          {
+            "id": "L1",
+            "kind": "line",
+            "symbolId": "H2",
+            "count": 3,
+            "ways": 1,
+            "amount": 150
+          },
+          {
+            "id": "L12",
+            "kind": "line",
+            "symbolId": "J",
+            "count": 3,
+            "ways": 1,
+            "amount": 25
+          },
+          {
+            "id": "L13",
+            "kind": "line",
+            "symbolId": "Q",
+            "count": 3,
+            "ways": 1,
+            "amount": 25
+          },
+          {
+            "id": "L16",
+            "kind": "line",
+            "symbolId": "H2",
+            "count": 3,
+            "ways": 1,
+            "amount": 150
+          }
+        ],
+        "win": 350
+      }
+    ],
+    "totals": {
+      "bet": 100,
+      "win": 350
+    },
+    "presentation": {
+      "directorId": "default",
+      "version": "1.0.0",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "durationMs": 3925,
+          "reelStopDelaysMs": [
+            494,
+            674,
+            838,
+            1065,
+            1275
+          ],
+          "wins": [
+            {
+              "winId": "L1",
+              "amount": 150,
+              "tier": "small",
+              "durationMs": 600
+            },
+            {
+              "winId": "L12",
+              "amount": 25,
+              "tier": "small",
+              "durationMs": 600
+            },
+            {
+              "winId": "L13",
+              "amount": 25,
+              "tier": "small",
+              "durationMs": 600
+            },
+            {
+              "winId": "L16",
+              "amount": 150,
+              "tier": "small",
+              "durationMs": 600
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "eventLog": [
+    {
+      "type": "round:started",
+      "roundId": "ra12b52b7981dfcef",
+      "bet": 100
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 0,
+      "kind": "base"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 0,
+      "stop": 138,
+      "symbols": [
+        "J",
+        "H2",
+        "Q"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 1,
+      "stop": 455,
+      "symbols": [
+        "K",
+        "WILD",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 2,
+      "stop": 306,
+      "symbols": [
+        "H2",
+        "WILD",
+        "K"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 3,
+      "stop": 149,
+      "symbols": [
+        "H4",
+        "H3",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 4,
+      "stop": 91,
+      "symbols": [
+        "H3",
+        "SC",
+        "H2"
+      ]
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 0,
+      "lineId": "L1",
+      "amount": 150,
+      "tier": "small"
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 0,
+      "lineId": "L12",
+      "amount": 25,
+      "tier": "small"
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 0,
+      "lineId": "L13",
+      "amount": 25,
+      "tier": "small"
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 0,
+      "lineId": "L16",
+      "amount": 150,
+      "tier": "small"
+    },
+    {
+      "type": "round:settled",
+      "roundId": "ra12b52b7981dfcef",
+      "win": 350
+    }
+  ]
+}

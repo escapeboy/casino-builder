@@ -1,0 +1,2090 @@
+{
+  "id": "feature-retrigger",
+  "describes": "free spins retriggered mid-feature",
+  "seed": "44e3751ce0a74b9fced94878ad30cc316612aeb24d4e0568a8773a706cad8da4",
+  "scenario": {
+    "contractVersion": "round-scenario/1.0.0",
+    "gameId": "classic-5x3",
+    "roundId": "r44e3751ce0a74b9f",
+    "provenance": {
+      "mode": "live-rng",
+      "seed": "44e3751ce0a74b9fced94878ad30cc316612aeb24d4e0568a8773a706cad8da4"
+    },
+    "steps": [
+      {
+        "kind": "base-spin",
+        "index": 0,
+        "stops": [
+          412,
+          491,
+          91,
+          110,
+          190
+        ],
+        "grid": [
+          [
+            "K",
+            "H4",
+            "H1"
+          ],
+          [
+            "SC",
+            "H2",
+            "Q"
+          ],
+          [
+            "A",
+            "H2",
+            "SC"
+          ],
+          [
+            "H2",
+            "A",
+            "H4"
+          ],
+          [
+            "Q",
+            "H2",
+            "SC"
+          ]
+        ],
+        "wins": [
+          {
+            "id": "SCATTER:SC",
+            "kind": "scatter",
+            "symbolId": "SC",
+            "count": 3,
+            "ways": 1,
+            "amount": 200
+          }
+        ],
+        "win": 200
+      },
+      {
+        "kind": "feature-enter",
+        "index": 1,
+        "featureId": "free-spins",
+        "triggerCount": 3,
+        "spinsAwarded": 10
+      },
+      {
+        "kind": "free-spin",
+        "index": 2,
+        "spinNumber": 1,
+        "spinsRemaining": 9,
+        "multiplier": 3,
+        "stops": [
+          218,
+          162,
+          50,
+          204,
+          497
+        ],
+        "grid": [
+          [
+            "H3",
+            "A",
+            "J"
+          ],
+          [
+            "H1",
+            "H4",
+            "H3"
+          ],
+          [
+            "H2",
+            "Q",
+            "A"
+          ],
+          [
+            "K",
+            "H4",
+            "H2"
+          ],
+          [
+            "H4",
+            "H1",
+            "H2"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      },
+      {
+        "kind": "free-spin",
+        "index": 3,
+        "spinNumber": 2,
+        "spinsRemaining": 8,
+        "multiplier": 3,
+        "stops": [
+          258,
+          191,
+          445,
+          17,
+          493
+        ],
+        "grid": [
+          [
+            "A",
+            "J",
+            "Q"
+          ],
+          [
+            "K",
+            "Q",
+            "H2"
+          ],
+          [
+            "A",
+            "SC",
+            "H4"
+          ],
+          [
+            "J",
+            "H1",
+            "Q"
+          ],
+          [
+            "H2",
+            "A",
+            "H3"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      },
+      {
+        "kind": "free-spin",
+        "index": 4,
+        "spinNumber": 3,
+        "spinsRemaining": 7,
+        "multiplier": 3,
+        "stops": [
+          335,
+          194,
+          100,
+          493,
+          486
+        ],
+        "grid": [
+          [
+            "H2",
+            "A",
+            "Q"
+          ],
+          [
+            "A",
+            "H1",
+            "SC"
+          ],
+          [
+            "K",
+            "A",
+            "H1"
+          ],
+          [
+            "H2",
+            "K",
+            "H3"
+          ],
+          [
+            "H2",
+            "H3",
+            "H4"
+          ]
+        ],
+        "wins": [
+          {
+            "id": "L10",
+            "kind": "line",
+            "symbolId": "A",
+            "count": 3,
+            "ways": 1,
+            "amount": 120
+          }
+        ],
+        "win": 120
+      },
+      {
+        "kind": "free-spin",
+        "index": 5,
+        "spinNumber": 4,
+        "spinsRemaining": 6,
+        "multiplier": 3,
+        "stops": [
+          115,
+          292,
+          58,
+          468,
+          9
+        ],
+        "grid": [
+          [
+            "K",
+            "J",
+            "H4"
+          ],
+          [
+            "H3",
+            "H2",
+            "H1"
+          ],
+          [
+            "H1",
+            "K",
+            "H2"
+          ],
+          [
+            "A",
+            "H1",
+            "SC"
+          ],
+          [
+            "H3",
+            "H2",
+            "H1"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      },
+      {
+        "kind": "free-spin",
+        "index": 6,
+        "spinNumber": 5,
+        "spinsRemaining": 5,
+        "multiplier": 3,
+        "stops": [
+          470,
+          339,
+          429,
+          60,
+          149
+        ],
+        "grid": [
+          [
+            "H1",
+            "K",
+            "H4"
+          ],
+          [
+            "H1",
+            "H4",
+            "H3"
+          ],
+          [
+            "K",
+            "H4",
+            "H2"
+          ],
+          [
+            "H2",
+            "H3",
+            "H1"
+          ],
+          [
+            "H1",
+            "H4",
+            "A"
+          ]
+        ],
+        "wins": [
+          {
+            "id": "L13",
+            "kind": "line",
+            "symbolId": "H4",
+            "count": 3,
+            "ways": 1,
+            "amount": 225
+          }
+        ],
+        "win": 225
+      },
+      {
+        "kind": "free-spin",
+        "index": 7,
+        "spinNumber": 6,
+        "spinsRemaining": 4,
+        "multiplier": 3,
+        "stops": [
+          91,
+          315,
+          344,
+          191,
+          191
+        ],
+        "grid": [
+          [
+            "SC",
+            "J",
+            "Q"
+          ],
+          [
+            "H1",
+            "Q",
+            "H2"
+          ],
+          [
+            "SC",
+            "H3",
+            "H4"
+          ],
+          [
+            "K",
+            "Q",
+            "H2"
+          ],
+          [
+            "H1",
+            "SC",
+            "H3"
+          ]
+        ],
+        "wins": [
+          {
+            "id": "SCATTER:SC",
+            "kind": "scatter",
+            "symbolId": "SC",
+            "count": 3,
+            "ways": 1,
+            "amount": 600
+          }
+        ],
+        "win": 600
+      },
+      {
+        "kind": "feature-retrigger",
+        "index": 8,
+        "featureId": "free-spins",
+        "triggerCount": 3,
+        "spinsAwarded": 5,
+        "totalSpins": 15
+      },
+      {
+        "kind": "free-spin",
+        "index": 9,
+        "spinNumber": 7,
+        "spinsRemaining": 8,
+        "multiplier": 3,
+        "stops": [
+          326,
+          406,
+          116,
+          340,
+          122
+        ],
+        "grid": [
+          [
+            "A",
+            "H4",
+            "K"
+          ],
+          [
+            "H2",
+            "H3",
+            "A"
+          ],
+          [
+            "H3",
+            "H2",
+            "H1"
+          ],
+          [
+            "H4",
+            "H3",
+            "H2"
+          ],
+          [
+            "A",
+            "H1",
+            "H2"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      },
+      {
+        "kind": "free-spin",
+        "index": 10,
+        "spinNumber": 8,
+        "spinsRemaining": 7,
+        "multiplier": 3,
+        "stops": [
+          182,
+          35,
+          293,
+          447,
+          271
+        ],
+        "grid": [
+          [
+            "H4",
+            "Q",
+            "K"
+          ],
+          [
+            "H1",
+            "Q",
+            "H2"
+          ],
+          [
+            "H2",
+            "H1",
+            "SC"
+          ],
+          [
+            "H4",
+            "H3",
+            "H1"
+          ],
+          [
+            "H3",
+            "J",
+            "Q"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      },
+      {
+        "kind": "free-spin",
+        "index": 11,
+        "spinNumber": 9,
+        "spinsRemaining": 6,
+        "multiplier": 3,
+        "stops": [
+          148,
+          104,
+          196,
+          395,
+          305
+        ],
+        "grid": [
+          [
+            "H2",
+            "H1",
+            "H4"
+          ],
+          [
+            "WILD",
+            "H4",
+            "H2"
+          ],
+          [
+            "SC",
+            "H4",
+            "H3"
+          ],
+          [
+            "SC",
+            "J",
+            "H4"
+          ],
+          [
+            "K",
+            "H2",
+            "A"
+          ]
+        ],
+        "wins": [
+          {
+            "id": "L13",
+            "kind": "line",
+            "symbolId": "H4",
+            "count": 3,
+            "ways": 1,
+            "amount": 225
+          }
+        ],
+        "win": 225
+      },
+      {
+        "kind": "free-spin",
+        "index": 12,
+        "spinNumber": 10,
+        "spinsRemaining": 5,
+        "multiplier": 3,
+        "stops": [
+          16,
+          57,
+          92,
+          491,
+          65
+        ],
+        "grid": [
+          [
+            "Q",
+            "H2",
+            "K"
+          ],
+          [
+            "H3",
+            "H1",
+            "K"
+          ],
+          [
+            "H2",
+            "J",
+            "SC"
+          ],
+          [
+            "H1",
+            "A",
+            "H2"
+          ],
+          [
+            "H1",
+            "J",
+            "H3"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      },
+      {
+        "kind": "free-spin",
+        "index": 13,
+        "spinNumber": 11,
+        "spinsRemaining": 4,
+        "multiplier": 3,
+        "stops": [
+          183,
+          305,
+          304,
+          162,
+          277
+        ],
+        "grid": [
+          [
+            "Q",
+            "K",
+            "H3"
+          ],
+          [
+            "H4",
+            "H2",
+            "H3"
+          ],
+          [
+            "H1",
+            "H4",
+            "H2"
+          ],
+          [
+            "H1",
+            "H4",
+            "H3"
+          ],
+          [
+            "H3",
+            "A",
+            "H4"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      },
+      {
+        "kind": "free-spin",
+        "index": 14,
+        "spinNumber": 12,
+        "spinsRemaining": 3,
+        "multiplier": 3,
+        "stops": [
+          320,
+          328,
+          109,
+          183,
+          363
+        ],
+        "grid": [
+          [
+            "H4",
+            "J",
+            "H1"
+          ],
+          [
+            "H1",
+            "H4",
+            "H2"
+          ],
+          [
+            "H3",
+            "A",
+            "H2"
+          ],
+          [
+            "H1",
+            "H3",
+            "J"
+          ],
+          [
+            "Q",
+            "H3",
+            "H1"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      },
+      {
+        "kind": "free-spin",
+        "index": 15,
+        "spinNumber": 13,
+        "spinsRemaining": 2,
+        "multiplier": 3,
+        "stops": [
+          54,
+          498,
+          404,
+          38,
+          121
+        ],
+        "grid": [
+          [
+            "J",
+            "H3",
+            "Q"
+          ],
+          [
+            "H1",
+            "H2",
+            "H3"
+          ],
+          [
+            "WILD",
+            "H4",
+            "H2"
+          ],
+          [
+            "WILD",
+            "H4",
+            "A"
+          ],
+          [
+            "H3",
+            "A",
+            "H1"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      },
+      {
+        "kind": "free-spin",
+        "index": 16,
+        "spinNumber": 14,
+        "spinsRemaining": 1,
+        "multiplier": 3,
+        "stops": [
+          65,
+          73,
+          105,
+          135,
+          19
+        ],
+        "grid": [
+          [
+            "H1",
+            "J",
+            "H3"
+          ],
+          [
+            "K",
+            "H1",
+            "H2"
+          ],
+          [
+            "H4",
+            "H2",
+            "H1"
+          ],
+          [
+            "H2",
+            "H3",
+            "WILD"
+          ],
+          [
+            "H1",
+            "H4",
+            "H3"
+          ]
+        ],
+        "wins": [
+          {
+            "id": "L4",
+            "kind": "line",
+            "symbolId": "H1",
+            "count": 3,
+            "ways": 1,
+            "amount": 750
+          }
+        ],
+        "win": 750
+      },
+      {
+        "kind": "free-spin",
+        "index": 17,
+        "spinNumber": 15,
+        "spinsRemaining": 0,
+        "multiplier": 3,
+        "stops": [
+          417,
+          434,
+          36,
+          163,
+          311
+        ],
+        "grid": [
+          [
+            "H4",
+            "K",
+            "H1"
+          ],
+          [
+            "H3",
+            "H2",
+            "H1"
+          ],
+          [
+            "Q",
+            "H2",
+            "WILD"
+          ],
+          [
+            "H4",
+            "H3",
+            "K"
+          ],
+          [
+            "Q",
+            "H4",
+            "H2"
+          ]
+        ],
+        "wins": [
+          {
+            "id": "L3",
+            "kind": "line",
+            "symbolId": "H1",
+            "count": 3,
+            "ways": 1,
+            "amount": 750
+          }
+        ],
+        "win": 750
+      },
+      {
+        "kind": "feature-exit",
+        "index": 18,
+        "featureId": "free-spins",
+        "spinsPlayed": 15,
+        "featureWin": 2670
+      }
+    ],
+    "totals": {
+      "bet": 100,
+      "win": 2870
+    },
+    "presentation": {
+      "directorId": "default",
+      "version": "1.0.0",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "durationMs": 3990,
+          "reelStopDelaysMs": [
+            454,
+            685,
+            899,
+            2008,
+            3140
+          ],
+          "anticipationReels": [
+            3,
+            4
+          ],
+          "wins": [
+            {
+              "winId": "SCATTER:SC",
+              "amount": 200,
+              "tier": "small",
+              "durationMs": 600
+            }
+          ]
+        },
+        {
+          "stepIndex": 1,
+          "durationMs": 2200
+        },
+        {
+          "stepIndex": 2,
+          "durationMs": 1523,
+          "reelStopDelaysMs": [
+            505,
+            665,
+            875,
+            1052,
+            1273
+          ]
+        },
+        {
+          "stepIndex": 3,
+          "durationMs": 1393,
+          "reelStopDelaysMs": [
+            421,
+            586,
+            768,
+            946,
+            1143
+          ]
+        },
+        {
+          "stepIndex": 4,
+          "durationMs": 2169,
+          "reelStopDelaysMs": [
+            470,
+            670,
+            900,
+            1103,
+            1319
+          ],
+          "wins": [
+            {
+              "winId": "L10",
+              "amount": 120,
+              "tier": "small",
+              "durationMs": 600
+            }
+          ]
+        },
+        {
+          "stepIndex": 5,
+          "durationMs": 1540,
+          "reelStopDelaysMs": [
+            455,
+            627,
+            811,
+            1055,
+            1290
+          ]
+        },
+        {
+          "stepIndex": 6,
+          "durationMs": 2137,
+          "reelStopDelaysMs": [
+            440,
+            680,
+            904,
+            1099,
+            1287
+          ],
+          "wins": [
+            {
+              "winId": "L13",
+              "amount": 225,
+              "tier": "small",
+              "durationMs": 600
+            }
+          ]
+        },
+        {
+          "stepIndex": 7,
+          "durationMs": 4419,
+          "reelStopDelaysMs": [
+            441,
+            674,
+            902,
+            1997,
+            3069
+          ],
+          "anticipationReels": [
+            3,
+            4
+          ],
+          "wins": [
+            {
+              "winId": "SCATTER:SC",
+              "amount": 600,
+              "tier": "medium",
+              "durationMs": 1100
+            }
+          ]
+        },
+        {
+          "stepIndex": 8,
+          "durationMs": 1400
+        },
+        {
+          "stepIndex": 9,
+          "durationMs": 1535,
+          "reelStopDelaysMs": [
+            422,
+            624,
+            823,
+            1049,
+            1285
+          ]
+        },
+        {
+          "stepIndex": 10,
+          "durationMs": 1463,
+          "reelStopDelaysMs": [
+            468,
+            655,
+            822,
+            1036,
+            1213
+          ]
+        },
+        {
+          "stepIndex": 11,
+          "durationMs": 3058,
+          "reelStopDelaysMs": [
+            472,
+            721,
+            901,
+            1102,
+            2208
+          ],
+          "anticipationReels": [
+            4
+          ],
+          "wins": [
+            {
+              "winId": "L13",
+              "amount": 225,
+              "tier": "small",
+              "durationMs": 600
+            }
+          ]
+        },
+        {
+          "stepIndex": 12,
+          "durationMs": 1523,
+          "reelStopDelaysMs": [
+            460,
+            656,
+            856,
+            1071,
+            1273
+          ]
+        },
+        {
+          "stepIndex": 13,
+          "durationMs": 1528,
+          "reelStopDelaysMs": [
+            470,
+            665,
+            863,
+            1062,
+            1278
+          ]
+        },
+        {
+          "stepIndex": 14,
+          "durationMs": 1505,
+          "reelStopDelaysMs": [
+            436,
+            665,
+            856,
+            1055,
+            1255
+          ]
+        },
+        {
+          "stepIndex": 15,
+          "durationMs": 1530,
+          "reelStopDelaysMs": [
+            424,
+            665,
+            850,
+            1081,
+            1280
+          ]
+        },
+        {
+          "stepIndex": 16,
+          "durationMs": 2686,
+          "reelStopDelaysMs": [
+            425,
+            647,
+            894,
+            1091,
+            1336
+          ],
+          "wins": [
+            {
+              "winId": "L4",
+              "amount": 750,
+              "tier": "medium",
+              "durationMs": 1100
+            }
+          ]
+        },
+        {
+          "stepIndex": 17,
+          "durationMs": 2573,
+          "reelStopDelaysMs": [
+            434,
+            640,
+            848,
+            1048,
+            1223
+          ],
+          "wins": [
+            {
+              "winId": "L3",
+              "amount": 750,
+              "tier": "medium",
+              "durationMs": 1100
+            }
+          ]
+        },
+        {
+          "stepIndex": 18,
+          "durationMs": 1800
+        }
+      ]
+    }
+  },
+  "eventLog": [
+    {
+      "type": "round:started",
+      "roundId": "r44e3751ce0a74b9f",
+      "bet": 100
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 0,
+      "kind": "base"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 0,
+      "stop": 412,
+      "symbols": [
+        "K",
+        "H4",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 1,
+      "stop": 491,
+      "symbols": [
+        "SC",
+        "H2",
+        "Q"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 2,
+      "stop": 91,
+      "symbols": [
+        "A",
+        "H2",
+        "SC"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 3,
+      "stop": 110,
+      "symbols": [
+        "H2",
+        "A",
+        "H4"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 4,
+      "stop": 190,
+      "symbols": [
+        "Q",
+        "H2",
+        "SC"
+      ]
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 0,
+      "lineId": "SCATTER:SC",
+      "amount": 200,
+      "tier": "small"
+    },
+    {
+      "type": "feature:entered",
+      "stepIndex": 1,
+      "featureId": "free-spins",
+      "spinsAwarded": 10
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 2,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 2,
+      "reel": 0,
+      "stop": 218,
+      "symbols": [
+        "H3",
+        "A",
+        "J"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 2,
+      "reel": 1,
+      "stop": 162,
+      "symbols": [
+        "H1",
+        "H4",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 2,
+      "reel": 2,
+      "stop": 50,
+      "symbols": [
+        "H2",
+        "Q",
+        "A"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 2,
+      "reel": 3,
+      "stop": 204,
+      "symbols": [
+        "K",
+        "H4",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 2,
+      "reel": 4,
+      "stop": 497,
+      "symbols": [
+        "H4",
+        "H1",
+        "H2"
+      ]
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 3,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 3,
+      "reel": 0,
+      "stop": 258,
+      "symbols": [
+        "A",
+        "J",
+        "Q"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 3,
+      "reel": 1,
+      "stop": 191,
+      "symbols": [
+        "K",
+        "Q",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 3,
+      "reel": 2,
+      "stop": 445,
+      "symbols": [
+        "A",
+        "SC",
+        "H4"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 3,
+      "reel": 3,
+      "stop": 17,
+      "symbols": [
+        "J",
+        "H1",
+        "Q"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 3,
+      "reel": 4,
+      "stop": 493,
+      "symbols": [
+        "H2",
+        "A",
+        "H3"
+      ]
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 4,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 4,
+      "reel": 0,
+      "stop": 335,
+      "symbols": [
+        "H2",
+        "A",
+        "Q"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 4,
+      "reel": 1,
+      "stop": 194,
+      "symbols": [
+        "A",
+        "H1",
+        "SC"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 4,
+      "reel": 2,
+      "stop": 100,
+      "symbols": [
+        "K",
+        "A",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 4,
+      "reel": 3,
+      "stop": 493,
+      "symbols": [
+        "H2",
+        "K",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 4,
+      "reel": 4,
+      "stop": 486,
+      "symbols": [
+        "H2",
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 4,
+      "lineId": "L10",
+      "amount": 120,
+      "tier": "small"
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 5,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 5,
+      "reel": 0,
+      "stop": 115,
+      "symbols": [
+        "K",
+        "J",
+        "H4"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 5,
+      "reel": 1,
+      "stop": 292,
+      "symbols": [
+        "H3",
+        "H2",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 5,
+      "reel": 2,
+      "stop": 58,
+      "symbols": [
+        "H1",
+        "K",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 5,
+      "reel": 3,
+      "stop": 468,
+      "symbols": [
+        "A",
+        "H1",
+        "SC"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 5,
+      "reel": 4,
+      "stop": 9,
+      "symbols": [
+        "H3",
+        "H2",
+        "H1"
+      ]
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 6,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 6,
+      "reel": 0,
+      "stop": 470,
+      "symbols": [
+        "H1",
+        "K",
+        "H4"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 6,
+      "reel": 1,
+      "stop": 339,
+      "symbols": [
+        "H1",
+        "H4",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 6,
+      "reel": 2,
+      "stop": 429,
+      "symbols": [
+        "K",
+        "H4",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 6,
+      "reel": 3,
+      "stop": 60,
+      "symbols": [
+        "H2",
+        "H3",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 6,
+      "reel": 4,
+      "stop": 149,
+      "symbols": [
+        "H1",
+        "H4",
+        "A"
+      ]
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 6,
+      "lineId": "L13",
+      "amount": 225,
+      "tier": "small"
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 7,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 7,
+      "reel": 0,
+      "stop": 91,
+      "symbols": [
+        "SC",
+        "J",
+        "Q"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 7,
+      "reel": 1,
+      "stop": 315,
+      "symbols": [
+        "H1",
+        "Q",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 7,
+      "reel": 2,
+      "stop": 344,
+      "symbols": [
+        "SC",
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 7,
+      "reel": 3,
+      "stop": 191,
+      "symbols": [
+        "K",
+        "Q",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 7,
+      "reel": 4,
+      "stop": 191,
+      "symbols": [
+        "H1",
+        "SC",
+        "H3"
+      ]
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 7,
+      "lineId": "SCATTER:SC",
+      "amount": 600,
+      "tier": "medium"
+    },
+    {
+      "type": "feature:retriggered",
+      "stepIndex": 8,
+      "featureId": "free-spins",
+      "spinsAwarded": 5
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 9,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 9,
+      "reel": 0,
+      "stop": 326,
+      "symbols": [
+        "A",
+        "H4",
+        "K"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 9,
+      "reel": 1,
+      "stop": 406,
+      "symbols": [
+        "H2",
+        "H3",
+        "A"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 9,
+      "reel": 2,
+      "stop": 116,
+      "symbols": [
+        "H3",
+        "H2",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 9,
+      "reel": 3,
+      "stop": 340,
+      "symbols": [
+        "H4",
+        "H3",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 9,
+      "reel": 4,
+      "stop": 122,
+      "symbols": [
+        "A",
+        "H1",
+        "H2"
+      ]
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 10,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 10,
+      "reel": 0,
+      "stop": 182,
+      "symbols": [
+        "H4",
+        "Q",
+        "K"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 10,
+      "reel": 1,
+      "stop": 35,
+      "symbols": [
+        "H1",
+        "Q",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 10,
+      "reel": 2,
+      "stop": 293,
+      "symbols": [
+        "H2",
+        "H1",
+        "SC"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 10,
+      "reel": 3,
+      "stop": 447,
+      "symbols": [
+        "H4",
+        "H3",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 10,
+      "reel": 4,
+      "stop": 271,
+      "symbols": [
+        "H3",
+        "J",
+        "Q"
+      ]
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 11,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 11,
+      "reel": 0,
+      "stop": 148,
+      "symbols": [
+        "H2",
+        "H1",
+        "H4"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 11,
+      "reel": 1,
+      "stop": 104,
+      "symbols": [
+        "WILD",
+        "H4",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 11,
+      "reel": 2,
+      "stop": 196,
+      "symbols": [
+        "SC",
+        "H4",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 11,
+      "reel": 3,
+      "stop": 395,
+      "symbols": [
+        "SC",
+        "J",
+        "H4"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 11,
+      "reel": 4,
+      "stop": 305,
+      "symbols": [
+        "K",
+        "H2",
+        "A"
+      ]
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 11,
+      "lineId": "L13",
+      "amount": 225,
+      "tier": "small"
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 12,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 12,
+      "reel": 0,
+      "stop": 16,
+      "symbols": [
+        "Q",
+        "H2",
+        "K"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 12,
+      "reel": 1,
+      "stop": 57,
+      "symbols": [
+        "H3",
+        "H1",
+        "K"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 12,
+      "reel": 2,
+      "stop": 92,
+      "symbols": [
+        "H2",
+        "J",
+        "SC"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 12,
+      "reel": 3,
+      "stop": 491,
+      "symbols": [
+        "H1",
+        "A",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 12,
+      "reel": 4,
+      "stop": 65,
+      "symbols": [
+        "H1",
+        "J",
+        "H3"
+      ]
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 13,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 13,
+      "reel": 0,
+      "stop": 183,
+      "symbols": [
+        "Q",
+        "K",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 13,
+      "reel": 1,
+      "stop": 305,
+      "symbols": [
+        "H4",
+        "H2",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 13,
+      "reel": 2,
+      "stop": 304,
+      "symbols": [
+        "H1",
+        "H4",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 13,
+      "reel": 3,
+      "stop": 162,
+      "symbols": [
+        "H1",
+        "H4",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 13,
+      "reel": 4,
+      "stop": 277,
+      "symbols": [
+        "H3",
+        "A",
+        "H4"
+      ]
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 14,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 14,
+      "reel": 0,
+      "stop": 320,
+      "symbols": [
+        "H4",
+        "J",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 14,
+      "reel": 1,
+      "stop": 328,
+      "symbols": [
+        "H1",
+        "H4",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 14,
+      "reel": 2,
+      "stop": 109,
+      "symbols": [
+        "H3",
+        "A",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 14,
+      "reel": 3,
+      "stop": 183,
+      "symbols": [
+        "H1",
+        "H3",
+        "J"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 14,
+      "reel": 4,
+      "stop": 363,
+      "symbols": [
+        "Q",
+        "H3",
+        "H1"
+      ]
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 15,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 15,
+      "reel": 0,
+      "stop": 54,
+      "symbols": [
+        "J",
+        "H3",
+        "Q"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 15,
+      "reel": 1,
+      "stop": 498,
+      "symbols": [
+        "H1",
+        "H2",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 15,
+      "reel": 2,
+      "stop": 404,
+      "symbols": [
+        "WILD",
+        "H4",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 15,
+      "reel": 3,
+      "stop": 38,
+      "symbols": [
+        "WILD",
+        "H4",
+        "A"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 15,
+      "reel": 4,
+      "stop": 121,
+      "symbols": [
+        "H3",
+        "A",
+        "H1"
+      ]
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 16,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 16,
+      "reel": 0,
+      "stop": 65,
+      "symbols": [
+        "H1",
+        "J",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 16,
+      "reel": 1,
+      "stop": 73,
+      "symbols": [
+        "K",
+        "H1",
+        "H2"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 16,
+      "reel": 2,
+      "stop": 105,
+      "symbols": [
+        "H4",
+        "H2",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 16,
+      "reel": 3,
+      "stop": 135,
+      "symbols": [
+        "H2",
+        "H3",
+        "WILD"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 16,
+      "reel": 4,
+      "stop": 19,
+      "symbols": [
+        "H1",
+        "H4",
+        "H3"
+      ]
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 16,
+      "lineId": "L4",
+      "amount": 750,
+      "tier": "medium"
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 17,
+      "kind": "free"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 17,
+      "reel": 0,
+      "stop": 417,
+      "symbols": [
+        "H4",
+        "K",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 17,
+      "reel": 1,
+      "stop": 434,
+      "symbols": [
+        "H3",
+        "H2",
+        "H1"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 17,
+      "reel": 2,
+      "stop": 36,
+      "symbols": [
+        "Q",
+        "H2",
+        "WILD"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 17,
+      "reel": 3,
+      "stop": 163,
+      "symbols": [
+        "H4",
+        "H3",
+        "K"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 17,
+      "reel": 4,
+      "stop": 311,
+      "symbols": [
+        "Q",
+        "H4",
+        "H2"
+      ]
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 17,
+      "lineId": "L3",
+      "amount": 750,
+      "tier": "medium"
+    },
+    {
+      "type": "feature:exited",
+      "stepIndex": 18,
+      "featureId": "free-spins",
+      "featureWin": 2670
+    },
+    {
+      "type": "round:settled",
+      "roundId": "r44e3751ce0a74b9f",
+      "win": 2870
+    }
+  ]
+}

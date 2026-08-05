@@ -1,15 +1,22 @@
 {
   "gameId": "classic-5x3",
   "rtpConfigId": "standard-9650",
-  "specFingerprint": "k66:bf31f851",
-  "seeds": [
+  "specFingerprint": "k66:b5445690",
+  "size": 50,
+  "absentBehaviours": [
+    "wild-line-win"
+  ],
+  "cases": [
     {
       "id": "zero-win",
       "describes": "a losing round",
       "seed": "430f34a6f7e8415257bf9556f7861be7bf064b0051658bb243fcc40c857b7c94",
       "roundId": "r430f34a6f7e84152",
       "totalWin": 0,
-      "steps": 1
+      "steps": 1,
+      "events": 8,
+      "kind": "behaviour",
+      "winBucket": "0x"
     },
     {
       "id": "small-win",
@@ -17,39 +24,65 @@
       "seed": "fff8106fb1e092f60c42eb40cd9f83db6e8f6c86e5a80a1a7416f2be3a40fea0",
       "roundId": "rfff8106fb1e092f6",
       "totalWin": 150,
-      "steps": 1
+      "steps": 1,
+      "events": 9,
+      "kind": "behaviour",
+      "winBucket": "(1,3]x"
     },
     {
       "id": "single-line-win",
       "describes": "exactly one paying line",
-      "seed": "fff8106fb1e092f60c42eb40cd9f83db6e8f6c86e5a80a1a7416f2be3a40fea0",
-      "roundId": "rfff8106fb1e092f6",
+      "seed": "c4952507eb0c7046fb8484fa69027347647a9492404626c5571746a2df952663",
+      "roundId": "rc4952507eb0c7046",
+      "totalWin": 100,
+      "steps": 1,
+      "events": 9,
+      "kind": "behaviour",
+      "winBucket": "(0,1]x"
+    },
+    {
+      "id": "two-line-win",
+      "describes": "exactly two paying lines",
+      "seed": "7e13c54ff37cb2e8ce7a21470a8011e175c91ad33b5c277cdedf4a2c6b4dc855",
+      "roundId": "r7e13c54ff37cb2e8",
+      "totalWin": 100,
+      "steps": 1,
+      "events": 10,
+      "kind": "behaviour",
+      "winBucket": "(0,1]x"
+    },
+    {
+      "id": "low-symbol-only",
+      "describes": "only card-glyph symbols paying",
+      "seed": "819bf94fd40f8b3cafe7cae47df0803e834b9d9e3ff909f78ce8e17f5b00a78b",
+      "roundId": "r819bf94fd40f8b3c",
+      "totalWin": 50,
+      "steps": 1,
+      "events": 10,
+      "kind": "behaviour",
+      "winBucket": "(0,1]x"
+    },
+    {
+      "id": "high-symbol-win",
+      "describes": "a top-tier symbol paying",
+      "seed": "d352c33b046ca8865f68592237cf168b79a108fd421f29e0df788fad6be9a2b1",
+      "roundId": "rd352c33b046ca886",
       "totalWin": 150,
-      "steps": 1
+      "steps": 1,
+      "events": 9,
+      "kind": "behaviour",
+      "winBucket": "(1,3]x"
     },
     {
-      "id": "multi-line-win",
-      "describes": "three or more paying lines at once",
-      "seed": "ac565abe32050d9cc07b1d1125c08bcccb5f08b56efe5d6b1d435e7700123fc8",
-      "roundId": "rac565abe32050d9c",
-      "totalWin": 165,
-      "steps": 1
-    },
-    {
-      "id": "max-lines-win",
-      "describes": "six or more paying lines at once",
-      "seed": "163f26c1be407f50f3a3157ec77c23538a610f2b664a30ea629e4d4d4d23f5e3",
-      "roundId": "r163f26c1be407f50",
-      "totalWin": 9875,
-      "steps": 13
-    },
-    {
-      "id": "big-win",
-      "describes": "a round paying 50x bet or more",
-      "seed": "163f26c1be407f50f3a3157ec77c23538a610f2b664a30ea629e4d4d4d23f5e3",
-      "roundId": "r163f26c1be407f50",
-      "totalWin": 9875,
-      "steps": 13
+      "id": "wild-substituted-win",
+      "describes": "a wild standing in for another symbol",
+      "seed": "b9c510eff7744abd174474bb28a9b7b67d90b3392be0784b6de9d9ddd65c0d85",
+      "roundId": "rb9c510eff7744abd",
+      "totalWin": 25,
+      "steps": 1,
+      "events": 9,
+      "kind": "behaviour",
+      "winBucket": "(0,1]x"
     },
     {
       "id": "near-miss",
@@ -57,23 +90,120 @@
       "seed": "cc6cb7bb4eb1c34081bd34b09880f81bc3b2b147d66d2d0526823b7814f740ab",
       "roundId": "rcc6cb7bb4eb1c340",
       "totalWin": 0,
-      "steps": 1
+      "steps": 1,
+      "events": 8,
+      "kind": "behaviour",
+      "winBucket": "0x"
+    },
+    {
+      "id": "four-of-a-kind",
+      "describes": "a four-symbol run",
+      "seed": "d568aefce69cb1a477ea2e5f09c317f5aa5b300e979ce88b7ef42e181d96f064",
+      "roundId": "rd568aefce69cb1a4",
+      "totalWin": 375,
+      "steps": 1,
+      "events": 9,
+      "kind": "behaviour",
+      "winBucket": "(3,10]x"
+    },
+    {
+      "id": "multi-line-win",
+      "describes": "three or more paying lines at once",
+      "seed": "ac565abe32050d9cc07b1d1125c08bcccb5f08b56efe5d6b1d435e7700123fc8",
+      "roundId": "rac565abe32050d9c",
+      "totalWin": 165,
+      "steps": 1,
+      "events": 11,
+      "kind": "behaviour",
+      "winBucket": "(1,3]x"
+    },
+    {
+      "id": "anticipation",
+      "describes": "a spin the director builds anticipation on",
+      "seed": "edf01e26053c0695663c23a2ab1d422c6d7cc6ad084d646f3fb970be4a91caf4",
+      "roundId": "redf01e26053c0695",
+      "totalWin": 150,
+      "steps": 1,
+      "events": 9,
+      "kind": "behaviour",
+      "winBucket": "(1,3]x"
     },
     {
       "id": "scatter-pay",
-      "describes": "a scatter pay that also triggers the feature",
+      "describes": "a scatter pay off the total bet",
       "seed": "83c94a5dcff8fab2fd925bd84c125af761b9747f1c5238f929e241f0857c394a",
       "roundId": "r83c94a5dcff8fab2",
       "totalWin": 1100,
-      "steps": 13
+      "steps": 13,
+      "events": 74,
+      "kind": "behaviour",
+      "winBucket": "(10,30]x"
+    },
+    {
+      "id": "five-of-a-kind",
+      "describes": "a full five-symbol run",
+      "seed": "0e5ba9ab0165ba54f6e7b5c7abd6cd74dd39c923c9c267882036a048d5455166",
+      "roundId": "r0e5ba9ab0165ba54",
+      "totalWin": 1000,
+      "steps": 1,
+      "events": 9,
+      "kind": "behaviour",
+      "winBucket": "(3,10]x"
+    },
+    {
+      "id": "max-lines-win",
+      "describes": "six or more paying lines at once",
+      "seed": "163f26c1be407f50f3a3157ec77c23538a610f2b664a30ea629e4d4d4d23f5e3",
+      "roundId": "r163f26c1be407f50",
+      "totalWin": 9875,
+      "steps": 13,
+      "events": 83,
+      "kind": "behaviour",
+      "winBucket": "(30,100]x"
+    },
+    {
+      "id": "big-win",
+      "describes": "a round paying 50x bet or more",
+      "seed": "843144b9944a076b5f2dff82ff25032a678bc890d50532ee2b521a4deb4c6f4c",
+      "roundId": "r843144b9944a076b",
+      "totalWin": 5075,
+      "steps": 1,
+      "events": 10,
+      "kind": "behaviour",
+      "winBucket": "(30,100]x"
     },
     {
       "id": "feature-trigger",
       "describes": "free spins entered and exited",
-      "seed": "83c94a5dcff8fab2fd925bd84c125af761b9747f1c5238f929e241f0857c394a",
-      "roundId": "r83c94a5dcff8fab2",
-      "totalWin": 1100,
-      "steps": 13
+      "seed": "d2421a2e0320a47d9d0ffb26dcd6e0ee3654e843a83083dcdf7e74995072bfe2",
+      "roundId": "rd2421a2e0320a47d",
+      "totalWin": 2915,
+      "steps": 13,
+      "events": 77,
+      "kind": "behaviour",
+      "winBucket": "(10,30]x"
+    },
+    {
+      "id": "huge-win",
+      "describes": "a round paying 200x bet or more",
+      "seed": "1007d2ec5861041881df375cea3a5fbc1039d069c43821904e6e43d881b00053",
+      "roundId": "r1007d2ec58610418",
+      "totalWin": 31295,
+      "steps": 13,
+      "events": 86,
+      "kind": "behaviour",
+      "winBucket": ">300x"
+    },
+    {
+      "id": "feature-big-win",
+      "describes": "a feature paying 100x bet or more",
+      "seed": "8cee351995a55a9838ffb99a811a910726c09eda87e470a4821df707c92f3ef3",
+      "roundId": "r8cee351995a55a98",
+      "totalWin": 21020,
+      "steps": 13,
+      "events": 80,
+      "kind": "behaviour",
+      "winBucket": "(100,300]x"
     },
     {
       "id": "feature-retrigger",
@@ -81,7 +211,351 @@
       "seed": "44e3751ce0a74b9fced94878ad30cc316612aeb24d4e0568a8773a706cad8da4",
       "roundId": "r44e3751ce0a74b9f",
       "totalWin": 2870,
-      "steps": 19
+      "steps": 19,
+      "events": 108,
+      "kind": "behaviour",
+      "winBucket": "(10,30]x"
+    },
+    {
+      "id": "feature-trigger-four",
+      "describes": "four scatters — the larger award",
+      "seed": "b7fd1ab970440ba62388aa7465159f381a90287940c316a52189541017668fb8",
+      "roundId": "rb7fd1ab970440ba6",
+      "totalWin": 12250,
+      "steps": 24,
+      "events": 150,
+      "kind": "behaviour",
+      "winBucket": "(100,300]x"
+    },
+    {
+      "id": "long-round",
+      "describes": "a round of 20 or more steps",
+      "seed": "4d3e1a267c664ab9ebdc0d2c91bd4976fe17d4b8c205c877520d04e091e49973",
+      "roundId": "r4d3e1a267c664ab9",
+      "totalWin": 21900,
+      "steps": 25,
+      "events": 150,
+      "kind": "behaviour",
+      "winBucket": "(100,300]x"
+    },
+    {
+      "id": "feature-dry",
+      "describes": "a feature that pays little",
+      "seed": "1048c5d9423fdeab2091dae280a2dca20a8b75ea545d81706f46b4c68ff8ef05",
+      "roundId": "r1048c5d9423fdeab",
+      "totalWin": 695,
+      "steps": 13,
+      "events": 74,
+      "kind": "behaviour",
+      "winBucket": "(3,10]x"
+    },
+    {
+      "id": "coverage-0x-0",
+      "describes": "coverage: a round in the 0x band",
+      "seed": "1d7444dcc08e49468c30916ea50c3be39a71bc142a3546b6e06dbef5c02aa3fb",
+      "roundId": "r1d7444dcc08e4946",
+      "totalWin": 0,
+      "steps": 1,
+      "events": 8,
+      "kind": "coverage",
+      "winBucket": "0x"
+    },
+    {
+      "id": "coverage-01x-0",
+      "describes": "coverage: a round in the (0,1]x band",
+      "seed": "cbd5abf55a95e6e090e24075a99655edbb568aca095de26f5c8182260ec416f9",
+      "roundId": "rcbd5abf55a95e6e0",
+      "totalWin": 40,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(0,1]x"
+    },
+    {
+      "id": "coverage-13x-0",
+      "describes": "coverage: a round in the (1,3]x band",
+      "seed": "ace4034a860daaf9bc872de79aa875c70e2c4431490ba7ba9800529abae901b4",
+      "roundId": "race4034a860daaf9",
+      "totalWin": 150,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(1,3]x"
+    },
+    {
+      "id": "coverage-310x-0",
+      "describes": "coverage: a round in the (3,10]x band",
+      "seed": "fc894e3d7928d7147887fde7d1c89ff8dacc3897d60bd6d055989c5e02b388bf",
+      "roundId": "rfc894e3d7928d714",
+      "totalWin": 1000,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(3,10]x"
+    },
+    {
+      "id": "coverage-1030x-0",
+      "describes": "coverage: a round in the (10,30]x band",
+      "seed": "16837b00e11bd6b535be091605431d69df1b1ea014ef34aa317f38d9b72dec9d",
+      "roundId": "r16837b00e11bd6b5",
+      "totalWin": 1150,
+      "steps": 1,
+      "events": 10,
+      "kind": "coverage",
+      "winBucket": "(10,30]x"
+    },
+    {
+      "id": "coverage-30100x-0",
+      "describes": "coverage: a round in the (30,100]x band",
+      "seed": "6f3e2b7827c3f569e0bc32225a9c3d546681c781d4c611544dcc784000eac449",
+      "roundId": "r6f3e2b7827c3f569",
+      "totalWin": 5040,
+      "steps": 1,
+      "events": 10,
+      "kind": "coverage",
+      "winBucket": "(30,100]x"
+    },
+    {
+      "id": "coverage-100300x-0",
+      "describes": "coverage: a round in the (100,300]x band",
+      "seed": "7d65b842f2dec229f4e260c55993bc97097d4d14d0e6263b3b00ad694ba50825",
+      "roundId": "r7d65b842f2dec229",
+      "totalWin": 10225,
+      "steps": 1,
+      "events": 13,
+      "kind": "coverage",
+      "winBucket": "(100,300]x"
+    },
+    {
+      "id": "coverage-0x-1",
+      "describes": "coverage: a round in the 0x band",
+      "seed": "9ed10a637b16dea6cc186a7aca4a0cb06faf8e4c4bf2d8b18a1b33a3799465d5",
+      "roundId": "r9ed10a637b16dea6",
+      "totalWin": 0,
+      "steps": 1,
+      "events": 8,
+      "kind": "coverage",
+      "winBucket": "0x"
+    },
+    {
+      "id": "coverage-01x-1",
+      "describes": "coverage: a round in the (0,1]x band",
+      "seed": "420c79a6718cc382e920b6cb3e623e4999cb88538aaf3e959129ed9f0f5442ae",
+      "roundId": "r420c79a6718cc382",
+      "totalWin": 100,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(0,1]x"
+    },
+    {
+      "id": "coverage-13x-1",
+      "describes": "coverage: a round in the (1,3]x band",
+      "seed": "8a5610576db410eac3aa5bb5d0e76b8329cec55e396b41503aceef0ee3f1b836",
+      "roundId": "r8a5610576db410ea",
+      "totalWin": 150,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(1,3]x"
+    },
+    {
+      "id": "coverage-310x-1",
+      "describes": "coverage: a round in the (3,10]x band",
+      "seed": "9f35e05b4b7f2a84ea9c72c24390af3910d2c44a8a6800f3574e3ef4a2498322",
+      "roundId": "r9f35e05b4b7f2a84",
+      "totalWin": 500,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(3,10]x"
+    },
+    {
+      "id": "coverage-1030x-1",
+      "describes": "coverage: a round in the (10,30]x band",
+      "seed": "4e7b54aab55895b911edf1aebaa95bf623821070bda9392a1fdad03b686ac1fb",
+      "roundId": "r4e7b54aab55895b9",
+      "totalWin": 1375,
+      "steps": 1,
+      "events": 10,
+      "kind": "coverage",
+      "winBucket": "(10,30]x"
+    },
+    {
+      "id": "coverage-30100x-1",
+      "describes": "coverage: a round in the (30,100]x band",
+      "seed": "3a69ab0da94a45830469ae6c518932959b12c0aaba11632ef0a758a945c16665",
+      "roundId": "r3a69ab0da94a4583",
+      "totalWin": 9005,
+      "steps": 13,
+      "events": 84,
+      "kind": "coverage",
+      "winBucket": "(30,100]x"
+    },
+    {
+      "id": "coverage-100300x-1",
+      "describes": "coverage: a round in the (100,300]x band",
+      "seed": "1e72cf4ede041977cf061dbb12f139883b06f976388571973c9fbe98d9c06e6d",
+      "roundId": "r1e72cf4ede041977",
+      "totalWin": 18845,
+      "steps": 13,
+      "events": 81,
+      "kind": "coverage",
+      "winBucket": "(100,300]x"
+    },
+    {
+      "id": "coverage-0x-2",
+      "describes": "coverage: a round in the 0x band",
+      "seed": "68c7e530001c01a30e6d7a9aae68811ef16a87c4a706eaf33c705eae170d34ff",
+      "roundId": "r68c7e530001c01a3",
+      "totalWin": 0,
+      "steps": 1,
+      "events": 8,
+      "kind": "coverage",
+      "winBucket": "0x"
+    },
+    {
+      "id": "coverage-01x-2",
+      "describes": "coverage: a round in the (0,1]x band",
+      "seed": "602e74e1d8ad6cb05e7867d4b892b159f80875f327a295074a08a1ff99ff653d",
+      "roundId": "r602e74e1d8ad6cb0",
+      "totalWin": 100,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(0,1]x"
+    },
+    {
+      "id": "coverage-13x-2",
+      "describes": "coverage: a round in the (1,3]x band",
+      "seed": "41bf6d6b229c9be226f52bee2f1be05ed829b0aae70214811e8f55858824d3a6",
+      "roundId": "r41bf6d6b229c9be2",
+      "totalWin": 115,
+      "steps": 1,
+      "events": 10,
+      "kind": "coverage",
+      "winBucket": "(1,3]x"
+    },
+    {
+      "id": "coverage-310x-2",
+      "describes": "coverage: a round in the (3,10]x band",
+      "seed": "508af1987fc9005a97a25ae787147028cdc101fee0053aff9414e4686f503bd4",
+      "roundId": "r508af1987fc9005a",
+      "totalWin": 500,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(3,10]x"
+    },
+    {
+      "id": "coverage-1030x-2",
+      "describes": "coverage: a round in the (10,30]x band",
+      "seed": "0118a5f140a01f37440528f3d10917afd1261b60da83b4ef3decc9c3ad60087b",
+      "roundId": "r0118a5f140a01f37",
+      "totalWin": 1400,
+      "steps": 1,
+      "events": 12,
+      "kind": "coverage",
+      "winBucket": "(10,30]x"
+    },
+    {
+      "id": "coverage-30100x-2",
+      "describes": "coverage: a round in the (30,100]x band",
+      "seed": "eb0d3797d81a67fe305763650dba41fff8f0219b212c1075d107ea37b97f67fd",
+      "roundId": "reb0d3797d81a67fe",
+      "totalWin": 5325,
+      "steps": 1,
+      "events": 11,
+      "kind": "coverage",
+      "winBucket": "(30,100]x"
+    },
+    {
+      "id": "coverage-0x-3",
+      "describes": "coverage: a round in the 0x band",
+      "seed": "8f58d6431baf859b613bde579c881bcfcc8c7dc29d1535c43c496db5f0a87f80",
+      "roundId": "r8f58d6431baf859b",
+      "totalWin": 0,
+      "steps": 1,
+      "events": 8,
+      "kind": "coverage",
+      "winBucket": "0x"
+    },
+    {
+      "id": "coverage-01x-3",
+      "describes": "coverage: a round in the (0,1]x band",
+      "seed": "575fa2b9f203fbf455bd344a334c47c06c98197a072ad1a14dde7d4f504a6d75",
+      "roundId": "r575fa2b9f203fbf4",
+      "totalWin": 40,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(0,1]x"
+    },
+    {
+      "id": "coverage-13x-3",
+      "describes": "coverage: a round in the (1,3]x band",
+      "seed": "3e68182eb9e1df0952dc7d9ec4042781c05a60458f4019b5b21e6fa6a1eb79cd",
+      "roundId": "r3e68182eb9e1df09",
+      "totalWin": 250,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(1,3]x"
+    },
+    {
+      "id": "coverage-310x-3",
+      "describes": "coverage: a round in the (3,10]x band",
+      "seed": "a12b52b7981dfceffb81a611984d12ba87bc15743d024855e322e2c8815f3f37",
+      "roundId": "ra12b52b7981dfcef",
+      "totalWin": 350,
+      "steps": 1,
+      "events": 12,
+      "kind": "coverage",
+      "winBucket": "(3,10]x"
+    },
+    {
+      "id": "coverage-1030x-3",
+      "describes": "coverage: a round in the (10,30]x band",
+      "seed": "4e6ccb7be9ca5a8ad314f6f686b400e64b0bb7be83d1892eba47601b8abfde8a",
+      "roundId": "r4e6ccb7be9ca5a8a",
+      "totalWin": 1400,
+      "steps": 1,
+      "events": 11,
+      "kind": "coverage",
+      "winBucket": "(10,30]x"
+    },
+    {
+      "id": "coverage-30100x-3",
+      "describes": "coverage: a round in the (30,100]x band",
+      "seed": "4b6bd1afb10edc454d24f2dabff3f56029ba71f61283d366aa91555598a9299b",
+      "roundId": "r4b6bd1afb10edc45",
+      "totalWin": 5000,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(30,100]x"
+    },
+    {
+      "id": "coverage-0x-4",
+      "describes": "coverage: a round in the 0x band",
+      "seed": "7ddf2a707ec74a5d03110aef82f74b48d87d850c41a369d11673aa5601a197dd",
+      "roundId": "r7ddf2a707ec74a5d",
+      "totalWin": 0,
+      "steps": 1,
+      "events": 8,
+      "kind": "coverage",
+      "winBucket": "0x"
+    },
+    {
+      "id": "coverage-01x-4",
+      "describes": "coverage: a round in the (0,1]x band",
+      "seed": "3d50b58e956c6c08142401bb6e99a00dc8063e20c70c95d1fbcc4f2fe7316ea3",
+      "roundId": "r3d50b58e956c6c08",
+      "totalWin": 100,
+      "steps": 1,
+      "events": 9,
+      "kind": "coverage",
+      "winBucket": "(0,1]x"
     }
   ]
 }

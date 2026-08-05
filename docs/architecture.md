@@ -155,7 +155,8 @@ the same declared return.
 | s02 | determinism (10k seeds, byte-identical), round invariants, state machine, headlessness | ~5 s |
 | s03 | tuner converges from a detuned start; verification sized so ±0.05% is ≥3σ | ~15-30 min |
 | s04 | 10⁶-ticket pool: 12 gates, exact aggregate replay, tamper detection | ~1 min |
-| s05 | event log is an exact retelling of the scenario, in Node **and** in a browser | ~30 s |
+| s05 | event log is an exact retelling of the scenario, in Node **and** in a browser | ~40 s |
+| s06 | 50-case golden corpus, 8 visual baselines at 0.1%, asset audit, 60 fps smoke, fault injection | ~2 min |
 
 Gate protocol (ADR-0002): `gates/sNN.sh` sources `_lib.sh`, wraps work in
 `run_step`, and the `ERR` trap names the failing step. Machine-readable failure
@@ -164,6 +165,27 @@ scraped from bash output — bash cannot describe "symbol H1 on reel 3 is missin
 from the paytable"; the tool that found it can.
 
 ---
+
+## What each gate can see
+
+S6's fault injection makes the division of labour explicit. The two fault
+classes land on **disjoint** sets of gates:
+
+| fault | visual | golden corpus | contract |
+|---|---|---|---|
+| recoloured symbol (pixels, no numbers) | **fails** | passes | passes |
+| changed payout (numbers, no pixels) | passes | **fails** | **fails** |
+
+Two consequences worth internalising:
+
+- **Visual regression cannot see a payout change.** A changed amount moves a few
+  text glyphs — a few hundred pixels out of 921,600, well under the 0.1%
+  threshold. It is not the gate for numeric correctness.
+- **A consistency check cannot catch a bad paytable.** `verifyEventLog` stays
+  clean under the payout fault, because the event log and the scenario both come
+  from the same corrupted spec and agree with each other perfectly while being
+  wrong together. The golden corpus is the only correctness *anchor* in the
+  system; everything else verifies that the parts agree.
 
 ## Where the honest numbers live
 

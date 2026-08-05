@@ -1,0 +1,173 @@
+{
+  "id": "coverage-01x-3",
+  "describes": "coverage: a round in the (0,1]x band",
+  "seed": "575fa2b9f203fbf455bd344a334c47c06c98197a072ad1a14dde7d4f504a6d75",
+  "scenario": {
+    "contractVersion": "round-scenario/1.0.0",
+    "gameId": "classic-5x3",
+    "roundId": "r575fa2b9f203fbf4",
+    "provenance": {
+      "mode": "live-rng",
+      "seed": "575fa2b9f203fbf455bd344a334c47c06c98197a072ad1a14dde7d4f504a6d75"
+    },
+    "steps": [
+      {
+        "kind": "base-spin",
+        "index": 0,
+        "stops": [
+          170,
+          123,
+          494,
+          220,
+          77
+        ],
+        "grid": [
+          [
+            "K",
+            "H3",
+            "H4"
+          ],
+          [
+            "J",
+            "Q",
+            "K"
+          ],
+          [
+            "A",
+            "H3",
+            "K"
+          ],
+          [
+            "H3",
+            "H1",
+            "H4"
+          ],
+          [
+            "H2",
+            "J",
+            "K"
+          ]
+        ],
+        "wins": [
+          {
+            "id": "L20",
+            "kind": "line",
+            "symbolId": "K",
+            "count": 3,
+            "ways": 1,
+            "amount": 40
+          }
+        ],
+        "win": 40
+      }
+    ],
+    "totals": {
+      "bet": 100,
+      "win": 40
+    },
+    "presentation": {
+      "directorId": "default",
+      "version": "1.0.0",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "durationMs": 2096,
+          "reelStopDelaysMs": [
+            451,
+            631,
+            818,
+            1059,
+            1246
+          ],
+          "wins": [
+            {
+              "winId": "L20",
+              "amount": 40,
+              "tier": "small",
+              "durationMs": 600
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "eventLog": [
+    {
+      "type": "round:started",
+      "roundId": "r575fa2b9f203fbf4",
+      "bet": 100
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 0,
+      "kind": "base"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 0,
+      "stop": 170,
+      "symbols": [
+        "K",
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 1,
+      "stop": 123,
+      "symbols": [
+        "J",
+        "Q",
+        "K"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 2,
+      "stop": 494,
+      "symbols": [
+        "A",
+        "H3",
+        "K"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 3,
+      "stop": 220,
+      "symbols": [
+        "H3",
+        "H1",
+        "H4"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 4,
+      "stop": 77,
+      "symbols": [
+        "H2",
+        "J",
+        "K"
+      ]
+    },
+    {
+      "type": "win:presented",
+      "stepIndex": 0,
+      "lineId": "L20",
+      "amount": 40,
+      "tier": "small"
+    },
+    {
+      "type": "round:settled",
+      "roundId": "r575fa2b9f203fbf4",
+      "win": 40
+    }
+  ]
+}

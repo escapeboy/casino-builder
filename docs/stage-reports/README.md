@@ -12,7 +12,7 @@ the part worth reading — what is still risky.
 | [s03](s03.md) | green | RTP verified at 3.01σ — after **four** design defects were found and fixed |
 | [s04](s04.md) | green | 10⁶-ticket pool, 12 gates, one flipped byte detected |
 | [s05](s05.md) | green | browser event log is an exact retelling of the scenario |
-| s06 | not built | visual regression, perf smoke, 50 golden seeds |
+| [s06](s06.md) | green | 50-case corpus, 8 visual baselines, fault injection lands on disjoint gates |
 | s07 | not built | asset generator, validators, spritesheet packer |
 | s08 | not built | `slotforge build`, market fan-out, self-healing loop |
 | s09 | not built | 3 briefs × 2 markets, fully autonomous |
@@ -35,3 +35,14 @@ was aiming at.
 
 None of those are visible from a passing test. They were found by making each
 artefact state its own error bar and then reading it.
+
+**[s06](s06.md)** is the same lesson in a different medium. Its fault-injection
+table shows visual regression cannot see a payout change, and a consistency
+check cannot catch a bad paytable — the event log and the scenario agree with
+each other perfectly while being wrong together. The golden corpus is the only
+correctness anchor; everything else checks that the parts agree.
+
+Generating the visual baselines also found two rendering bugs (clipped symbol
+labels, a banner cutting through the reel frame) that every automated check had
+passed. A baseline records what you accept, so both would have been defended
+forever by the suite that was supposed to catch them.

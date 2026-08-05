@@ -21,6 +21,26 @@ export interface AssetPack {
   readonly baseUrl: string;
 }
 
+function isAssetSlotEntry(value: unknown): value is AssetSlotEntry {
+  if (typeof value !== 'object' || value === null) return false;
+  const slot = value as Record<string, unknown>;
+  return typeof slot.id === 'string' && typeof slot.file === 'string';
+}
+
+/**
+ * Structural check on the manifest.
+ *
+ * A dev server with an SPA fallback answers a missing pack with index.html and
+ * a 200, so "did it parse as a manifest" is the real question — not the status
+ * code. Without this the failure surfaced as `Unexpected token '<'`, which says
+ * nothing about assets.
+ */
+function isAssetPackManifest(value: unknown): value is AssetPackManifest {
+  if (typeof value !== 'object' || value === null) return false;
+  const manifest = value as Record<string, unknown>;
+  return Array.isArray(manifest.slots) && manifest.slots.length > 0 && manifest.slots.every(isAssetSlotEntry);
+}
+
 export class AssetLoadError extends Error {
   readonly slotId: string;
   readonly url: string;
@@ -42,11 +62,26 @@ export class AssetLoadError extends Error {
  */
 export async function loadAssetPack(baseUrl: string): Promise<AssetPack> {
   const root = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  const response = await fetch(`${root}pack.json`);
+  const manifestUrl = `${root}pack.json`;
+  const response = await fetch(manifestUrl);
   if (!response.ok) {
-    throw new AssetLoadError('pack.json', `${root}pack.json`, `HTTP ${String(response.status)}`);
+    throw new AssetLoadError('pack.json', manifestUrl, `HTTP ${String(response.status)}`);
   }
-  const manifest = (await response.json()) as AssetPackManifest;
+
+  // A dev server with an SPA fallback answers a missing pack with index.html and
+  // a 200, so "did it parse as JSON with slots in it" is the real check — not
+  // the status code. Without this the failure surfaced as
+  // `Unexpected token '<'`, which says nothing about assets.
+  let parsed: unknown;
+  try {
+    parsed = await response.json();
+  } catch (error) {
+    throw new AssetLoadError('pack.json', manifestUrl, `response is not JSON (${String(error)})`);
+  }
+  if (!isAssetPackManifest(parsed)) {
+    throw new AssetLoadError('pack.json', manifestUrl, 'not an asset pack manifest');
+  }
+  const manifest: AssetPackManifest = parsed;
 
   const textures = new Map<string, Texture>();
   for (const slot of manifest.slots) {
@@ -59,4 +94,39 @@ export async function loadAssetPack(baseUrl: string): Promise<AssetPack> {
   }
 
   return { manifest, textures, baseUrl: root };
+}
+
+export interface TextureBudgetEntry {
+  readonly id: string;
+  readonly width: number;
+  readonly height: number;
+  readonly bytes: number;
+}
+
+export interface TextureBudget {
+  readonly entries: readonly TextureBudgetEntry[];
+  readonly totalBytes: number;
+  readonly slotCount: number;
+}
+
+/**
+ * Uncompressed GPU footprint of the loaded pack, at 4 bytes per pixel.
+ *
+ * The S6 audit asserts a ceiling on this. It is deliberately the *decoded*
+ * size, not the file size: a 3 KB SVG that rasterises to 2048x2048 costs 16 MB
+ * of VRAM, and file size would hide that entirely.
+ */
+export function textureBudget(pack: AssetPack): TextureBudget {
+  const entries: TextureBudgetEntry[] = [...pack.textures].map(([id, texture]) => ({
+    id,
+    width: texture.width,
+    height: texture.height,
+    bytes: texture.width * texture.height * 4,
+  }));
+  entries.sort((a, b) => b.bytes - a.bytes || (a.id < b.id ? -1 : 1));
+  return {
+    entries,
+    totalBytes: entries.reduce((sum, e) => sum + e.bytes, 0),
+    slotCount: entries.length,
+  };
 }

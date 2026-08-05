@@ -34,6 +34,7 @@ export class PixiStage {
   readonly #bannerText: Text;
   readonly #slotBySymbol: Map<string, string>;
   #unsubscribe: (() => void) | null = null;
+  #idleGrid: readonly (readonly string[])[] | null = null;
 
   constructor(options: StageOptions) {
     this.#spec = options.spec;
@@ -107,7 +108,9 @@ export class PixiStage {
       },
     });
     this.#bannerText.anchor.set(0.5, 0.5);
-    this.#bannerText.position.set(STAGE_WIDTH / 2, 76);
+    // Above the reel frame, not across it: at the default grid size the frame's
+    // top edge sits at y=75, and a centred banner at y=76 cut straight through it.
+    this.#bannerText.position.set(STAGE_WIDTH / 2, Math.max(34, originY - 66));
     this.#root.addChild(this.#bannerText);
   }
 
@@ -123,8 +126,22 @@ export class PixiStage {
     return this.#texture(slot);
   }
 
+  /**
+   * Clears every transient visual back to the idle board.
+   *
+   * Needed by `seekTo` (S6): a visual baseline must depend only on *which*
+   * events have been replayed, never on what was on screen beforehand.
+   */
+  reset(): void {
+    this.#winText.text = '';
+    this.#bannerText.text = '';
+    this.#highlight.clear();
+    if (this.#idleGrid) this.showGrid(this.#idleGrid);
+  }
+
   /** Paints a grid without animation — used for the idle state and screenshots. */
   showGrid(grid: readonly (readonly string[])[]): void {
+    this.#idleGrid = grid;
     grid.forEach((column, col) => {
       column.forEach((symbolId, row) => {
         const sprite = this.#cells[col]?.[row];

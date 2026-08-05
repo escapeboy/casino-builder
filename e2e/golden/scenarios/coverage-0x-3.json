@@ -1,0 +1,149 @@
+{
+  "id": "coverage-0x-3",
+  "describes": "coverage: a round in the 0x band",
+  "seed": "8f58d6431baf859b613bde579c881bcfcc8c7dc29d1535c43c496db5f0a87f80",
+  "scenario": {
+    "contractVersion": "round-scenario/1.0.0",
+    "gameId": "classic-5x3",
+    "roundId": "r8f58d6431baf859b",
+    "provenance": {
+      "mode": "live-rng",
+      "seed": "8f58d6431baf859b613bde579c881bcfcc8c7dc29d1535c43c496db5f0a87f80"
+    },
+    "steps": [
+      {
+        "kind": "base-spin",
+        "index": 0,
+        "stops": [
+          369,
+          73,
+          79,
+          145,
+          446
+        ],
+        "grid": [
+          [
+            "H4",
+            "K",
+            "H3"
+          ],
+          [
+            "Q",
+            "H2",
+            "A"
+          ],
+          [
+            "A",
+            "H4",
+            "WILD"
+          ],
+          [
+            "K",
+            "Q",
+            "A"
+          ],
+          [
+            "H2",
+            "H3",
+            "H4"
+          ]
+        ],
+        "wins": [],
+        "win": 0
+      }
+    ],
+    "totals": {
+      "bet": 100,
+      "win": 0
+    },
+    "presentation": {
+      "directorId": "default",
+      "version": "1.0.0",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "durationMs": 1499,
+          "reelStopDelaysMs": [
+            429,
+            653,
+            860,
+            1041,
+            1249
+          ]
+        }
+      ]
+    }
+  },
+  "eventLog": [
+    {
+      "type": "round:started",
+      "roundId": "r8f58d6431baf859b",
+      "bet": 100
+    },
+    {
+      "type": "spin:started",
+      "stepIndex": 0,
+      "kind": "base"
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 0,
+      "stop": 369,
+      "symbols": [
+        "H4",
+        "K",
+        "H3"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 1,
+      "stop": 73,
+      "symbols": [
+        "Q",
+        "H2",
+        "A"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 2,
+      "stop": 79,
+      "symbols": [
+        "A",
+        "H4",
+        "WILD"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 3,
+      "stop": 145,
+      "symbols": [
+        "K",
+        "Q",
+        "A"
+      ]
+    },
+    {
+      "type": "reel:stopped",
+      "stepIndex": 0,
+      "reel": 4,
+      "stop": 446,
+      "symbols": [
+        "H2",
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "type": "round:settled",
+      "roundId": "r8f58d6431baf859b",
+      "win": 0
+    }
+  ]
+}

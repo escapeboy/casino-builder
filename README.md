@@ -14,7 +14,7 @@ outcome.
 
 ## Status
 
-Stages S0–S5 are built and their gates are green. S6–S9 are not built yet.
+Stages S0–S6 are built and their gates are green. S7–S9 are not built yet.
 
 | stage | what it is | gate |
 |---|---|---|
@@ -24,7 +24,7 @@ Stages S0–S5 are built and their gates are green. S6–S9 are not built yet.
 | S3 Simulator + tuner | 431M rounds/min, RTP driven to ±0.05% | ✅ `gates/s03.sh` |
 | S4 Pools | 10⁶-ticket pools, 12 integrity gates | ✅ `gates/s04.sh` |
 | S5 Presentation | PixiJS shell, event-log contract test in a browser | ✅ `gates/s05.sh` |
-| S6 Verification harness | visual regression, perf smoke, 50 golden seeds | ⬜ not built |
+| S6 Verification harness | 50-case golden corpus, visual regression, perf smoke, fault injection | ✅ `gates/s06.sh` |
 | S7 Asset pipeline | generator, validators, spritesheet packer | ⬜ not built |
 | S8 Orchestrator | `slotforge build`, market fan-out, self-healing | ⬜ not built |
 | S9 Factory validation | 3 briefs × 2 markets, fully autonomous | ⬜ not built |
@@ -95,10 +95,11 @@ packages/
   presentation/    PixiJS player, director, event bus, Vite shell, fixtures
   asset-pipeline/  (S7)
   orchestrator/    (S8)
-e2e/               Playwright browser gates + golden scenario corpus
-gates/             s00 … s05, run-all.sh
+e2e/               Playwright browser gates, golden corpus, visual baselines
+gates/             s00 … s06, run-all.sh
 docs/              architecture.md, decisions/ (ADRs), stage-reports/
 examples/          classic-5x3.json, minimal-3x3.json
+tools/             fault injection used by the S6 gate
 ```
 
 Start with [`docs/architecture.md`](docs/architecture.md) for the contract

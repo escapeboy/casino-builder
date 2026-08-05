@@ -5,18 +5,19 @@ import type { RoundScenario } from '@slotforge/engine-core';
 import { formatViolations, verifyEventLog } from '../packages/presentation/src/contract';
 import type { PresentationEvent } from '../packages/presentation/src/events';
 
-interface GoldenSeed {
+interface GoldenCase {
   id: string;
   describes: string;
   seed: string;
   roundId: string;
   totalWin: number;
   steps: number;
+  events: number;
 }
 
 const golden = JSON.parse(
   readFileSync(resolve(import.meta.dirname, 'golden/seeds.json'), 'utf8'),
-) as { seeds: GoldenSeed[] };
+) as { cases: GoldenCase[] };
 
 interface HarnessState {
   done: boolean;
@@ -53,7 +54,7 @@ async function runRound(page: Page, seed: string): Promise<HarnessState> {
 }
 
 test.describe('S5 presentation contract', () => {
-  for (const seed of golden.seeds) {
+  for (const seed of golden.cases) {
     test(`${seed.id} — ${seed.describes}`, async ({ page }) => {
       const errors = watchErrors(page);
       const state = await runRound(page, seed.seed);
@@ -66,6 +67,7 @@ test.describe('S5 presentation contract', () => {
       expect(scenario.roundId).toBe(seed.roundId);
       expect(scenario.totals.win).toBe(seed.totalWin);
       expect(scenario.steps).toHaveLength(seed.steps);
+      expect(state.eventLog).toHaveLength(seed.events);
 
       // The contract: the event log is an exact retelling of the scenario.
       const violations = verifyEventLog(state.eventLog, scenario);
@@ -76,7 +78,7 @@ test.describe('S5 presentation contract', () => {
   }
 
   test('the director is deterministic across independent loads', async ({ page }) => {
-    const seed = golden.seeds[0]!.seed;
+    const seed = golden.cases[0]!.seed;
     const first = await runRound(page, seed);
     const second = await runRound(page, seed);
 
@@ -87,7 +89,7 @@ test.describe('S5 presentation contract', () => {
   });
 
   test('replaying in the same page produces the same log', async ({ page }) => {
-    const seed = golden.seeds[0]!.seed;
+    const seed = golden.cases[0]!.seed;
     await page.goto(`/?seed=${seed}&headlessFast=1`);
     await page.waitForFunction(() => window.__slotforge?.done === true);
     const first = await page.evaluate(() => JSON.stringify(window.__slotforge.eventLog));
@@ -101,7 +103,7 @@ test.describe('S5 presentation contract', () => {
 
   test('every declared asset slot loads', async ({ page }) => {
     const errors = watchErrors(page);
-    await page.goto(`/?seed=${golden.seeds[0]!.seed}&headlessFast=1&autoplay=0`);
+    await page.goto(`/?seed=${golden.cases[0]!.seed}&headlessFast=1&autoplay=0`);
     await page.waitForFunction(() => window.__slotforge?.ready === true);
 
     const loaded = await page.evaluate(async () => {

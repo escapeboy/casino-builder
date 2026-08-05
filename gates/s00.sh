@@ -62,10 +62,24 @@ check_workspace_layout() {
   gate_info "6 packages present"
 }
 
+# A scratch test that survives into `pnpm test` silently turns a 3-second CI
+# loop into a 6-minute one. A leftover `_tune.test.ts` did exactly that.
+check_no_scratch_tests() {
+  local strays
+  strays=$(find "$REPO_ROOT/packages" -path '*/test/*' -name '_*.test.ts' | sed "s|$REPO_ROOT/||")
+  if [ -n "$strays" ]; then
+    gate_warn "scratch test files found:"
+    echo "$strays" | while read -r f; do gate_warn "  $f"; done
+    gate_fail "underscore-prefixed test files are scratch; delete them or move heavy work to vitest.slow.config.ts"
+  fi
+  gate_info "no scratch test files"
+}
+
 run_step "node/pnpm versions"        check_node_major
 run_step "pnpm install"              install_deps
 run_step "workspace layout"          check_workspace_layout
 run_step "pnpm ci:all"               pnpm ci:all
+run_step "no scratch tests"          check_no_scratch_tests
 run_step "gate-runner convention"    check_gate_convention
 
 gate_pass
