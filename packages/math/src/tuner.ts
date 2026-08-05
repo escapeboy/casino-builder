@@ -287,6 +287,14 @@ export async function tuneRtp(
   const walkTolerance = toleranceBps / 3;
   const anchorTolerance = toleranceBps / 2;
 
+  // How much RTP one swap on each ladder rung actually moves, learned as the
+  // walk goes. Without this the climb only ever takes its *smallest* step
+  // (~0.7 bps), which cannot close a large gap inside the iteration budget:
+  // recovering from a deliberate detune needs ~34 bps, i.e. ~48 smallest-step
+  // moves against a budget of 50 measurements. Matching the step to the
+  // distance is what makes the fine phase usable from far away as well as near.
+  const rungEffectBps = new Map<string, number>();
+
   for (let attempt = 0; attempt < 3 && budgetLeft() > 3; attempt++) {
     if (distance(best.rtpBps) <= anchorTolerance) break;
 
@@ -298,9 +306,21 @@ export async function tuneRtp(
     while (moved && offBy(cheap) > walkTolerance && budgetLeft() > 3) {
       moved = false;
       const raise = cheap.rtpBps < cheapTarget;
-      for (const candidate of fineMoves(cheap.candidate, ladder, raise, spec, rtpConfigId)) {
+      const remaining = offBy(cheap);
+      for (const move of fineMoves(
+        cheap.candidate,
+        ladder,
+        raise,
+        spec,
+        rtpConfigId,
+        rungEffectBps,
+        remaining,
+      )) {
         if (budgetLeft() <= 3) break;
-        const m = await measure(candidate, 'climb', opts.climbSpins, opts.tuneSeed);
+        const m = await measure(move.candidate, 'climb', opts.climbSpins, opts.tuneSeed);
+        // Learn the rung's size whether or not the move is kept — a rejected
+        // overshoot is exactly how we find out a rung is too coarse.
+        rungEffectBps.set(move.rung, Math.abs(m.rtpBps - cheap.rtpBps));
         if (offBy(m) < offBy(cheap)) {
           cheap = m;
           markAccepted();
@@ -430,15 +450,43 @@ function swapCell(strip: readonly string[], from: string, to: string): string[] 
   return next;
 }
 
-/** Candidate one-cell edits, ordered smallest expected RTP effect first. */
+export interface RungMove {
+  readonly rung: string;
+  readonly candidate: Candidate;
+}
+
+/**
+ * Candidate one-cell edits, ordered so the step size suits the distance left.
+ *
+ * Rungs whose measured effect would overshoot `remainingBps` are skipped, and
+ * the rest are tried coarsest-first so a long walk uses big strides and the
+ * final approach uses the smallest one. A rung nobody has measured yet is
+ * always allowed through once — that is how its size gets learned.
+ */
 function* fineMoves(
   current: Candidate,
   ladder: readonly LadderStep[],
   raiseRtp: boolean,
   spec: GameSpec,
   rtpConfigId: string,
-): Generator<Candidate> {
-  for (const step of ladder) {
+  rungEffectBps: ReadonlyMap<string, number>,
+  remainingBps: number,
+): Generator<RungMove> {
+  const usable = ladder
+    .map((step) => ({ step, rung: `${step.cheaper}->${step.dearer}` }))
+    .filter(({ rung }) => {
+      const known = rungEffectBps.get(rung);
+      return known === undefined || known <= remainingBps * 1.3;
+    })
+    .sort((a, b) => {
+      const ea = rungEffectBps.get(a.rung) ?? Number.POSITIVE_INFINITY;
+      const eb = rungEffectBps.get(b.rung) ?? Number.POSITIVE_INFINITY;
+      // Largest usable stride first; unmeasured rungs lead so they get sized.
+      if (ea !== eb) return eb - ea;
+      return b.step.gap - a.step.gap;
+    });
+
+  for (const { step, rung } of usable) {
     const from = raiseRtp ? step.cheaper : step.dearer;
     const to = raiseRtp ? step.dearer : step.cheaper;
     for (let reel = 0; reel < current.base.length; reel++) {
@@ -448,10 +496,13 @@ function* fineMoves(
       if (!swapped) continue;
       const base = current.base.map((s, i) => (i === reel ? swapped : s));
       yield {
-        tilt: current.tilt,
-        base,
-        feature: current.feature,
-        spec: withStripArrays(spec, rtpConfigId, base, current.feature),
+        rung,
+        candidate: {
+          tilt: current.tilt,
+          base,
+          feature: current.feature,
+          spec: withStripArrays(spec, rtpConfigId, base, current.feature),
+        },
       };
     }
   }
