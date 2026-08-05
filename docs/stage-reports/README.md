@@ -15,8 +15,8 @@ the part worth reading — what is still risky.
 | [s06.5](s06.5.md) | green | RTP computed exactly: 0.46σ from a 500M-round simulation; s03 16 min → 2 min |
 | [s06](s06.md) | green | 50-case corpus, 8 visual baselines, fault injection lands on disjoint gates |
 | [s07](s07.md) | green | generated packs replace fixtures; S5/S6 green on real pipeline output |
-| s08 | not built | `slotforge build`, market fan-out, self-healing loop |
-| s09 | not built | 3 briefs × 2 markets, fully autonomous |
+| [s08](s08.md) | green | brief → built, tuned, market-split game in ~6 s |
+| [s09](s09.md) | green | 3 briefs, 6 builds, 40/40 gates first attempt, 16.8 s total |
 
 ## Reading them in order
 

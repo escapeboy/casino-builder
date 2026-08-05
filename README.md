@@ -14,7 +14,7 @@ outcome.
 
 ## Status
 
-Stages S0–S7 are built and their gates are green. S8–S9 are not built yet.
+**All ten stages are built and every gate is green.**
 
 | stage | what it is | gate |
 |---|---|---|
@@ -26,8 +26,8 @@ Stages S0–S7 are built and their gates are green. S8–S9 are not built yet.
 | S5 Presentation | PixiJS shell, event-log contract test in a browser | ✅ `gates/s05.sh` |
 | S6 Verification harness | 50-case golden corpus, visual regression, perf smoke, fault injection | ✅ `gates/s06.sh` |
 | S7 Asset pipeline | procedural generator, pixel validators, maxrects packer | ✅ `gates/s07.sh` |
-| S8 Orchestrator | `slotforge build`, market fan-out, self-healing | ⬜ not built |
-| S9 Factory validation | 3 briefs × 2 markets, fully autonomous | ⬜ not built |
+| S8 Orchestrator | `slotforge build`, market fan-out, self-healing | ✅ `gates/s08.sh` |
+| S9 Factory validation | 3 briefs × 2 markets, fully autonomous | ✅ `gates/s09.sh` |
 
 `README` claims nothing a gate does not check. See
 [`docs/stage-reports/`](docs/stage-reports/) for what each stage actually
@@ -48,6 +48,19 @@ Run a single gate:
 ```bash
 ./gates/run-all.sh s02
 ```
+
+### Brief to playable game, one command
+
+```bash
+pnpm --filter @slotforge/math build
+pnpm --filter @slotforge/asset-pipeline build
+pnpm --filter @slotforge/orchestrator build
+node packages/orchestrator/dist/cli.mjs build --brief briefs/frost-vault.md --out games
+```
+
+Authors the spec, tunes every RTP config, generates and validates the art, fans
+out across markets (generating a pool where a market needs one) and writes a
+compliance package. ~6 seconds.
 
 ### Play a round in a browser
 
@@ -94,10 +107,11 @@ packages/
   math/            simulator, RTP tuner, pool generator + pool gates
   presentation/    PixiJS player, director, event bus, Vite shell, fixtures
   asset-pipeline/  generator, rasteriser, validators, spritesheet packer
-  orchestrator/    (S8)
+  orchestrator/    brief parsing, spec authoring, market fan-out, self-healing
 e2e/               Playwright browser gates, golden corpus, visual baselines
-gates/             s00 … s07, run-all.sh
+gates/             s00 … s09, run-all.sh
 docs/              architecture.md, decisions/ (ADRs), stage-reports/
+briefs/            frost-vault.md, tidepool-run.md, emberwright.md
 examples/          classic-5x3.json, minimal-3x3.json
 tools/             fault injection used by the S6 gate
 ```

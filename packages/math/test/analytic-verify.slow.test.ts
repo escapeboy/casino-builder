@@ -27,7 +27,7 @@ describe('S3 gate — analytic RTP is exact', () => {
     const standardError = (metrics.volatilityIndex / 1.96 / Math.sqrt(rounds)) * 10000;
     const delta = analytic.rtpBps - simulated;
 
-    // eslint-disable-next-line no-console
+     
     console.log(
       `analytic ${(analytic.rtpBps / 100).toFixed(4)}% vs simulated ${(simulated / 100).toFixed(4)}% ` +
         `over ${(rounds / 1e6).toFixed(0)}M rounds — delta ${delta.toFixed(2)} bps ` +

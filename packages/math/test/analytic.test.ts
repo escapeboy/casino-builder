@@ -30,7 +30,7 @@ function expectAgreement(g: CompiledGame, rounds: number, sigmas = 4, label = ''
   const standardError = (metrics.volatilityIndex / 1.96 / Math.sqrt(rounds)) * 10000;
   const delta = Math.abs(analytic.rtpBps - simulated);
 
-  // eslint-disable-next-line no-console
+   
   console.log(
     `${label || g.spec.id}: analytic ${(analytic.rtpBps / 100).toFixed(4)}% vs ` +
       `simulated ${(simulated / 100).toFixed(4)}% over ${(rounds / 1e6).toFixed(0)}M ` +

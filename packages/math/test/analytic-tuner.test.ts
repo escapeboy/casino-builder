@@ -44,7 +44,7 @@ describe('S3 gate — analytic tuner convergence', () => {
     const result = tuneAnalytic(detuned, configId);
     const elapsed = performance.now() - started;
 
-    // eslint-disable-next-line no-console
+     
     console.log(
       `${name}: ${(before / 100).toFixed(3)}% -> ${(result.analyticRtpBps / 100).toFixed(4)}% ` +
         `in ${String(result.iterations.length)} evaluations, ${elapsed.toFixed(0)} ms`,

@@ -121,7 +121,7 @@ brief / spec
 spec authoring ──► semantic validation (27 rules, localized paths)
      │
      ▼
-math ──► tuneRtp() per rtpConfig ──► RTP report (+ its own error bar)
+math ──► tuneAnalytic() per rtpConfig ──► RTP report (exact + cross-check)
      │
      ▼
 assets ──► generate ──► validate ──► pack
@@ -157,6 +157,11 @@ the same declared return.
 | s04 | 10⁶-ticket pool: 12 gates, exact aggregate replay, tamper detection | ~1 min |
 | s05 | event log is an exact retelling of the scenario, in Node **and** in a browser | ~40 s |
 | s06 | 50-case golden corpus, 8 visual baselines at 0.1%, asset audit, 60 fps smoke, fault injection | ~2 min |
+| s07 | generate → validate → pack; S5 and S6 green on the generated pack | ~3 min |
+| s08 | `slotforge build` from a spec and from a brief; self-healing in exactly one iteration | ~35 s |
+| s09 | 3 distinct briefs, 6 market builds, fully autonomous | ~20 s |
+
+Full suite from clean: **628 s**, all ten green.
 
 Gate protocol (ADR-0002): `gates/sNN.sh` sources `_lib.sh`, wraps work in
 `run_step`, and the `ERR` trap names the failing step. Machine-readable failure

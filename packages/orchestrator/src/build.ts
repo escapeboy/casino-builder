@@ -294,10 +294,11 @@ export async function buildGame(options: BuildOptions): Promise<BuildResult> {
 
   // Markets are independent by construction — they share the spec and the pack
   // and write to separate directories — so they fan out in parallel.
-  const markets = await Promise.all(
-    wanted.map((market) =>
-      buildMarket({ spec, market, gameDir, specHash, packHash: pack.manifest.packHash, emit, provenance }),
-    ),
+  // Market builds are pure CPU and filesystem work — no awaits inside — so they
+  // run in sequence rather than pretending to be concurrent. They remain
+  // independent by construction: same spec, same pack, separate directories.
+  const markets = wanted.map((market) =>
+    buildMarket({ spec, market, gameDir, specHash, packHash: pack.manifest.packHash, emit, provenance }),
   );
 
   const marketFailures = markets.flatMap((m) =>
@@ -365,7 +366,7 @@ interface MarketBuildInput {
   readonly provenance: Provenance;
 }
 
-async function buildMarket(input: MarketBuildInput): Promise<MarketBuild> {
+function buildMarket(input: MarketBuildInput): MarketBuild {
   const { spec, market, gameDir, specHash, packHash, emit } = input;
   const dir = join(gameDir, market.id);
   mkdirSync(dir, { recursive: true });
