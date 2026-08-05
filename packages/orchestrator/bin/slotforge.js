@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const entry = new URL('../dist/cli.js', import.meta.url);
+const entry = new URL('../dist/cli.mjs', import.meta.url);
 
 if (!existsSync(fileURLToPath(entry))) {
   process.stderr.write(

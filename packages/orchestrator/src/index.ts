@@ -1,7 +1,9 @@
 /**
- * @slotforge/orchestrator — `slotforge build` CLI, self-healing loop,
- * market fan-out and compliance packaging.
- *
- * S0 placeholder: real pipeline lands in S8.
+ * @slotforge/orchestrator — `slotforge build`, market fan-out, self-healing.
  */
 export const PACKAGE_NAME = '@slotforge/orchestrator' as const;
+
+export * from './brief';
+export * from './author';
+export * from './healing';
+export * from './build';

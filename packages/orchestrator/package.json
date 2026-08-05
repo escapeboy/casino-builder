@@ -13,11 +13,15 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@slotforge/asset-pipeline": "workspace:*",
     "@slotforge/engine-core": "workspace:*",
     "@slotforge/math": "workspace:*",
     "@slotforge/presentation": "workspace:*",
     "@slotforge/spec": "workspace:*",
     "zod": "^4.1.12"
+  },
+  "scripts": {
+    "build": "tsup"
   }
 }

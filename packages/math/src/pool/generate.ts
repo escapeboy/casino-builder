@@ -121,7 +121,7 @@ export function generatePool(options: GeneratePoolOptions): GeneratedPool {
       targetBps: config.targetRtpBps,
       toleranceBps: config.toleranceBps,
       seed: `${baseSeed}:balance`,
-      maxReplacements: options.maxReplacements ?? Math.max(1000, ticketCount / 100),
+      maxReplacements: options.maxReplacements ?? Math.max(5000, Math.floor(ticketCount / 20)),
     });
     totalWin = outcome.totalWin;
     replacements = outcome.replacements;
@@ -212,8 +212,14 @@ function balanceToTarget(input: BalanceInput): { totalWin: bigint; replacements:
   if (abs(delta) <= allowance) return { totalWin, replacements: 0 };
 
   const rng = createRng(seedFromString(input.seed));
+  // Replacing a ticket that is already on the helpful side of the mean mostly
+  // moves the aggregate the wrong way, so those positions are skipped. Without
+  // this the walk accepts only the minority of draws that happen to help, and a
+  // 250k-ticket pool exhausted its budget while still 487 bps of a ticket short.
+  const meanWin = Number(input.totalWin) / Math.max(1, tickets.length);
   let replacements = 0;
   let position = 0;
+  let scanned = 0;
 
   while (abs(delta) > allowance) {
     if (replacements >= maxReplacements) {
@@ -229,6 +235,14 @@ function balanceToTarget(input: BalanceInput): { totalWin: bigint; replacements:
     position++;
     const existing = tickets[index];
     if (!existing) continue;
+
+    // Need more win -> replace a below-average ticket, and vice versa.
+    const needMore = delta < 0n;
+    if (scanned < tickets.length && (needMore ? existing.win > meanWin : existing.win < meanWin)) {
+      scanned++;
+      continue;
+    }
+    scanned = 0;
 
     const seed = nextTicketSeed(rng);
     const scenario = runRound(game, createRng(seed), {
