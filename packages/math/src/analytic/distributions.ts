@@ -1,4 +1,5 @@
 import type { CompiledGame } from '@slotforge/engine-core';
+import { heightCases } from './lines';
 
 /**
  * Per-reel probability that a given payline cell shows each symbol.
@@ -9,10 +10,7 @@ import type { CompiledGame } from '@slotforge/engine-core';
  *
  * `marginals[reel][symbol]`.
  */
-export function symbolMarginals(
-  g: CompiledGame,
-  strips: readonly Int16Array[],
-): Float64Array[] {
+export function symbolMarginals(g: CompiledGame, strips: readonly Int16Array[]): Float64Array[] {
   return strips.map((strip) => {
     const p = new Float64Array(g.symbolCount);
     for (const symbol of strip) p[symbol] = (p[symbol] ?? 0) + 1;
@@ -102,7 +100,18 @@ export function gridCountDistribution(
   dist[0] = 1;
 
   for (const strip of strips) {
-    const reelDist = windowCountDistribution(strip, g.rows, symbol);
+    // One reel's count distribution, averaged over its height cases. A fixed
+    // grid has a single case, so this is unchanged arithmetic for every game
+    // that is not megaways — and the convolution still runs over `g.rows`,
+    // which is the *maximum* height and therefore a safe upper bound.
+    const reelDist = new Float64Array(g.rows + 1);
+    for (const { rows, probability } of heightCases(g)) {
+      const atHeight = windowCountDistribution(strip, rows, symbol);
+      for (let b = 0; b <= rows; b++) {
+        reelDist[b] = (reelDist[b] ?? 0) + probability * (atHeight[b] ?? 0);
+      }
+    }
+
     const next = new Float64Array(dist.length + g.rows);
     for (let a = 0; a < dist.length; a++) {
       const pa = dist[a] ?? 0;

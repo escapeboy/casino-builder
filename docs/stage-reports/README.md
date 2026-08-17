@@ -4,19 +4,19 @@ One report per stage: what was built, what the gate actually printed, which
 decisions were recorded, where the implementation deviates from the brief, and —
 the part worth reading — what is still risky.
 
-| stage | status | headline |
-|---|---|---|
-| [s00](s00.md) | green | monorepo, gate protocol, headlessness enforced by the compiler |
-| [s01](s01.md) | green | 27 semantic rules, each with a negative case pinning its error path |
-| [s02](s02.md) | green | 10,000 seeds byte-identical; 80M spins/min on one thread |
-| [s03](s03.md) | green | RTP verified at 3.01σ — after **four** design defects were found and fixed |
-| [s04](s04.md) | green | 10⁶-ticket pool, 12 gates, one flipped byte detected |
-| [s05](s05.md) | green | browser event log is an exact retelling of the scenario |
-| [s06.5](s06.5.md) | green | RTP computed exactly: 0.46σ from a 500M-round simulation; s03 16 min → 2 min |
-| [s06](s06.md) | green | 50-case corpus, 8 visual baselines, fault injection lands on disjoint gates |
-| [s07](s07.md) | green | generated packs replace fixtures; S5/S6 green on real pipeline output |
-| [s08](s08.md) | green | brief → built, tuned, market-split game in ~6 s |
-| [s09](s09.md) | green | 3 briefs, 6 builds, 40/40 gates first attempt, 16.8 s total |
+| stage             | status | headline                                                                     |
+| ----------------- | ------ | ---------------------------------------------------------------------------- |
+| [s00](s00.md)     | green  | monorepo, gate protocol, headlessness enforced by the compiler               |
+| [s01](s01.md)     | green  | 27 semantic rules, each with a negative case pinning its error path          |
+| [s02](s02.md)     | green  | 10,000 seeds byte-identical; 80M spins/min on one thread                     |
+| [s03](s03.md)     | green  | RTP verified at 3.01σ — after **four** design defects were found and fixed   |
+| [s04](s04.md)     | green  | 10⁶-ticket pool, 12 gates, one flipped byte detected                         |
+| [s05](s05.md)     | green  | browser event log is an exact retelling of the scenario                      |
+| [s06.5](s06.5.md) | green  | RTP computed exactly: 0.46σ from a 500M-round simulation; s03 16 min → 2 min |
+| [s06](s06.md)     | green  | 50-case corpus, 8 visual baselines, fault injection lands on disjoint gates  |
+| [s07](s07.md)     | green  | generated packs replace fixtures; S5/S6 green on real pipeline output        |
+| [s08](s08.md)     | green  | brief → built, tuned, market-split game in ~6 s                              |
+| [s09](s09.md)     | green  | 15 briefs, 30 builds, 212/212 gates first attempt, 210.9 s total             |
 
 ## Reading them in order
 

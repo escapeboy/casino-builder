@@ -3,7 +3,8 @@
   "describes": "only card-glyph symbols paying",
   "seed": "819bf94fd40f8b3cafe7cae47df0803e834b9d9e3ff909f78ce8e17f5b00a78b",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r819bf94fd40f8b3c",
     "provenance": {

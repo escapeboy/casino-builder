@@ -3,7 +3,8 @@
   "describes": "a feature paying 100x bet or more",
   "seed": "8cee351995a55a9838ffb99a811a910726c09eda87e470a4821df707c92f3ef3",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r8cee351995a55a98",
     "provenance": {

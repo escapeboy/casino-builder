@@ -3,7 +3,8 @@
   "describes": "a losing round",
   "seed": "430f34a6f7e8415257bf9556f7861be7bf064b0051658bb243fcc40c857b7c94",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r430f34a6f7e84152",
     "provenance": {

@@ -10,6 +10,7 @@ export const PACKAGE_NAME = '@slotforge/asset-pipeline' as const;
 
 export * from './types';
 export * from './stub-generator';
+export * from './openai-generator';
 export * from './raster';
 export * from './validators';
 export * from './packer';

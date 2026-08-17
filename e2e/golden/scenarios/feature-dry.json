@@ -3,7 +3,8 @@
   "describes": "a feature that pays little",
   "seed": "1048c5d9423fdeab2091dae280a2dca20a8b75ea545d81706f46b4c68ff8ef05",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r1048c5d9423fdeab",
     "provenance": {

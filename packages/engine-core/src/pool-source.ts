@@ -1,5 +1,4 @@
-import type { CompiledGame } from './compile';
-import { runRound } from './round';
+import type { CompiledRound } from './engine';
 import { createRng } from './rng';
 import type { RoundScenario } from './scenario';
 import type { OutcomeSource } from './source';
@@ -52,7 +51,7 @@ export class PoolExhaustedError extends Error {
 }
 
 export interface PoolSourceOptions {
-  readonly game: CompiledGame;
+  readonly game: CompiledRound;
   readonly pool: PoolDescriptor;
   /**
    * Draw order. Omit for sequential (audit/replay). Supply a seed for a
@@ -70,7 +69,7 @@ export interface PoolSourceOptions {
  */
 export class PoolSource implements OutcomeSource {
   readonly mode = 'pool' as const;
-  readonly #game: CompiledGame;
+  readonly #game: CompiledRound;
   readonly #pool: PoolDescriptor;
   readonly #order: Int32Array;
   readonly #recycle: boolean;
@@ -106,7 +105,7 @@ export class PoolSource implements OutcomeSource {
       );
     }
 
-    const scenario = runRound(this.#game, createRng(ticket.seed), {
+    const scenario = this.#game.playRound(createRng(ticket.seed), {
       roundId: `${this.#pool.poolId}-${String(index)}`,
       provenance: {
         mode: 'pool',

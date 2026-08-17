@@ -1,0 +1,267 @@
+{
+  "specVersion": "1.0.0",
+  "id": "scratch-3x3",
+  "name": "Scratch Three",
+  "gameType": "instant-win",
+  "bet": {
+    "currencyMinorDigits": 2,
+    "betPerUnit": 100
+  },
+  "card": {
+    "rows": 3,
+    "cols": 3,
+    "matchCount": 3
+  },
+  "symbols": [
+    {
+      "id": "CHERRY",
+      "name": "Cherry",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-cherry"
+    },
+    {
+      "id": "BELL",
+      "name": "Bell",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-bell"
+    },
+    {
+      "id": "CLOVER",
+      "name": "Clover",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-clover"
+    },
+    {
+      "id": "STAR",
+      "name": "Star",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-star"
+    },
+    {
+      "id": "COIN",
+      "name": "Coin",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-coin"
+    },
+    {
+      "id": "CROWN",
+      "name": "Crown",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-crown"
+    }
+  ],
+  "prizes": [
+    {
+      "id": "lose",
+      "symbolId": null,
+      "multiplierX": 0,
+      "weight": 0
+    },
+    {
+      "id": "cherry-2x",
+      "symbolId": "CHERRY",
+      "multiplierX": 2,
+      "weight": 0
+    },
+    {
+      "id": "bell-5x",
+      "symbolId": "BELL",
+      "multiplierX": 5,
+      "weight": 0
+    },
+    {
+      "id": "star-20x",
+      "symbolId": "STAR",
+      "multiplierX": 20,
+      "weight": 0
+    },
+    {
+      "id": "crown-100x",
+      "symbolId": "CROWN",
+      "multiplierX": 100,
+      "weight": 0
+    }
+  ],
+  "math": {
+    "defaultRtpConfig": "standard-9500",
+    "rtpConfigs": [
+      {
+        "id": "standard-9500",
+        "targetRtpBps": 9500,
+        "toleranceBps": 5,
+        "volatility": "medium",
+        "maxWinCapX": 100,
+        "weightTotal": 1000000,
+        "weights": [
+          {
+            "prizeId": "lose",
+            "weight": 729500
+          },
+          {
+            "prizeId": "cherry-2x",
+            "weight": 200000
+          },
+          {
+            "prizeId": "bell-5x",
+            "weight": 60000
+          },
+          {
+            "prizeId": "star-20x",
+            "weight": 10000
+          },
+          {
+            "prizeId": "crown-100x",
+            "weight": 500
+          }
+        ]
+      }
+    ]
+  },
+  "art": {
+    "themeId": "scratch-three",
+    "description": "A paper scratch card in ink blue and foil gold: printed panels, crisp edges, nothing glossy.",
+    "palette": {
+      "background": "#141b2e",
+      "primary": "#e0b44b",
+      "secondary": "#38496e",
+      "accent": "#d4574a",
+      "text": "#f5f1e6"
+    },
+    "shapeGrammar": {
+      "low": "card-pip",
+      "high": "artifact"
+    },
+    "assetSlots": [
+      {
+        "id": "sym-cherry",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-bell",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-clover",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-star",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-coin",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-crown",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "background",
+        "kind": "background",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "id": "reel-frame",
+        "kind": "frame",
+        "width": 1024,
+        "height": 576
+      },
+      {
+        "id": "ui-panel",
+        "kind": "ui",
+        "width": 1280,
+        "height": 132
+      },
+      {
+        "id": "ui-logo",
+        "kind": "ui",
+        "width": 512,
+        "height": 96
+      },
+      {
+        "id": "ui-button-spin",
+        "kind": "ui",
+        "width": 160,
+        "height": 160
+      }
+    ]
+  },
+  "sound": [
+    {
+      "id": "reveal",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-small",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-big",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "ambient-loop",
+      "kind": "music",
+      "required": false
+    }
+  ],
+  "presentation": {
+    "directors": ["default"]
+  },
+  "markets": [
+    {
+      "id": "MT",
+      "outcome": {
+        "mode": "live-rng"
+      },
+      "rtpConfig": "standard-9500",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 100
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    },
+    {
+      "id": "US-CLASS2",
+      "outcome": {
+        "mode": "pool",
+        "poolSize": 50000
+      },
+      "rtpConfig": "standard-9500",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 100
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    }
+  ]
+}

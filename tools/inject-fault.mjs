@@ -11,7 +11,15 @@
  *   node tools/inject-fault.mjs revert <fault>
  *   node tools/inject-fault.mjs revert-all
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,7 +73,8 @@ function apply(name) {
   copyFileSync(target, backup);
   if (fault.binary) {
     const donor = join(ROOT, fault.donor);
-    if (!existsSync(donor)) throw new Error(`fault "${name}" needs ${fault.donor}, which is missing`);
+    if (!existsSync(donor))
+      throw new Error(`fault "${name}" needs ${fault.donor}, which is missing`);
     if (readFileSync(donor).equals(readFileSync(target))) {
       throw new Error(`fault "${name}" is a no-op: ${fault.file} and ${fault.donor} are identical`);
     }

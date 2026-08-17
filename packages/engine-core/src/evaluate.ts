@@ -55,6 +55,7 @@ export function evaluateSpin(
   resetEvalResult(out);
 
   if (g.payMode === 'lines') evaluateLines(g, grid, multiplier, out);
+  else if (g.payMode === 'cluster') evaluateCluster(g, grid, multiplier, out);
   else evaluateWays(g, grid, multiplier, out);
 
   evaluateTotalPays(g, grid, multiplier, out);
@@ -68,7 +69,7 @@ function evaluateLines(
   out: EvalResult,
 ): void {
   const { rows, cols, symbolCount: n, matchMask, payouts, isWild, isScatter } = g;
-  const stride = cols + 1;
+  const stride = g.payoutStride;
 
   for (let li = 0; li < g.lines.length; li++) {
     const line = g.lines[li];
@@ -131,6 +132,92 @@ function evaluateLines(
   }
 }
 
+/**
+ * Cluster pays: every orthogonally-connected group of `minCluster` or more
+ * matching cells pays, wherever it sits on the grid.
+ *
+ * A flood fill per starting cell, with a `seen` mask so each cell joins exactly
+ * one cluster for a given symbol. Two properties are worth stating because
+ * neither is obvious and both would produce a plausible wrong number:
+ *
+ * - **A cell may belong to one cluster per *symbol*, not one overall.** A wild
+ *   substitutes for several symbols, so it legitimately counts inside a cluster
+ *   of hearts and again inside a cluster of bells. `seen` is therefore reset
+ *   per target rather than shared.
+ * - **A cluster of pure wilds is not a win.** It has no symbol to be a cluster
+ *   *of*, and paying it would pay the same cells once per substitutable symbol.
+ *   A group must contain at least one non-wild cell of the target.
+ */
+function evaluateCluster(
+  g: CompiledGame,
+  grid: Int16Array,
+  multiplier: number,
+  out: EvalResult,
+): void {
+  const { rows, cols, symbolCount: n, matchMask, payouts, isWild } = g;
+  const stride = g.payoutStride;
+  const seen = new Uint8Array(g.cells);
+  const stack: number[] = [];
+
+  for (const target of g.runSymbols) {
+    seen.fill(0);
+
+    for (let start = 0; start < g.cells; start++) {
+      if (seen[start] === 1) continue;
+      const first = grid[start] ?? -1;
+      if (first < 0 || matchMask[first * n + target] !== 1) continue;
+
+      let size = 0;
+      let hasReal = false;
+      stack.length = 0;
+      stack.push(start);
+      seen[start] = 1;
+
+      while (stack.length > 0) {
+        const at = stack.pop() ?? 0;
+        const cell = grid[at] ?? -1;
+        size++;
+        if (isWild[cell] !== 1) hasReal = true;
+
+        const col = Math.floor(at / rows);
+        const row = at % rows;
+        const neighbours = [
+          row > 0 ? at - 1 : -1,
+          row + 1 < rows ? at + 1 : -1,
+          col > 0 ? at - rows : -1,
+          col + 1 < cols ? at + rows : -1,
+        ];
+        for (const next of neighbours) {
+          if (next < 0 || seen[next] === 1) continue;
+          const value = grid[next] ?? -1;
+          if (value < 0 || matchMask[value * n + target] !== 1) continue;
+          seen[next] = 1;
+          stack.push(next);
+        }
+      }
+
+      if (!hasReal || size < g.minCluster) continue;
+
+      // Clamped to the table's own width, which for a cluster game is the cell
+      // count rather than the reel count — see `payoutStride`. Clamping to
+      // `cols` here would have paid a fifteen-cell cluster like a five-cell one.
+      const coins = bestAtOrBelow(payouts, target * stride, Math.min(size, stride - 1));
+      if (coins === 0) continue;
+
+      const amount = coins * g.betPerUnit * multiplier;
+      out.win += amount;
+      out.wins?.push({
+        id: `CLUSTER:${g.symbolIds[target] ?? '?'}:${String(size)}`,
+        kind: 'ways',
+        symbolId: g.symbolIds[target] ?? '?',
+        count: size,
+        ways: 1,
+        amount,
+      });
+    }
+  }
+}
+
 function evaluateWays(
   g: CompiledGame,
   grid: Int16Array,
@@ -138,7 +225,7 @@ function evaluateWays(
   out: EvalResult,
 ): void {
   const { rows, cols, symbolCount: n, matchMask, payouts } = g;
-  const stride = cols + 1;
+  const stride = g.payoutStride;
 
   for (const target of g.runSymbols) {
     let ways = 1;
@@ -179,7 +266,7 @@ function evaluateTotalPays(
   multiplier: number,
   out: EvalResult,
 ): void {
-  const stride = g.cols + 1;
+  const stride = g.payoutStride;
   for (const target of g.totalPaySymbols) {
     let count = 0;
     for (let i = 0; i < g.cells; i++) if (grid[i] === target) count++;

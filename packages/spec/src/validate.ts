@@ -94,3 +94,20 @@ export function formatIssues(issues: readonly SpecIssue[]): string {
     .map((issue) => `  ${issue.code} at ${pointer(issue.path)}\n    ${issue.message}`)
     .join('\n');
 }
+
+/**
+ * Tags a spec that predates `gameType` as a reel slot.
+ *
+ * Applied where a spec is *loaded from a file*, never inside the validator: a
+ * discriminated union needs its discriminator present, and every spec written
+ * before a second game type existed has none. Keeping the shim at the boundary
+ * means the validator stays strict about what a spec must contain, while build
+ * output produced last week still opens.
+ *
+ * The same treatment `parseBrief` gives briefs, for the same reason.
+ */
+export function withGameType(raw: unknown): unknown {
+  return raw && typeof raw === 'object' && !('gameType' in raw)
+    ? { gameType: 'reel-slot', ...raw }
+    : raw;
+}

@@ -3,7 +3,8 @@
   "describes": "a top-tier symbol paying",
   "seed": "d352c33b046ca8865f68592237cf168b79a108fd421f29e0df788fad6be9a2b1",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "rd352c33b046ca886",
     "provenance": {

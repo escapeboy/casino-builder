@@ -16,7 +16,7 @@ noise, and it was reported in the iteration log as `(no change)`.
 ## Why
 
 The visible window on a reel is `rows` **consecutive** strip cells. Two strips
-with identical symbol *counts* therefore describe different games: the counts
+with identical symbol _counts_ therefore describe different games: the counts
 fix each cell's marginal distribution, but the ordering fixes the joint
 distribution across the three rows, which is what multi-line and scatter
 outcomes depend on.
@@ -46,7 +46,7 @@ different arrangement, worth 16.6 bps.
 - A `GameSpec` is not interchangeable with its symbol counts. Any future tool
   that "normalises" or "recompresses" strips is changing the game's RTP and must
   re-verify. This is now stated in the spec's own strip documentation.
-- The fine phase's cell-level edits are the *only* moves precise enough to hit
+- The fine phase's cell-level edits are the _only_ moves precise enough to hit
   ±5 bps (~0.65 bps each). They are also, for the same reason, the moves most
   easily destroyed by a rebuild — hence rule 1.
 - Ordering is an unexploited tuning lever: at ~17 bps of range for a fixed

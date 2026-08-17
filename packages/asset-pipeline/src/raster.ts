@@ -87,7 +87,10 @@ export function rasterize(
  * (120px), not at the authoring size — a mark that reads at 256px can dissolve
  * at 120.
  */
-export function pixelsAt(svg: string, width: number): { pixels: Uint8Array; width: number; height: number } {
+export function pixelsAt(
+  svg: string,
+  width: number,
+): { pixels: Uint8Array; width: number; height: number } {
   const rendered = new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render();
   return { pixels: rendered.pixels, width: rendered.width, height: rendered.height };
 }

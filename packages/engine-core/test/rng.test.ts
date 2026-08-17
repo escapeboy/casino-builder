@@ -16,7 +16,9 @@ function rotl(x: bigint, k: bigint): bigint {
  * needs to be measured against.
  */
 function referenceRng(seedHex: string): () => number {
-  const s = [0n, 1n, 2n, 3n].map((i) => BigInt(`0x${seedHex.slice(Number(i) * 16, Number(i) * 16 + 16)}`));
+  const s = [0n, 1n, 2n, 3n].map((i) =>
+    BigInt(`0x${seedHex.slice(Number(i) * 16, Number(i) * 16 + 16)}`),
+  );
   return () => {
     const result = (rotl((s[1]! * 5n) & MASK, 7n) * 9n) & MASK;
     const t = (s[1]! << 17n) & MASK;
@@ -43,7 +45,9 @@ describe('xoshiro256**', () => {
         const expected = reference();
         const actual = fast.nextUint32();
         if (actual !== expected) {
-          throw new Error(`diverged at draw ${String(i)}: fast=${String(actual)} reference=${String(expected)}`);
+          throw new Error(
+            `diverged at draw ${String(i)}: fast=${String(actual)} reference=${String(expected)}`,
+          );
         }
       }
     },

@@ -3,7 +3,8 @@
   "describes": "a scatter pay off the total bet",
   "seed": "83c94a5dcff8fab2fd925bd84c125af761b9747f1c5238f929e241f0857c394a",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r83c94a5dcff8fab2",
     "provenance": {

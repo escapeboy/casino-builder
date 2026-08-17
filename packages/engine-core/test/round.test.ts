@@ -10,9 +10,10 @@ import {
   type RoundScenario,
 } from '../src/scenario';
 import { LiveRngSource } from '../src/source';
-import { classicGame, minimalGame } from './helpers';
+import { classicGame, classicRound, minimalGame } from './helpers';
 
 const classic = classicGame();
+const classicAsRound = classicRound();
 const minimal = minimalGame();
 
 /** Deterministic seed corpus — the same 10k seeds on every run, on every machine. */
@@ -169,9 +170,9 @@ describe('round invariants', () => {
       fc.property(seedArb, (seed) => {
         const scenario = playRoundCompiled(minimal, seed);
         checkRoundInvariants(minimal, scenario);
-        expect(scenario.steps.every((s) => s.kind === 'base-spin' || s.kind === 'cap-applied')).toBe(
-          true,
-        );
+        expect(
+          scenario.steps.every((s) => s.kind === 'base-spin' || s.kind === 'cap-applied'),
+        ).toBe(true);
       }),
       { numRuns: 300 },
     );
@@ -215,8 +216,8 @@ describe('the win cap', () => {
 describe('LiveRngSource', () => {
   it('replays a whole session from its master seed', () => {
     const master = seedFromString('session-master');
-    const a = new LiveRngSource({ game: classic, seed: master });
-    const b = new LiveRngSource({ game: classic, seed: master });
+    const a = new LiveRngSource({ game: classicAsRound, seed: master });
+    const b = new LiveRngSource({ game: classicAsRound, seed: master });
     const roundsA = Array.from({ length: 50 }, () => a.nextRound());
     const roundsB = Array.from({ length: 50 }, () => b.nextRound());
     expect(JSON.stringify(roundsB)).toBe(JSON.stringify(roundsA));
@@ -224,7 +225,7 @@ describe('LiveRngSource', () => {
   });
 
   it('gives every round a standalone, replayable seed', () => {
-    const source = new LiveRngSource({ game: classic, seed: seedFromString('standalone') });
+    const source = new LiveRngSource({ game: classicAsRound, seed: seedFromString('standalone') });
     for (let i = 0; i < 25; i++) {
       const round = source.nextRound();
       expect(round.provenance.mode).toBe('live-rng');
@@ -235,7 +236,7 @@ describe('LiveRngSource', () => {
   });
 
   it('produces distinct rounds within a session', () => {
-    const source = new LiveRngSource({ game: classic, seed: seedFromString('distinct') });
+    const source = new LiveRngSource({ game: classicAsRound, seed: seedFromString('distinct') });
     const ids = new Set(Array.from({ length: 500 }, () => source.nextRound().roundId));
     expect(ids.size).toBe(500);
   });

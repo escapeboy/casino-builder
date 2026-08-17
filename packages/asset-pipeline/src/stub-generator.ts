@@ -22,14 +22,14 @@ export class StubGenerator implements AssetGenerator {
     const symbols = symbolMap(spec);
     const tierBySlot = new Map<string, { tier: string; label: string }>();
     for (const symbol of symbols.values()) {
-      // The brief's grammar: low-pay symbols are ornamented letters/numbers,
-      // high-pay ones are themed motifs. So lows carry the short reel id (J, Q,
-      // K, A) and everything else its name — "ALABASTER GLYPH" squeezed into a
-      // 150px tile is technically legible and practically unreadable.
-      tierBySlot.set(symbol.assetSlot, {
-        tier: symbol.tier,
-        label: symbol.tier === 'low' ? symbol.id : symbol.name,
-      });
+      // Always the name, never the id. Lows used to carry the id on the theory
+      // that it was a short reel letter — J, Q, K, A — which holds only for a
+      // deck-themed brief. Everywhere else the id is an internal slug, and the
+      // reels showed a player "RIV", "TON" and "BEL" where the game means
+      // Rivet, Tongs and Bellows.
+      //
+      // Long names are no longer the reason to avoid them: the tile wraps.
+      tierBySlot.set(symbol.assetSlot, { tier: symbol.tier, label: symbol.name });
     }
 
     const assets: GeneratedAsset[] = theme.assetSlots.map((slot) => {
@@ -40,6 +40,14 @@ export class StubGenerator implements AssetGenerator {
           kind: slot.kind,
           svg: symbolSvg(slot, theme, symbol.tier, symbol.label),
           prompt: `${theme.themeId}/${symbol.tier}: ${symbol.label}`,
+        };
+      }
+      if (slot.kind === 'ui') {
+        return {
+          slotId: slot.id,
+          kind: slot.kind,
+          svg: uiSvg(slot, theme, spec.name),
+          prompt: `${theme.themeId}/ui: ${slot.id}`,
         };
       }
       return {
@@ -107,16 +115,43 @@ function symbolSvg(slot: AssetSlot, theme: ThemeDescriptor, tier: string, label:
   const stroke = tier === 'low' ? palette.primary : palette.text;
   const strokeWidth = tier === 'low' ? 6 : 10;
 
-  const text = escapeXml(label.toUpperCase());
   // `textLength` pins the rendered width instead of trusting a font-metric
   // estimate. It has to: the rasteriser falls back to whatever font it has, not
   // the Georgia the markup asks for, and a 0.6em guess overflowed "ANKH" clean
   // through its tile border. This makes the output independent of which fonts
   // the machine happens to carry.
   const labelWidth = 196;
-  const fontSize = Math.min(90, Math.floor(labelWidth / (0.85 * Math.max(1, text.length))));
-  const fit =
-    text.length > 1 ? ` textLength="${String(labelWidth)}" lengthAdjust="spacingAndGlyphs"` : '';
+  const lines = wrapLabel(label.toUpperCase());
+  const longest = Math.max(...lines.map((line) => line.length));
+  // Sized from the longest line, not from the whole string. Shrinking a
+  // thirteen-character name to fit one line put "QUENCH BARREL" on the reels at
+  // seventeen pixels on a 256px tile — inside the border, and unreadable.
+  // Floored, because `textLength` pins the width regardless: below the floor
+  // the glyphs were not getting narrower, only shorter, so a long single word
+  // like EMBERWRIGHT — which has no space to wrap at — came out full width and
+  // twenty pixels tall. Raising the floor condenses it instead.
+  const fontSize = Math.max(
+    30,
+    Math.min(88, Math.floor(labelWidth / (0.85 * Math.max(1, longest)))),
+  );
+  const leading = Math.round(fontSize * 1.02);
+  // Two lines grow upward from the single-line baseline, so the block stays
+  // clear of the tile's bottom border.
+  const baseline = (tier === 'low' ? 166 : 200) - (lines.length - 1) * leading;
+
+  const text = lines
+    .map((line, i) => {
+      // Each line's width is scaled by its own length so the glyphs stay the
+      // same size across lines; pinning both to `labelWidth` would stretch a
+      // short line to match a long one.
+      const width = Math.round(labelWidth * (line.length / longest));
+      const fit =
+        line.length > 1 ? ` textLength="${String(width)}" lengthAdjust="spacingAndGlyphs"` : '';
+      return `<text x="128" y="${String(baseline + i * leading)}" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-weight="700"
+        font-size="${String(fontSize)}" fill="${palette.text}"${fit}>${escapeXml(line)}</text>`;
+    })
+    .join('\n  ');
 
   const grammar = tier === 'low' ? shapeGrammar.low : shapeGrammar.high;
   const motif = tier === 'special' ? starMotif(stroke) : motifFor(grammar, stroke, seed);
@@ -124,11 +159,29 @@ function symbolSvg(slot: AssetSlot, theme: ThemeDescriptor, tier: string, label:
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="${String(slot.width)}" height="${String(slot.height)}">
   <rect x="12" y="12" width="232" height="232" rx="28" fill="${fill}" stroke="${stroke}" stroke-width="${String(strokeWidth)}"/>
   ${motif}
-  <text x="128" y="${tier === 'low' ? '166' : '200'}" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-weight="700"
-        font-size="${String(fontSize)}" fill="${palette.text}"${fit}>${text}</text>
+  ${text}
 </svg>
 `;
+}
+
+/**
+ * Splits a label across at most two lines, balanced so neither is much longer.
+ *
+ * One word stays one line however long it is — hyphenating "EMBERWRIGHT" would
+ * read worse than shrinking it. Anything past two words folds into two lines,
+ * which is as much as a square tile holds above its motif.
+ */
+function wrapLabel(label: string): string[] {
+  const words = label.split(/\s+/).filter(Boolean);
+  if (words.length < 2) return [label];
+
+  let best: [string, string] | null = null;
+  for (let split = 1; split < words.length; split++) {
+    const pair: [string, string] = [words.slice(0, split).join(' '), words.slice(split).join(' ')];
+    const worst = Math.max(pair[0].length, pair[1].length);
+    if (!best || worst < Math.max(best[0].length, best[1].length)) best = pair;
+  }
+  return best ?? [label];
 }
 
 /** The shape grammar: a different descriptor really does draw something different. */
@@ -154,6 +207,67 @@ function motifFor(grammar: string, stroke: string, seed: number): string {
 function starMotif(stroke: string): string {
   return `<polygon points="128,32 143,78 192,78 152,107 167,153 128,124 89,153 104,107 64,78 113,78"
              fill="none" stroke="${stroke}" stroke-width="6"/>`;
+}
+
+/**
+ * Control-bar furniture.
+ *
+ * Text here is pinned with `textLength` for the same reason symbol labels are:
+ * the rasteriser substitutes its own font, so an unpinned title renders a
+ * different width on every machine and the pack stops being reproducible.
+ */
+function uiSvg(slot: AssetSlot, theme: ThemeDescriptor, gameName: string): string {
+  const { palette } = theme;
+  const w = slot.width;
+  const h = slot.height;
+  const open = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${String(w)} ${String(h)}" width="${String(w)}" height="${String(h)}">`;
+
+  if (slot.id === 'ui-panel') {
+    return `${open}
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${mix(palette.background, palette.secondary, 0.55)}"/>
+      <stop offset="100%" stop-color="${palette.background}"/>
+    </linearGradient>
+  </defs>
+  <rect width="${String(w)}" height="${String(h)}" fill="url(#panel)"/>
+  <rect x="0" y="0" width="${String(w)}" height="3" fill="${palette.primary}" fill-opacity="0.75"/>
+</svg>
+`;
+  }
+
+  if (slot.id === 'ui-logo') {
+    const text = escapeXml(gameName.toUpperCase());
+    // Long titles shrink rather than overflow the plate.
+    const inset = 36;
+    const width = w - inset * 2;
+    const fontSize = Math.min(54, Math.floor(width / (0.62 * Math.max(1, text.length))));
+    return `${open}
+  <rect x="6" y="6" width="${String(w - 12)}" height="${String(h - 12)}" rx="${String((h - 12) / 2)}"
+        fill="${mix(palette.background, palette.primary, 0.16)}"
+        stroke="${palette.primary}" stroke-width="3" stroke-opacity="0.7"/>
+  <text x="${String(w / 2)}" y="${String(h / 2 + fontSize * 0.35)}" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-weight="700" letter-spacing="2"
+        font-size="${String(fontSize)}" fill="${palette.text}"
+        textLength="${String(width)}" lengthAdjust="spacingAndGlyphs">${text}</text>
+</svg>
+`;
+  }
+
+  // ui-button-spin: a ring with a chevron, so it reads as "go" without a label.
+  const r = Math.min(w, h) / 2 - 10;
+  const cx = w / 2;
+  const cy = h / 2;
+  return `${open}
+  <circle cx="${String(cx)}" cy="${String(cy)}" r="${String(r)}"
+          fill="${mix(palette.primary, palette.background, 0.25)}"
+          stroke="${palette.text}" stroke-width="6"/>
+  <circle cx="${String(cx)}" cy="${String(cy)}" r="${String(r - 14)}"
+          fill="none" stroke="${palette.text}" stroke-width="3" stroke-opacity="0.5"/>
+  <path d="M${String(cx - 18)} ${String(cy - 26)} L${String(cx + 26)} ${String(cy)} L${String(cx - 18)} ${String(cy + 26)} Z"
+        fill="${palette.text}"/>
+</svg>
+`;
 }
 
 function furnitureSvg(slot: AssetSlot, theme: ThemeDescriptor): string {

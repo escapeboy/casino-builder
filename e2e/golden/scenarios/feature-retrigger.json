@@ -3,7 +3,8 @@
   "describes": "free spins retriggered mid-feature",
   "seed": "44e3751ce0a74b9fced94878ad30cc316612aeb24d4e0568a8773a706cad8da4",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r44e3751ce0a74b9f",
     "provenance": {

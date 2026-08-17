@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "4653a5c11fa1ca5b580a3b7c4c4c21067544f59de7494c4d5fa2422b502ca280",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: A paper scratch card in ink blue and foil gold: printed panels, crisp edges, nothing glossy. Palette: #141b2e, #e0b44b, #38496e, #d4574a. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

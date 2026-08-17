@@ -8,7 +8,7 @@
 ## Context
 
 Constitution #3 says gates are executable and #6 says failures must produce a
-*structured, localized* report that the self-healing loop (S8) can act on. Those
+_structured, localized_ report that the self-healing loop (S8) can act on. Those
 two requirements pull in opposite directions: a bare `set -e` script is trivially
 executable but tells you only "exit 1", which is useless as a repair signal.
 
@@ -18,7 +18,7 @@ A gate is an executable `gates/sNN.sh` that:
 
 1. Sources `gates/_lib.sh` and calls `gate_begin "sNN" "<summary>"`.
 2. Wraps every meaningful unit of work in `run_step "<description>" <cmd>`.
-   `run_step` records the description in `GATE_FAILED_STEP` *before* running, so
+   `run_step` records the description in `GATE_FAILED_STEP` _before_ running, so
    the `ERR` trap can name the exact step that died.
 3. Ends with `gate_pass` (exit 0) or dies via the trap / explicit `gate_fail`.
 

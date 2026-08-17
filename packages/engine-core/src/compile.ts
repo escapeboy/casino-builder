@@ -1,15 +1,17 @@
+import type { CompiledCascade } from './cascade';
+import type { CompiledHoldAndSpin } from './hold-and-spin';
 import {
   betUnits,
   featureStrips as featureStripsFor,
   getRtpConfig,
   paylines,
   totalBetMinor,
-  type GameSpec,
+  type ReelSlotSpec,
   type RtpConfig,
 } from '@slotforge/spec';
 
 /**
- * A `GameSpec` flattened into typed arrays and integer indices.
+ * A reel-slot spec flattened into typed arrays and integer indices.
  *
  * Compilation happens once per (spec, rtpConfig). Everything the hot path
  * touches — strips, paytable, match rules, paylines — is a `TypedArray` keyed
@@ -19,7 +21,7 @@ import {
  * each other.
  */
 export interface CompiledGame {
-  readonly spec: GameSpec;
+  readonly spec: ReelSlotSpec;
   readonly rtpConfigId: string;
   readonly config: RtpConfig;
 
@@ -37,7 +39,17 @@ export interface CompiledGame {
   /** `matchMask[cell * symbolCount + target]` — can `cell` count towards a run of `target`? */
   readonly matchMask: Uint8Array;
 
-  /** `payouts[symbol * (cols + 1) + count]` — coin multiplier, 0 when that count does not pay. */
+  /**
+   * `payouts[symbol * payoutStride + count]` — coin multiplier, 0 when that
+   * count does not pay.
+   *
+   * The stride is `cols + 1` for every pay mode that counts symbols along reels.
+   * Cluster pays counts *cells*, and a cluster can be larger than the grid is
+   * wide, so there the table runs to `cells + 1`. Hardcoding `cols + 1` at the
+   * read sites would have silently clamped a fifteen-cell cluster to a
+   * five-reel payout — the right shape of number, quietly wrong.
+   */
+  readonly payoutStride: number;
   readonly payouts: Int32Array;
   readonly paysOnTotal: Uint8Array;
   /** Symbols that can form a left-to-right run (regular + wild, never scatter). */
@@ -48,7 +60,18 @@ export interface CompiledGame {
   readonly baseStrips: readonly Int16Array[];
   readonly featureStrips: readonly Int16Array[];
 
-  readonly payMode: 'lines' | 'ways';
+  readonly payMode: 'lines' | 'ways' | 'megaways' | 'cluster';
+  /** Smallest paying connected group, or 0 when the game does not pay clusters. */
+  readonly minCluster: number;
+  /**
+   * Weighted reel-height table for a megaways grid, or null for a fixed one.
+   * `rows` is the maximum; a spin fills fewer and leaves the rest empty (-1).
+   */
+  readonly heights: {
+    readonly rows: Int32Array;
+    readonly upTo: Int32Array;
+    readonly total: number;
+  } | null;
   /** `lines[line][col]` = row index. Empty in ways mode. */
   readonly lines: readonly Int8Array[];
   readonly lineIds: readonly string[];
@@ -61,6 +84,10 @@ export interface CompiledGame {
   readonly maxWin: number;
 
   readonly feature: CompiledFeature | null;
+  /** Non-null when the game cascades. See ADR-0014 for what it costs the maths. */
+  readonly cascade: CompiledCascade | null;
+  /** Non-null when the game holds and spins. Also forces a measured return. */
+  readonly holdAndSpin: CompiledHoldAndSpin | null;
 }
 
 export interface CompiledFeature {
@@ -114,7 +141,7 @@ function compileAwards(awards: Record<string, number>, cols: number): Int32Array
  * validator should already have rejected — compilation is not a second
  * validator, it is a tripwire for a spec that reached here unvalidated.
  */
-export function compileGame(spec: GameSpec, rtpConfigId: string): CompiledGame {
+export function compileGame(spec: ReelSlotSpec, rtpConfigId: string): CompiledGame {
   const config = getRtpConfig(spec, rtpConfigId);
   const { rows, cols } = spec.grid;
 
@@ -135,8 +162,7 @@ export function compileGame(spec: GameSpec, rtpConfigId: string): CompiledGame {
   spec.symbols.forEach((symbol, i) => {
     if (symbol.kind !== 'wild') return;
     const targets =
-      symbol.substitutesFor ??
-      spec.symbols.filter((s) => s.kind === 'regular').map((s) => s.id);
+      symbol.substitutesFor ?? spec.symbols.filter((s) => s.kind === 'regular').map((s) => s.id);
     for (const targetId of targets) {
       const target = symbolIndex.get(targetId);
       if (target === undefined) {
@@ -148,7 +174,10 @@ export function compileGame(spec: GameSpec, rtpConfigId: string): CompiledGame {
     }
   });
 
-  const payouts = new Int32Array(n * (cols + 1));
+  const isCluster = spec.payMode.kind === 'cluster';
+  const maxCount = isCluster ? rows * cols : cols;
+  const payoutStride = maxCount + 1;
+  const payouts = new Int32Array(n * payoutStride);
   const paysOnTotal = new Uint8Array(n);
   for (const entry of spec.paytable) {
     const index = symbolIndex.get(entry.symbolId);
@@ -158,12 +187,13 @@ export function compileGame(spec: GameSpec, rtpConfigId: string): CompiledGame {
     if (entry.paysOn === 'total') paysOnTotal[index] = 1;
     for (const [key, coins] of Object.entries(entry.payouts)) {
       const count = Number(key);
-      if (count < 0 || count > cols) {
+      if (count < 0 || count > maxCount) {
         throw new CompileError(
-          `paytable for "${entry.symbolId}" pays at ${key} symbols but the grid has ${String(cols)} reels`,
+          `paytable for "${entry.symbolId}" pays at ${key} symbols but the most it can reach is ` +
+            `${String(maxCount)} (${isCluster ? 'cells on the grid' : 'reels'})`,
         );
       }
-      payouts[index * (cols + 1) + count] = coins;
+      payouts[index * payoutStride + count] = coins;
     }
   }
 
@@ -171,8 +201,8 @@ export function compileGame(spec: GameSpec, rtpConfigId: string): CompiledGame {
   const totalPaySymbols: number[] = [];
   for (let i = 0; i < n; i++) {
     let pays = false;
-    for (let c = 0; c <= cols; c++) {
-      if ((payouts[i * (cols + 1) + c] ?? 0) > 0) pays = true;
+    for (let c = 0; c <= maxCount; c++) {
+      if ((payouts[i * payoutStride + c] ?? 0) > 0) pays = true;
     }
     if (!pays) continue;
     if (paysOnTotal[i] === 1) totalPaySymbols.push(i);
@@ -206,6 +236,54 @@ export function compileGame(spec: GameSpec, rtpConfigId: string): CompiledGame {
     };
   }
 
+  const heightsSpec = spec.payMode.kind === 'megaways' ? spec.payMode.heights : null;
+  let compiledHeights: CompiledGame['heights'] = null;
+  if (heightsSpec) {
+    let running = 0;
+    const upTo = new Int32Array(heightsSpec.length);
+    const heightRows = new Int32Array(heightsSpec.length);
+    heightsSpec.forEach((h, i) => {
+      if (h.rows > rows) {
+        throw new CompileError(
+          `megaways height ${String(h.rows)} exceeds the declared grid of ${String(rows)} rows`,
+        );
+      }
+      running += h.weight;
+      upTo[i] = running;
+      heightRows[i] = h.rows;
+    });
+    compiledHeights = { rows: heightRows, upTo, total: running };
+  }
+
+  const cascadeSpec = spec.features.cascade;
+  const compiledCascade: CompiledCascade | null = cascadeSpec
+    ? {
+        maxCascades: cascadeSpec.maxCascades,
+        ladder: Int32Array.from(cascadeSpec.multiplierLadder),
+      }
+    : null;
+
+  const holdSpec = spec.features.holdAndSpin;
+  let compiledHold: CompiledHoldAndSpin | null = null;
+  if (holdSpec) {
+    const triggerSymbol = symbolIndex.get(holdSpec.triggerSymbolId);
+    if (triggerSymbol === undefined) {
+      throw new CompileError(`hold-and-spin locks unknown symbol "${holdSpec.triggerSymbolId}"`);
+    }
+    let running = 0;
+    const values = holdSpec.values.map((v) => {
+      running += v.weight;
+      return { multiplierX: v.multiplierX, upTo: running };
+    });
+    compiledHold = {
+      triggerSymbol,
+      minTrigger: holdSpec.minTrigger,
+      respins: holdSpec.respins,
+      values,
+      weightTotal: running,
+    };
+  }
+
   const units = betUnits(spec);
   const totalBet = totalBetMinor(spec);
 
@@ -223,12 +301,15 @@ export function compileGame(spec: GameSpec, rtpConfigId: string): CompiledGame {
     isScatter,
     matchMask,
     payouts,
+    payoutStride,
     paysOnTotal,
     runSymbols: Int32Array.from(runSymbols),
     totalPaySymbols: Int32Array.from(totalPaySymbols),
     baseStrips: compileStrips(config.baseStrips, symbolIndex, 'baseStrips'),
     featureStrips: compileStrips(featureStripsFor(spec, config), symbolIndex, 'featureStrips'),
     payMode: spec.payMode.kind,
+    minCluster: spec.payMode.kind === 'cluster' ? spec.payMode.minCluster : 0,
+    heights: compiledHeights,
     lines,
     lineIds,
     betPerUnit: spec.bet.betPerUnit,
@@ -237,5 +318,7 @@ export function compileGame(spec: GameSpec, rtpConfigId: string): CompiledGame {
     maxWinCapX: config.maxWinCapX,
     maxWin: config.maxWinCapX * totalBet,
     feature: compiledFeature,
+    cascade: compiledCascade,
+    holdAndSpin: compiledHold,
   };
 }

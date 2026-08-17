@@ -3,7 +3,8 @@
   "describes": "two scatters — one short of the feature",
   "seed": "cc6cb7bb4eb1c34081bd34b09880f81bc3b2b147d66d2d0526823b7814f740ab",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "rcc6cb7bb4eb1c340",
     "provenance": {

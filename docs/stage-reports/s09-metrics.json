@@ -3,17 +3,17 @@
   "games": [
     {
       "id": "frost-vault",
-      "wallClockMs": 6668,
+      "wallClockMs": 6804,
       "markets": [
         {
           "id": "UKGC",
           "outcomeMode": "live-rng",
-          "buildHash": "4ef0315e3886845572c83d415313e37fccd1cd9b36fa855527cd8b1272193965"
+          "buildHash": "21eef2813e1c2e6636c2031184ef4658605788510f5ff1ec3548757600335aad"
         },
         {
           "id": "US-CLASS2",
           "outcomeMode": "pool",
-          "buildHash": "2e54bd575fe53b152c26d2a5ef08ccf52916a7358d59d9053a9b638686a8f3d5"
+          "buildHash": "41dc5353e6f0501a060e8a956cde3dae5e6c771a5737f05502a0458c58de79d3"
         }
       ],
       "rtp": [
@@ -33,23 +33,23 @@
         }
       ],
       "healingIterations": 0,
-      "gatesTotal": 17,
-      "gatesPassed": 17,
+      "gatesTotal": 18,
+      "gatesPassed": 18,
       "provenanceEntries": 7
     },
     {
       "id": "tidepool-run",
-      "wallClockMs": 5586,
+      "wallClockMs": 5162,
       "markets": [
         {
           "id": "MT",
           "outcomeMode": "live-rng",
-          "buildHash": "58ae7fb2441a2c18dfe4829424860c228703c03cd570e79551ba0b5d426e4eaf"
+          "buildHash": "ca9b857a6252c5997b24ce17b9b89c0e78e509fd436a0438abf2e4ae26ed7118"
         },
         {
           "id": "US-CLASS2",
           "outcomeMode": "pool",
-          "buildHash": "1bf569e62b5e7656ed13429c2abe1a697645110ac95d52edf7655a72cbdddc33"
+          "buildHash": "2c569cf3bdf82b0df37735e68c217e3f3a94dcb8344d04327aaf637b3d6d7253"
         }
       ],
       "rtp": [
@@ -69,23 +69,23 @@
         }
       ],
       "healingIterations": 0,
-      "gatesTotal": 17,
-      "gatesPassed": 17,
+      "gatesTotal": 18,
+      "gatesPassed": 18,
       "provenanceEntries": 7
     },
     {
       "id": "emberwright",
-      "wallClockMs": 5173,
+      "wallClockMs": 5506,
       "markets": [
         {
           "id": "UKGC",
           "outcomeMode": "live-rng",
-          "buildHash": "2ee1fa4370ec2b784c96a23026148864a60502398697e6f69de9700c2ad6a151"
+          "buildHash": "7521359cd427786b46ab0353b74e288e47c8a71f8f646f0f21bb18daa468c1d8"
         },
         {
           "id": "MT",
           "outcomeMode": "live-rng",
-          "buildHash": "f6d907973dfdbe075fe59e9e6c21f7c1b4bc1509e7cc213a724aaaced876bf92"
+          "buildHash": "55e5991b828e4121e6979a9e6c8cc7bfc029d44605e2ec97fd57bdd6ea4f446d"
         }
       ],
       "rtp": [
@@ -108,14 +108,396 @@
       "gatesTotal": 6,
       "gatesPassed": 6,
       "provenanceEntries": 7
+    },
+    {
+      "id": "nightjar-bazaar",
+      "wallClockMs": 5037,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "0587aca13ee634e9d1f17c1882233627328af3569f59742ed64952c92b2cee66"
+        },
+        {
+          "id": "UKGC",
+          "outcomeMode": "live-rng",
+          "buildHash": "eb95fe2d49fc5c5f1968dc84470bcdb431ef4f67a18258a4a9c5a23a5166db7f"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9600",
+          "targetBps": 9600,
+          "analyticBps": 9600.185565785076,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.1971485475704347,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [
+        {
+          "stage": "math:standard-9600",
+          "iterations": 0
+        }
+      ],
+      "healingIterations": 0,
+      "gatesTotal": 6,
+      "gatesPassed": 6,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "foil-and-flame",
+      "wallClockMs": 8729,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "acc1c553e31f27d46064fe9836c51b9ddd7d01847a197654e229e85164bc4250"
+        },
+        {
+          "id": "US-CLASS2",
+          "outcomeMode": "pool",
+          "buildHash": "4659eb7a9295e41703c7a9a872bd968b813abcc16b83bf98d47968e5d9c688af"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9450",
+          "targetBps": 9450,
+          "analyticBps": 9449.996244456206,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.9067583414239383,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 20,
+      "gatesPassed": 20,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "harbour-ledger",
+      "wallClockMs": 48539,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "8261c4797b9cb7561ccc83c298647c8d905c3dda1f1bb9be8626b1875157a67e"
+        },
+        {
+          "id": "US-CLASS2",
+          "outcomeMode": "pool",
+          "buildHash": "aa5d82cf636eb6a442037f255768894ecd315d19cc3c8baa8d1c984661bc7c03"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9200",
+          "targetBps": 9200,
+          "analyticBps": 9200.00052279388,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.03398857942572137,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 20,
+      "gatesPassed": 20,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "verdigris-wheel",
+      "wallClockMs": 2199,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "36039005995503fe0c9a489b8bcf6c4e925dcaca20a9cb6b06e164d8e8c89bfb"
+        },
+        {
+          "id": "UKGC",
+          "outcomeMode": "pool",
+          "buildHash": "18d7e92931c640f7ed57af3329439ddd999e7b0bef1492846574e406e8b5991a"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9400",
+          "targetBps": 9400,
+          "analyticBps": 9400,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.3141637547190346,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 20,
+      "gatesPassed": 20,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "marble-orbit",
+      "wallClockMs": 5799,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "ef4dd9d8581c807c81a912bf78b04b81312ebf03776e503acf4dc72f45241cbb"
+        },
+        {
+          "id": "UKGC",
+          "outcomeMode": "pool",
+          "buildHash": "b5a4e4dc11c3838ac3f8b8aefee8fef972a4370b8e1208fc8df52c0060b707a7"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "single-zero",
+          "targetBps": 9730,
+          "analyticBps": 9729.72972972973,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.16711407349144383,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 20,
+      "gatesPassed": 20,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "bone-and-salt",
+      "wallClockMs": 5766,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "1f56d7bef97a27ff092c552ee094bf008bf89270af31ee71ce1301b014ad3682"
+        },
+        {
+          "id": "US-CLASS2",
+          "outcomeMode": "pool",
+          "buildHash": "cac22f6d5bcf8005f429b5a572897a4c4be86debf53782fb485b9881d6cf900a"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9350",
+          "targetBps": 9350,
+          "analyticBps": 9350,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.10230340447751511,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 20,
+      "gatesPassed": 20,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "quarry-and-quartz",
+      "wallClockMs": 10305,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "95e8049e7ba612f250b263b98759b51ee22d9529101bdfd3f475d8647733e2f6"
+        },
+        {
+          "id": "UKGC",
+          "outcomeMode": "live-rng",
+          "buildHash": "0d1e23d5c091d3699da0baa94247a18dd42fb7eb757ec57793becc8f1ba5c0e7"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9520",
+          "targetBps": 9520,
+          "analyticBps": 9527.54,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.0002677468880780171,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 6,
+      "gatesPassed": 6,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "tallow-and-tin",
+      "wallClockMs": 6943,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "ada19b5e8110c798b842f3a097bffe46d5d1f10fcf7f941888c5e6e922a0ac8b"
+        },
+        {
+          "id": "UKGC",
+          "outcomeMode": "live-rng",
+          "buildHash": "31202ab965372a6843de0cbf5a09ab19fa3d5ca6d02048f0e457543952c117be"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9480",
+          "targetBps": 9480,
+          "analyticBps": 9482.95,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.8415478928025548,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 6,
+      "gatesPassed": 6,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "kilnwright",
+      "wallClockMs": 15179,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "836b46dddec9dc525ca32af7dc1cbdc665fc3556238e6dcc3d620d3c3bb92ef5"
+        },
+        {
+          "id": "UKGC",
+          "outcomeMode": "pool",
+          "buildHash": "ac9f8758e98b2b9fcb425609ee8df6704f75c2a59f2d7ef563404968652f391a"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9610",
+          "targetBps": 9610,
+          "analyticBps": 9610.032357294067,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.3045877795113125,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [
+        {
+          "stage": "math:standard-9610",
+          "iterations": 0
+        }
+      ],
+      "healingIterations": 0,
+      "gatesTotal": 18,
+      "gatesPassed": 18,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "lichen-and-lead",
+      "wallClockMs": 14005,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "1ec307655dc3b6a7bc684c01854d798a989858793b4bae4ff62814cfd09ee78e"
+        },
+        {
+          "id": "UKGC",
+          "outcomeMode": "live-rng",
+          "buildHash": "e26c339851fac5e577bac693dfdf226e48c1a4880192d08ca2747ba9e641a0ad"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9420",
+          "targetBps": 9420,
+          "analyticBps": 9440.36,
+          "inTolerance": true,
+          "crossCheckSigmas": 1.5372324785737563,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 6,
+      "gatesPassed": 6,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "parish-hall",
+      "wallClockMs": 60513,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "3a9101b26c9333ee4a2a385dbac901bed7f7042ae9bb9fa2713304ca10759b89"
+        },
+        {
+          "id": "UKGC",
+          "outcomeMode": "pool",
+          "buildHash": "54fb89e84400f4af6b4a281c4bf85725a9640765993b70624d2158f3e62371a2"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "standard-9100",
+          "targetBps": 9100,
+          "analyticBps": 9099.753889869211,
+          "inTolerance": true,
+          "crossCheckSigmas": 1.0116723832781676,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 20,
+      "gatesPassed": 20,
+      "provenanceEntries": 7
+    },
+    {
+      "id": "salt-and-shoe",
+      "wallClockMs": 10365,
+      "markets": [
+        {
+          "id": "MT",
+          "outcomeMode": "live-rng",
+          "buildHash": "1a83ef02637220363c859f945f3a4150163f43e0ebb652619776728344612b1c"
+        },
+        {
+          "id": "UKGC",
+          "outcomeMode": "live-rng",
+          "buildHash": "4a8a5fb5df54d9565c5134a41519605ed18c5cb92abc77dfd40e116c04c0cac0"
+        }
+      ],
+      "rtp": [
+        {
+          "config": "eight-deck",
+          "targetBps": 9754,
+          "analyticBps": 9754.105169843737,
+          "inTolerance": true,
+          "crossCheckSigmas": 0.477348755392763,
+          "crossCheckAgrees": true
+        }
+      ],
+      "healingByStage": [],
+      "healingIterations": 0,
+      "gatesTotal": 8,
+      "gatesPassed": 8,
+      "provenanceEntries": 7
     }
   ],
   "totals": {
-    "games": 3,
-    "marketBuilds": 6,
-    "wallClockMs": 17427,
-    "gatesTotal": 40,
-    "gatesPassed": 40,
+    "games": 15,
+    "marketBuilds": 30,
+    "wallClockMs": 210851,
+    "gatesTotal": 212,
+    "gatesPassed": 212,
     "firstAttemptGatePassRate": 1,
     "selfHealingIterations": 0
   }

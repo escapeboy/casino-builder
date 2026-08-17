@@ -2,13 +2,12 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import {
   ROUND_SCENARIO_CONTRACT_VERSION,
-  compileGame,
   createRng,
-  runRound,
+  compileRound,
   seedFromString,
-  type CompiledGame,
+  type CompiledRound,
 } from '@slotforge/engine-core';
-import { canonicalJson, getRtpConfig, type GameSpec } from '@slotforge/spec';
+import { canonicalJson, rtpTargetOf, type GameSpec } from '@slotforge/spec';
 import { hashSpec, sha256Hex } from '../hash';
 import { SHARD_COUNT, planShards } from '../simulate';
 import {
@@ -70,7 +69,7 @@ export function sealManifest(body: unknown): PoolManifest {
 export function generatePool(options: GeneratePoolOptions): GeneratedPool {
   const { spec, rtpConfigId, poolId, ticketCount } = options;
   const baseSeed = options.baseSeed ?? `pool:${spec.id}:${rtpConfigId}:${poolId}`;
-  const game: CompiledGame = compileGame(spec, rtpConfigId);
+  const game: CompiledRound = compileRound(spec, rtpConfigId);
 
   const tickets: TicketRecord[] = [];
   let totalWin = 0n;
@@ -84,7 +83,7 @@ export function generatePool(options: GeneratePoolOptions): GeneratedPool {
     for (let i = 0; i < shard.rounds; i++) {
       // Each ticket gets its own standalone seed so it replays without the pool.
       const seed = nextTicketSeed(rng);
-      const scenario = runRound(game, createRng(seed), {
+      const scenario = game.playRound(createRng(seed), {
         roundId: `${poolId}-draft`,
         provenance: { mode: 'live-rng', seed },
       });
@@ -109,7 +108,7 @@ export function generatePool(options: GeneratePoolOptions): GeneratedPool {
   /* ------------------------------------------------------------ balancing */
 
   const totalBet = BigInt(tickets.length) * BigInt(game.totalBet);
-  const config = getRtpConfig(spec, rtpConfigId);
+  const config = rtpTargetOf(spec, rtpConfigId);
   let replacements = 0;
 
   if (options.balance !== false) {
@@ -177,7 +176,7 @@ export function generatePool(options: GeneratePoolOptions): GeneratedPool {
 
 interface BalanceInput {
   readonly tickets: TicketRecord[];
-  readonly game: CompiledGame;
+  readonly game: CompiledRound;
   readonly totalBet: bigint;
   readonly totalWin: bigint;
   readonly targetBps: number;
@@ -245,7 +244,7 @@ function balanceToTarget(input: BalanceInput): { totalWin: bigint; replacements:
     scanned = 0;
 
     const seed = nextTicketSeed(rng);
-    const scenario = runRound(game, createRng(seed), {
+    const scenario = game.playRound(createRng(seed), {
       roundId: 'balance-candidate',
       provenance: { mode: 'live-rng', seed },
     });

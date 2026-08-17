@@ -1,0 +1,99 @@
+{
+  "specVersion": "1.0.0",
+  "id": "bingo-5x5",
+  "name": "Bingo Five by Five",
+  "gameType": "draw-game",
+  "bet": {
+    "currencyMinorDigits": 2,
+    "betPerUnit": 100
+  },
+  "draw": {
+    "kind": "bingo",
+    "population": 75,
+    "calls": 30,
+    "cardSize": 25,
+    "cardCols": 5,
+    "patterns": [
+      { "id": "four-corners", "label": "Four Corners", "cells": [0, 4, 20, 24] },
+      { "id": "middle-row", "label": "Middle Row", "cells": [10, 11, 12, 13, 14] },
+      { "id": "top-row", "label": "Top Row", "cells": [0, 1, 2, 3, 4] }
+    ]
+  },
+  "symbols": [
+    {
+      "id": "BALL",
+      "name": "Called Ball",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-ball"
+    },
+    {
+      "id": "CELL",
+      "name": "Card Cell",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-cell"
+    }
+  ],
+  "math": {
+    "defaultRtpConfig": "standard-9000",
+    "rtpConfigs": [
+      {
+        "id": "standard-9000",
+        "targetRtpBps": 9000,
+        "toleranceBps": 100,
+        "volatility": "high",
+        "maxWinCapX": 500,
+        "payoutStep": 1,
+        "payouts": [
+          { "outcomeId": "four-corners", "multiplierX": 300 },
+          { "outcomeId": "middle-row", "multiplierX": 40 },
+          { "outcomeId": "top-row", "multiplierX": 40 },
+          { "outcomeId": "no-pattern", "multiplierX": 0 }
+        ]
+      }
+    ]
+  },
+  "art": {
+    "themeId": "bingo-5x5",
+    "description": "A plain paper bingo card under a desk lamp: ruled squares, a soft pencil, nothing else on the table.",
+    "palette": {
+      "background": "#151515",
+      "primary": "#b09050",
+      "secondary": "#303030",
+      "accent": "#c05030",
+      "text": "#f0f0f0"
+    },
+    "shapeGrammar": {
+      "low": "card-pip",
+      "high": "artifact"
+    },
+    "assetSlots": [
+      { "id": "sym-ball", "kind": "symbol", "width": 256, "height": 256 },
+      { "id": "sym-cell", "kind": "symbol", "width": 256, "height": 256 },
+      { "id": "background", "kind": "background", "width": 1280, "height": 720 },
+      { "id": "reel-frame", "kind": "frame", "width": 1024, "height": 576 },
+      { "id": "ui-panel", "kind": "ui", "width": 1280, "height": 132 },
+      { "id": "ui-logo", "kind": "ui", "width": 512, "height": 96 },
+      { "id": "ui-button-spin", "kind": "ui", "width": 160, "height": 160 }
+    ]
+  },
+  "sound": [
+    { "id": "reveal", "kind": "sfx", "required": true },
+    { "id": "win-small", "kind": "sfx", "required": true },
+    { "id": "win-big", "kind": "sfx", "required": true },
+    { "id": "ambient-loop", "kind": "music", "required": false }
+  ],
+  "presentation": {
+    "directors": ["default"]
+  },
+  "markets": [
+    {
+      "id": "MT",
+      "outcome": { "mode": "live-rng" },
+      "rtpConfig": "standard-9000",
+      "presentation": { "director": "default", "maxWinCapDisplay": 500 },
+      "compliance": { "simSpins": "1e6", "reportFormat": "json" }
+    }
+  ]
+}

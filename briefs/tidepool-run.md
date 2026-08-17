@@ -33,13 +33,62 @@ rockpool framing better than a wide cinematic one.
     "stripLength": 300
   },
   "symbols": [
-    { "id": "PEB", "name": "Pebble", "kind": "regular", "tier": "low", "weight": 10, "payouts": { "2": 1, "3": 4, "4": 12 } },
-    { "id": "KEL", "name": "Kelp", "kind": "regular", "tier": "low", "weight": 9, "payouts": { "2": 1, "3": 5, "4": 16 } },
-    { "id": "ANE", "name": "Anemone", "kind": "regular", "tier": "low", "weight": 8, "payouts": { "3": 8, "4": 24 } },
-    { "id": "SHL", "name": "Spiral Shell", "kind": "regular", "tier": "high", "weight": 6, "payouts": { "3": 14, "4": 45 } },
-    { "id": "CRB", "name": "Hermit Crab", "kind": "regular", "tier": "high", "weight": 4, "payouts": { "3": 25, "4": 90 } },
-    { "id": "STA", "name": "Sea Star", "kind": "regular", "tier": "high", "weight": 3, "payouts": { "3": 45, "4": 180 } },
-    { "id": "WILD", "name": "Tide Stone", "kind": "wild", "tier": "special", "weight": 1, "reels": [1, 2] }
+    {
+      "id": "PEB",
+      "name": "Pebble",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 10,
+      "payouts": { "2": 1, "3": 4, "4": 12 }
+    },
+    {
+      "id": "KEL",
+      "name": "Kelp",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 9,
+      "payouts": { "2": 1, "3": 5, "4": 16 }
+    },
+    {
+      "id": "ANE",
+      "name": "Anemone",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 8,
+      "payouts": { "3": 8, "4": 24 }
+    },
+    {
+      "id": "SHL",
+      "name": "Spiral Shell",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 6,
+      "payouts": { "3": 14, "4": 45 }
+    },
+    {
+      "id": "CRB",
+      "name": "Hermit Crab",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 4,
+      "payouts": { "3": 25, "4": 90 }
+    },
+    {
+      "id": "STA",
+      "name": "Sea Star",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 3,
+      "payouts": { "3": 45, "4": 180 }
+    },
+    {
+      "id": "WILD",
+      "name": "Tide Stone",
+      "kind": "wild",
+      "tier": "special",
+      "weight": 1,
+      "reels": [1, 2]
+    }
   ],
   "art": {
     "themeId": "tidepool-run",
@@ -65,7 +114,7 @@ rockpool framing better than a wide cinematic one.
       "id": "US-CLASS2",
       "outcome": { "mode": "pool", "poolSize": 150000 },
       "rtpConfig": "standard-9550",
-      "presentation": { "director": "default", "maxWinCapDisplay": 400 },
+      "presentation": { "director": "default", "maxWinCapDisplay": 50 },
       "compliance": { "simSpins": "1e7", "reportFormat": "json" }
     }
   ]

@@ -39,7 +39,11 @@ interface FreeRect {
  * would make every rebuild produce a different texture and break the S6 visual
  * baselines for no reason.
  */
-export function packMaxRects(inputs: readonly PackInput[], width: number, height: number): PackResult {
+export function packMaxRects(
+  inputs: readonly PackInput[],
+  width: number,
+  height: number,
+): PackResult {
   const sorted = [...inputs].sort(
     (a, b) => b.width * b.height - a.width * a.height || (a.id < b.id ? -1 : 1),
   );
@@ -70,7 +74,10 @@ export function packMaxRects(inputs: readonly PackInput[], width: number, height
   return { width, height, placed, rejected, used: area / (width * height) };
 }
 
-function findBestSpot(free: readonly FreeRect[], input: PackInput): { x: number; y: number } | null {
+function findBestSpot(
+  free: readonly FreeRect[],
+  input: PackInput,
+): { x: number; y: number } | null {
   let best: { x: number; y: number } | null = null;
   let bestShort = Number.POSITIVE_INFINITY;
   let bestLong = Number.POSITIVE_INFINITY;
@@ -85,7 +92,10 @@ function findBestSpot(free: readonly FreeRect[], input: PackInput): { x: number;
     if (
       short < bestShort ||
       (short === bestShort && long < bestLong) ||
-      (short === bestShort && long === bestLong && best !== null && (rect.y < best.y || (rect.y === best.y && rect.x < best.x)))
+      (short === bestShort &&
+        long === bestLong &&
+        best !== null &&
+        (rect.y < best.y || (rect.y === best.y && rect.x < best.x)))
     ) {
       best = { x: rect.x, y: rect.y };
       bestShort = short;
@@ -96,19 +106,19 @@ function findBestSpot(free: readonly FreeRect[], input: PackInput): { x: number;
 }
 
 function intersects(a: FreeRect, b: FreeRect): boolean {
-  return (
-    a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y
-  );
+  return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
 }
 
 function split(rect: FreeRect, used: FreeRect): FreeRect[] {
   const out: FreeRect[] = [];
-  if (used.x > rect.x) out.push({ x: rect.x, y: rect.y, width: used.x - rect.x, height: rect.height });
+  if (used.x > rect.x)
+    out.push({ x: rect.x, y: rect.y, width: used.x - rect.x, height: rect.height });
   if (used.x + used.width < rect.x + rect.width) {
     const x = used.x + used.width;
     out.push({ x, y: rect.y, width: rect.x + rect.width - x, height: rect.height });
   }
-  if (used.y > rect.y) out.push({ x: rect.x, y: rect.y, width: rect.width, height: used.y - rect.y });
+  if (used.y > rect.y)
+    out.push({ x: rect.x, y: rect.y, width: rect.width, height: used.y - rect.y });
   if (used.y + used.height < rect.y + rect.height) {
     const y = used.y + used.height;
     out.push({ x: rect.x, y, width: rect.width, height: rect.y + rect.height - y });
@@ -125,7 +135,12 @@ function prune(free: FreeRect[]): void {
       if (i === j) continue;
       const b = free[j];
       if (!b) continue;
-      if (a.x >= b.x && a.y >= b.y && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height) {
+      if (
+        a.x >= b.x &&
+        a.y >= b.y &&
+        a.x + a.width <= b.x + b.width &&
+        a.y + a.height <= b.y + b.height
+      ) {
         free.splice(i, 1);
         break;
       }

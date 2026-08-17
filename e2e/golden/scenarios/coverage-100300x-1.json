@@ -3,7 +3,8 @@
   "describes": "coverage: a round in the (100,300]x band",
   "seed": "1e72cf4ede041977cf061dbb12f139883b06f976388571973c9fbe98d9c06e6d",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r1e72cf4ede041977",
     "provenance": {

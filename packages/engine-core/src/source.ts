@@ -1,6 +1,6 @@
-import type { CompiledGame } from './compile';
-import { playRoundCompiled } from './round';
+import type { CompiledRound } from './engine';
 import { createRng, type Rng } from './rng';
+import { roundIdForSeed } from './round';
 import type { RoundScenario } from './scenario';
 
 /**
@@ -17,7 +17,7 @@ export interface OutcomeSource {
 }
 
 export interface LiveRngSourceOptions {
-  readonly game: CompiledGame;
+  readonly game: CompiledRound;
   /** Master seed. Per-round seeds are derived from it, so one seed replays a whole session. */
   readonly seed: string;
 }
@@ -31,7 +31,7 @@ export interface LiveRngSourceOptions {
  */
 export class LiveRngSource implements OutcomeSource {
   readonly mode = 'live-rng' as const;
-  readonly #game: CompiledGame;
+  readonly #game: CompiledRound;
   readonly #master: Rng;
   #roundsProduced = 0;
 
@@ -60,6 +60,13 @@ export class LiveRngSource implements OutcomeSource {
 
   nextRound(): RoundScenario {
     this.#roundsProduced++;
-    return playRoundCompiled(this.#game, this.nextSeed());
+    const seed = this.nextSeed();
+    // The id is derived from the seed, not from a counter: a round has to
+    // replay identically from its own provenance with no session around it,
+    // and a counter would make the id depend on how many rounds came before.
+    return this.#game.playRound(createRng(seed), {
+      roundId: roundIdForSeed(seed),
+      provenance: { mode: 'live-rng', seed },
+    });
   }
 }

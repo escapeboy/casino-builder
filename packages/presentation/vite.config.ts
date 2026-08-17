@@ -1,5 +1,34 @@
+import { createReadStream, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+/**
+ * Serves the factory's output tree at `/games/<id>/...` so the shell can run a
+ * generated game via `?game=<id>`. It sits outside `publicDir` on purpose:
+ * `games/` is build output, not a committed asset pack, and mounting it here
+ * keeps the two apart instead of copying artefacts into the shell.
+ */
+function generatedGames(root: string): Plugin {
+  const types: Record<string, string> = {
+    '.json': 'application/json',
+    '.png': 'image/png',
+  };
+  return {
+    name: 'slotforge-generated-games',
+    configureServer(server) {
+      server.middlewares.use('/games', (req, res, next) => {
+        const path = resolve(root, `.${(req.url ?? '/').split('?')[0] ?? '/'}`);
+        // Path traversal: a request for `/games/../../etc/passwd` must not escape.
+        if (!path.startsWith(`${root}/`) || !statSync(path, { throwIfNoEntry: false })?.isFile()) {
+          next();
+          return;
+        }
+        res.setHeader('content-type', types[path.slice(path.lastIndexOf('.'))] ?? 'text/plain');
+        createReadStream(path).pipe(res);
+      });
+    },
+  };
+}
 
 /**
  * The game shell.
@@ -12,6 +41,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   root: resolve(import.meta.dirname, 'shell'),
   publicDir: resolve(import.meta.dirname, 'assets'),
+  plugins: [generatedGames(resolve(import.meta.dirname, '../../games'))],
   build: {
     outDir: resolve(import.meta.dirname, 'dist-shell'),
     emptyOutDir: true,

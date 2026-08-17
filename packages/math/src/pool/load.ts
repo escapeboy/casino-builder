@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import type { PoolDescriptor } from '@slotforge/engine-core';
-import { SealedPoolManifestSchema, decodeTickets, type PoolManifest, type TicketRecord } from './format';
+import {
+  SealedPoolManifestSchema,
+  decodeTickets,
+  type PoolManifest,
+  type TicketRecord,
+} from './format';
 
 export interface LoadedPool {
   readonly manifest: PoolManifest;

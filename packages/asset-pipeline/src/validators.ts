@@ -72,7 +72,12 @@ export function validateAsset(
   // with visible square edges. Backgrounds are the opposite — a transparent
   // background would show the page through the game.
   if (asset.kind === 'symbol' && !asset.hasAlpha) {
-    fail('ASSET_NO_ALPHA', 'a symbol must have transparent pixels around it', 'some transparency', 'fully opaque');
+    fail(
+      'ASSET_NO_ALPHA',
+      'a symbol must have transparent pixels around it',
+      'some transparency',
+      'fully opaque',
+    );
   }
   if (asset.kind === 'background' && asset.occupancy < 0.999) {
     fail(
@@ -106,7 +111,12 @@ export function validateAsset(
     // Content touching the very edge means the art is clipped, or about to be.
     const margin = Math.round(Math.min(asset.width, asset.height) * config.minMargin);
     const { left, top, right, bottom } = asset.trimmed;
-    if (left < margin || top < margin || right >= asset.width - margin || bottom >= asset.height - margin) {
+    if (
+      left < margin ||
+      top < margin ||
+      right >= asset.width - margin ||
+      bottom >= asset.height - margin
+    ) {
       fail(
         'ASSET_CLIPPED',
         'artwork reaches the tile edge — it is clipped or has no margin',

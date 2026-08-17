@@ -23,6 +23,9 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
+      // The shell's vite build emits here, not to dist/, so `pnpm build`
+      // followed by `pnpm lint` used to fail on bundled vendor output.
+      '**/dist-shell/**',
       '**/node_modules/**',
       '**/coverage/**',
       '**/.vite/**',

@@ -3,7 +3,8 @@
   "describes": "coverage: a round in the 0x band",
   "seed": "8f58d6431baf859b613bde579c881bcfcc8c7dc29d1535c43c496db5f0a87f80",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r8f58d6431baf859b",
     "provenance": {

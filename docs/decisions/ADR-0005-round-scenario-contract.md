@@ -14,7 +14,7 @@ matches it exactly. Three details of its shape were contested.
 ## Decision 1 — the win cap is a step, not a silent adjustment
 
 The brief fixes `totals: { bet: number; win: number }`. A capped round therefore
-has nowhere in `totals` to say *that* it was capped. Mutating `win` silently
+has nowhere in `totals` to say _that_ it was capped. Mutating `win` silently
 would make the scenario internally inconsistent: the spin steps would sum to
 more than the declared total, and both the replay property test and any auditor
 reading the JSON would be right to call that a bug.
@@ -36,7 +36,7 @@ Every step has `index`, equal to its position in `steps`. This is redundant
 data, which normally earns its removal. It stays because the S5 event contract
 is specified in terms of `stepIndex` (`win:presented {stepIndex, lineId,
 amount}`): carrying the index in-band means the event log and the scenario are
-correlated by a value both sides *state*, rather than by a position both sides
+correlated by a value both sides _state_, rather than by a position both sides
 have to count to independently. A property test asserts `step.index === i` for
 every round, so the redundancy cannot drift.
 
@@ -45,7 +45,7 @@ every round, so the redundancy cannot drift.
 `LiveRngSource` takes one master seed and derives each round's seed from it. A
 round's provenance records **its own** seed, not the master's plus an offset.
 
-Consequence: a session replays from the master seed, *and* any single round
+Consequence: a session replays from the master seed, _and_ any single round
 replays on its own — `playRound(spec, config, round.provenance.seed)` reproduces
 it byte-for-byte with no session context. That is what makes a support ticket
 ("this round paid wrong") reproducible from the scenario alone, and it is

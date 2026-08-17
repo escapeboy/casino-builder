@@ -1,6 +1,6 @@
-import { betUnits, featureStrips } from './accessors';
+import { betUnits, drawOutcomeIds, featureStrips } from './accessors';
 import { payoutCounts } from './primitives';
-import type { GameSpec } from './schema';
+import type { DrawGameSpec, GameSpec, InstantWinSpec, ReelSlotSpec } from './schema';
 
 /**
  * A localized validation problem. `path` mirrors the shape of the spec so a
@@ -21,10 +21,32 @@ export interface SpecIssue {
 export interface SemanticRule {
   readonly code: SemanticRuleCode;
   readonly description: string;
-  check(spec: GameSpec): SpecIssue[];
+  check(spec: ReelSlotSpec): SpecIssue[];
 }
 
 export type SemanticRuleCode =
+  | 'PRIZE_SYMBOL_MISSING'
+  | 'PRIZE_WEIGHTS_INCOMPLETE'
+  | 'PRIZE_WEIGHT_TOTAL_MISMATCH'
+  | 'PRIZE_EXCEEDS_MAX_WIN_CAP'
+  | 'CARD_SYMBOLS_INSUFFICIENT'
+  | 'INSTANT_WIN_DEFAULT_CONFIG_MISSING'
+  | 'DRAW_PAYOUTS_INCOMPLETE'
+  | 'DRAW_PAYOUT_UNKNOWN_OUTCOME'
+  | 'DRAW_PAYOUT_EXCEEDS_MAX_WIN_CAP'
+  | 'DRAW_PAYS_NOTHING'
+  | 'DRAW_PAYOUT_OFF_STEP'
+  | 'DRAW_PAYTABLE_NOT_MONOTONIC'
+  | 'DRAW_SEGMENT_ID_DUPLICATE'
+  | 'DRAW_KENO_PICKS_EXCEED_POPULATION'
+  | 'DRAW_WHEEL_SEGMENT_ART_MISSING'
+  | 'DRAW_ROULETTE_BET_ALWAYS_WINS'
+  | 'DRAW_ROULETTE_POCKET_OFF_WHEEL'
+  | 'DRAW_ROULETTE_POCKET_REPEATED'
+  | 'DRAW_BINGO_CELL_OFF_CARD'
+  | 'DRAW_BINGO_CARD_NOT_RECTANGULAR'
+  | 'DRAW_BINGO_PRECEDENCE_INVERTED'
+  | 'DRAW_GAME_DEFAULT_CONFIG_MISSING'
   | 'SYMBOL_ID_DUPLICATE'
   | 'SYMBOL_ASSET_SLOT_MISSING'
   | 'ASSET_SLOT_DUPLICATE'
@@ -51,7 +73,8 @@ export type SemanticRuleCode =
   | 'MARKET_RTP_CONFIG_UNKNOWN'
   | 'MARKET_DIRECTOR_UNKNOWN'
   | 'SOUND_SLOT_DUPLICATE'
-  | 'MAX_WIN_CAP_BELOW_TOP_PAY';
+  | 'MAX_WIN_CAP_BELOW_TOP_PAY'
+  | 'MEGAWAYS_HEIGHT_EXCEEDS_GRID';
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -80,7 +103,7 @@ function minCountKey(awards: Record<string, number>): number | undefined {
 const rule = (
   code: SemanticRuleCode,
   description: string,
-  check: (spec: GameSpec) => SpecIssue[],
+  check: (spec: ReelSlotSpec) => SpecIssue[],
 ): SemanticRule => ({ code, description, check });
 
 export const SEMANTIC_RULES: readonly SemanticRule[] = [
@@ -94,21 +117,17 @@ export const SEMANTIC_RULES: readonly SemanticRule[] = [
     ),
   ),
 
-  rule(
-    'SYMBOL_ASSET_SLOT_MISSING',
-    'Every symbol points at a declared art asset slot.',
-    (spec) => {
-      const slots = new Set(spec.art.assetSlots.map((s) => s.id));
-      return spec.symbols
-        .map((symbol, index) => ({ symbol, index }))
-        .filter(({ symbol }) => !slots.has(symbol.assetSlot))
-        .map(({ symbol, index }) => ({
-          code: 'SYMBOL_ASSET_SLOT_MISSING',
-          path: ['symbols', index, 'assetSlot'],
-          message: `symbol "${symbol.id}" references asset slot "${symbol.assetSlot}", which is not declared in art.assetSlots`,
-        }));
-    },
-  ),
+  rule('SYMBOL_ASSET_SLOT_MISSING', 'Every symbol points at a declared art asset slot.', (spec) => {
+    const slots = new Set(spec.art.assetSlots.map((s) => s.id));
+    return spec.symbols
+      .map((symbol, index) => ({ symbol, index }))
+      .filter(({ symbol }) => !slots.has(symbol.assetSlot))
+      .map(({ symbol, index }) => ({
+        code: 'SYMBOL_ASSET_SLOT_MISSING',
+        path: ['symbols', index, 'assetSlot'],
+        message: `symbol "${symbol.id}" references asset slot "${symbol.assetSlot}", which is not declared in art.assetSlots`,
+      }));
+  }),
 
   rule('ASSET_SLOT_DUPLICATE', 'Every art asset slot id appears at most once.', (spec) =>
     [...duplicates(spec.art.assetSlots, (s) => s.id)].flatMap(([id, at]) =>
@@ -178,17 +197,25 @@ export const SEMANTIC_RULES: readonly SemanticRule[] = [
 
   rule(
     'PAYTABLE_COUNT_EXCEEDS_REELS',
-    'No paytable entry pays for more symbols than there are reels.',
-    (spec) =>
-      spec.paytable.flatMap((entry, index) =>
+    'No paytable entry pays for more symbols than the grid can show.',
+    (spec) => {
+      // Cluster pays counts *cells*, not reels, and a cluster can be larger
+      // than the grid is wide — so the ceiling is the whole grid there. Reusing
+      // the reel count would have rejected every legitimate cluster paytable.
+      const ceiling =
+        spec.payMode.kind === 'cluster' ? spec.grid.rows * spec.grid.cols : spec.grid.cols;
+      return spec.paytable.flatMap((entry, index) =>
         payoutCounts(entry.payouts)
-          .filter((count) => count > spec.grid.cols)
+          .filter((count) => count > ceiling)
           .map((count) => ({
             code: 'PAYTABLE_COUNT_EXCEEDS_REELS',
             path: ['paytable', index, 'payouts', String(count)],
-            message: `"${entry.symbolId}" pays for ${String(count)} symbols but the grid has only ${String(spec.grid.cols)} reels`,
+            message:
+              `"${entry.symbolId}" pays for ${String(count)} symbols but the most reachable is ` +
+              `${String(ceiling)}`,
           })),
-      ),
+      );
+    },
   ),
 
   rule('LINE_ID_DUPLICATE', 'Every payline id appears at most once.', (spec) => {
@@ -472,14 +499,548 @@ export const SEMANTIC_RULES: readonly SemanticRule[] = [
   ),
 ];
 
-/** Every rule code the validator implements, in registration order. */
-export const SEMANTIC_RULE_CODES: readonly SemanticRuleCode[] = SEMANTIC_RULES.map((r) => r.code);
+/* ---------------------------------------------------- instant win rules */
+
+export interface InstantWinRule {
+  readonly code: SemanticRuleCode;
+  readonly description: string;
+  check(spec: InstantWinSpec): SpecIssue[];
+}
+
+function instantRule(
+  code: SemanticRuleCode,
+  description: string,
+  check: (spec: InstantWinSpec) => SpecIssue[],
+): InstantWinRule {
+  return { code, description, check };
+}
 
 /**
- * Runs every semantic rule. Rules are independent by construction: each one
- * reads the whole spec and reports its own issues, so one broken rule cannot
- * mask another.
+ * Panels a losing card must fill without accidentally showing a match, and the
+ * winning case that has to leave room for the paying symbol as well.
+ */
+function symbolsNeededFor(rows: number, cols: number, matchCount: number): number {
+  const panels = rows * cols;
+  const perSymbol = matchCount - 1;
+  const losing = Math.ceil(panels / perSymbol);
+  const winning = 1 + Math.ceil((panels - matchCount) / perSymbol);
+  return Math.max(losing, winning);
+}
+
+export const INSTANT_WIN_RULES: readonly InstantWinRule[] = [
+  instantRule(
+    'PRIZE_SYMBOL_MISSING',
+    'a prize pays on a symbol the spec does not declare',
+    (spec) => {
+      const known = new Set(spec.symbols.map((s) => s.id));
+      return spec.prizes
+        .map((prize, index) => ({ prize, index }))
+        .filter(({ prize }) => prize.symbolId !== null && !known.has(prize.symbolId))
+        .map(({ prize, index }) => ({
+          code: 'PRIZE_SYMBOL_MISSING' as const,
+          path: ['prizes', index, 'symbolId'],
+          message: `prize "${prize.id}" pays on unknown symbol "${String(prize.symbolId)}"`,
+        }));
+    },
+  ),
+  instantRule(
+    'PRIZE_WEIGHTS_INCOMPLETE',
+    'an rtpConfig does not weight every prize exactly once',
+    (spec) => {
+      const prizeIds = spec.prizes.map((p) => p.id);
+      return spec.math.rtpConfigs.flatMap((config, index) => {
+        const weighted = config.weights.map((w) => w.prizeId);
+        const missing = prizeIds.filter((id) => !weighted.includes(id));
+        const extra = weighted.filter((id) => !prizeIds.includes(id));
+        const duplicated = weighted.filter((id, i) => weighted.indexOf(id) !== i);
+        if (missing.length === 0 && extra.length === 0 && duplicated.length === 0) return [];
+        return [
+          {
+            code: 'PRIZE_WEIGHTS_INCOMPLETE' as const,
+            path: ['math', 'rtpConfigs', index, 'weights'],
+            message:
+              `config "${config.id}" weights do not match the prize list` +
+              `${missing.length ? `; missing ${missing.join(', ')}` : ''}` +
+              `${extra.length ? `; unknown ${extra.join(', ')}` : ''}` +
+              `${duplicated.length ? `; duplicated ${duplicated.join(', ')}` : ''}`,
+          },
+        ];
+      });
+    },
+  ),
+  instantRule(
+    'PRIZE_WEIGHT_TOTAL_MISMATCH',
+    'weightTotal disagrees with the weights it is meant to total',
+    (spec) =>
+      spec.math.rtpConfigs.flatMap((config, index) => {
+        const sum = config.weights.reduce((n, w) => n + w.weight, 0);
+        if (sum === config.weightTotal) return [];
+        return [
+          {
+            code: 'PRIZE_WEIGHT_TOTAL_MISMATCH' as const,
+            path: ['math', 'rtpConfigs', index, 'weightTotal'],
+            // The denominator of every probability in the game. A mismatch does
+            // not crash anything; it quietly reports the wrong RTP.
+            message: `config "${config.id}" declares ${String(config.weightTotal)} but its weights sum to ${String(sum)}`,
+          },
+        ];
+      }),
+  ),
+  instantRule(
+    'PRIZE_EXCEEDS_MAX_WIN_CAP',
+    'a prize pays more than the configured max-win cap',
+    (spec) =>
+      spec.math.rtpConfigs.flatMap((config, index) => {
+        const worst = spec.prizes.reduce((n, p) => Math.max(n, p.multiplierX), 0);
+        if (worst <= config.maxWinCapX) return [];
+        return [
+          {
+            code: 'PRIZE_EXCEEDS_MAX_WIN_CAP' as const,
+            path: ['math', 'rtpConfigs', index, 'maxWinCapX'],
+            message: `config "${config.id}" caps at ${String(config.maxWinCapX)}x but a prize pays ${String(worst)}x`,
+          },
+        ];
+      }),
+  ),
+  instantRule(
+    'CARD_SYMBOLS_INSUFFICIENT',
+    'too few symbols to fill the card without an unintended match',
+    (spec) => {
+      const needed = symbolsNeededFor(spec.card.rows, spec.card.cols, spec.card.matchCount);
+      if (spec.symbols.length >= needed) return [];
+      return [
+        {
+          code: 'CARD_SYMBOLS_INSUFFICIENT' as const,
+          path: ['symbols'],
+          // Without this the engine cannot fill a losing card at all: it would
+          // have to repeat some symbol `matchCount` times and pay a prize the
+          // maths never drew.
+          message:
+            `a ${String(spec.card.cols)}x${String(spec.card.rows)} card matching ${String(spec.card.matchCount)} ` +
+            `needs at least ${String(needed)} symbols, found ${String(spec.symbols.length)}`,
+        },
+      ];
+    },
+  ),
+  instantRule(
+    'INSTANT_WIN_DEFAULT_CONFIG_MISSING',
+    'defaultRtpConfig names a config the spec does not declare',
+    (spec) => {
+      const known = spec.math.rtpConfigs.map((c) => c.id);
+      if (known.includes(spec.math.defaultRtpConfig)) return [];
+      return [
+        {
+          code: 'INSTANT_WIN_DEFAULT_CONFIG_MISSING' as const,
+          path: ['math', 'defaultRtpConfig'],
+          message: `default config "${spec.math.defaultRtpConfig}" is not among ${known.join(', ')}`,
+        },
+      ];
+    },
+  ),
+];
+
+/* ------------------------------------------------------ draw game rules */
+
+export interface DrawGameRule {
+  readonly code: SemanticRuleCode;
+  readonly description: string;
+  check(spec: DrawGameSpec): SpecIssue[];
+}
+
+function drawRule(
+  code: SemanticRuleCode,
+  description: string,
+  check: (spec: DrawGameSpec) => SpecIssue[],
+): DrawGameRule {
+  return { code, description, check };
+}
+
+export const DRAW_GAME_RULES: readonly DrawGameRule[] = [
+  drawRule(
+    'DRAW_PAYOUTS_INCOMPLETE',
+    'an rtpConfig does not price every enumerated outcome exactly once',
+    (spec) => {
+      const expected = drawOutcomeIds(spec.draw);
+      return spec.math.rtpConfigs.flatMap((config, index) => {
+        const priced = config.payouts.map((p) => p.outcomeId);
+        const missing = expected.filter((id) => !priced.includes(id));
+        const duplicated = priced.filter((id, i) => priced.indexOf(id) !== i);
+        const problems: string[] = [];
+        if (missing.length) problems.push(`missing ${missing.join(', ')}`);
+        if (duplicated.length) problems.push(`duplicated ${[...new Set(duplicated)].join(', ')}`);
+        if (!problems.length) return [];
+        return [
+          {
+            code: 'DRAW_PAYOUTS_INCOMPLETE' as const,
+            path: ['math', 'rtpConfigs', index, 'payouts'],
+            message: `config "${config.id}" ${problems.join('; ')}`,
+          },
+        ];
+      });
+    },
+  ),
+  drawRule(
+    'DRAW_PAYOUT_UNKNOWN_OUTCOME',
+    'an rtpConfig prices an outcome the draw cannot produce',
+    (spec) => {
+      const known = new Set(drawOutcomeIds(spec.draw));
+      return spec.math.rtpConfigs.flatMap((config, index) =>
+        config.payouts
+          .map((payout, i) => ({ payout, i }))
+          .filter(({ payout }) => !known.has(payout.outcomeId))
+          .map(({ payout, i }) => ({
+            code: 'DRAW_PAYOUT_UNKNOWN_OUTCOME' as const,
+            path: ['math', 'rtpConfigs', index, 'payouts', i, 'outcomeId'],
+            message: `config "${config.id}" prices "${payout.outcomeId}", which this draw never produces`,
+          })),
+      );
+    },
+  ),
+  drawRule(
+    'DRAW_PAYOUT_EXCEEDS_MAX_WIN_CAP',
+    'a payout is larger than the cap that would clip it',
+    (spec) =>
+      // The reachability check whose absence let `tidepool-run` ship a 400x cap
+      // over a paytable topping out at 180x. Here it runs the other way: a
+      // payout above the cap is money the paytable promises and the engine
+      // silently refuses to pay.
+      spec.math.rtpConfigs.flatMap((config, index) =>
+        config.payouts
+          .map((payout, i) => ({ payout, i }))
+          .filter(({ payout }) => payout.multiplierX > config.maxWinCapX)
+          .map(({ payout, i }) => ({
+            code: 'DRAW_PAYOUT_EXCEEDS_MAX_WIN_CAP' as const,
+            path: ['math', 'rtpConfigs', index, 'payouts', i, 'multiplierX'],
+            message:
+              `config "${config.id}" pays ${String(payout.multiplierX)}x on "${payout.outcomeId}" ` +
+              `but caps the round at ${String(config.maxWinCapX)}x`,
+          })),
+      ),
+  ),
+  drawRule('DRAW_PAYS_NOTHING', 'an rtpConfig prices every outcome at zero', (spec) =>
+    spec.math.rtpConfigs
+      .map((config, index) => ({ config, index }))
+      .filter(({ config }) => config.payouts.every((p) => p.multiplierX === 0))
+      .map(({ config, index }) => ({
+        code: 'DRAW_PAYS_NOTHING' as const,
+        path: ['math', 'rtpConfigs', index, 'payouts'],
+        message: `config "${config.id}" pays nothing on any outcome`,
+      })),
+  ),
+  drawRule(
+    'DRAW_PAYOUT_OFF_STEP',
+    'a payout is not a whole number of the granularity it claims',
+    (spec) =>
+      // `payoutStep` is a promise to the player about what the paytable looks
+      // like. A hand-edited payout of 11.83 under a step of 0.5 breaks that
+      // promise silently, and the RTP would still come out fine.
+      spec.math.rtpConfigs.flatMap((config, index) =>
+        config.payouts
+          .map((payout, i) => ({ payout, i }))
+          .filter(({ payout }) => {
+            const steps = payout.multiplierX / config.payoutStep;
+            return Math.abs(steps - Math.round(steps)) > 1e-9;
+          })
+          .map(({ payout, i }) => ({
+            code: 'DRAW_PAYOUT_OFF_STEP' as const,
+            path: ['math', 'rtpConfigs', index, 'payouts', i, 'multiplierX'],
+            message:
+              `config "${config.id}" pays ${String(payout.multiplierX)}x on "${payout.outcomeId}", ` +
+              `not a multiple of its ${String(config.payoutStep)} step`,
+          })),
+      ),
+  ),
+  drawRule(
+    'DRAW_PAYTABLE_NOT_MONOTONIC',
+    'a keno paytable pays no more for a better result',
+    (spec) => {
+      // Ordered outcomes are the only ones this can apply to: a wheel's
+      // segments have no better-or-worse relation, but keno's hit counts do,
+      // and a table where six hits pays what five hits pays is a design fault
+      // the solver will happily produce when squeezed onto a low target.
+      if (spec.draw.kind !== 'keno') return [];
+      return spec.math.rtpConfigs.flatMap((config, index) => {
+        const byId = new Map(config.payouts.map((p) => [p.outcomeId, p.multiplierX]));
+        const ids = drawOutcomeIds(spec.draw);
+        const issues: SpecIssue[] = [];
+        for (let i = 1; i < ids.length; i++) {
+          const previous = byId.get(ids[i - 1] ?? '') ?? 0;
+          const current = byId.get(ids[i] ?? '') ?? 0;
+          if (current > 0 && current < previous) {
+            issues.push({
+              code: 'DRAW_PAYTABLE_NOT_MONOTONIC',
+              path: ['math', 'rtpConfigs', index, 'payouts'],
+              message:
+                `config "${config.id}" pays ${String(current)}x for "${String(ids[i])}" but ` +
+                `${String(previous)}x for the worse "${String(ids[i - 1])}"`,
+            });
+          }
+        }
+        return issues;
+      });
+    },
+  ),
+  drawRule(
+    'DRAW_SEGMENT_ID_DUPLICATE',
+    'two wheel segments or two roulette bets share an id',
+    (spec) => {
+      // One rule for both because the consequence is identical: duplicate ids
+      // collapse two outcomes into one in the enumerated space, which the
+      // engine would throw on rather than report at a path.
+      const named =
+        spec.draw.kind === 'wheel'
+          ? { field: 'segments', items: spec.draw.segments.map((s) => s.id) }
+          : spec.draw.kind === 'roulette'
+            ? { field: 'bets', items: spec.draw.bets.map((b) => b.id) }
+            : null;
+      if (!named) return [];
+
+      const seen = new Set<string>();
+      const issues: SpecIssue[] = [];
+      named.items.forEach((id, index) => {
+        if (seen.has(id)) {
+          issues.push({
+            code: 'DRAW_SEGMENT_ID_DUPLICATE',
+            path: ['draw', named.field, index, 'id'],
+            message: `duplicate ${named.field === 'bets' ? 'roulette bet' : 'wheel segment'} id "${id}"`,
+          });
+        }
+        seen.add(id);
+      });
+      return issues;
+    },
+  ),
+  drawRule(
+    'DRAW_ROULETTE_BET_ALWAYS_WINS',
+    'a roulette bet covers every pocket on the wheel',
+    (spec) => {
+      // A bet covering the whole wheel has no losing side, so its `-lose`
+      // outcome carries zero ways. That is not merely a strange design: it
+      // makes the paytable's losing entry unreachable while still being priced,
+      // and a reader of the report would have no way to tell.
+      if (spec.draw.kind !== 'roulette') return [];
+      const pockets = spec.draw.pockets;
+      return spec.draw.bets
+        .map((bet, index) => ({ bet, index }))
+        .filter(({ bet }) => new Set(bet.pockets).size >= pockets)
+        .map(({ bet, index }) => ({
+          code: 'DRAW_ROULETTE_BET_ALWAYS_WINS' as const,
+          path: ['draw', 'bets', index, 'pockets'],
+          message: `bet "${bet.id}" covers ${String(new Set(bet.pockets).size)} of ${String(pockets)} pockets and can never lose`,
+        }));
+    },
+  ),
+  drawRule(
+    'DRAW_ROULETTE_POCKET_OFF_WHEEL',
+    'a roulette bet names a pocket the wheel does not have',
+    (spec) => {
+      if (spec.draw.kind !== 'roulette') return [];
+      const { pockets } = spec.draw;
+      return spec.draw.bets.flatMap((bet, index) =>
+        bet.pockets
+          .map((pocket, pi) => ({ pocket, pi }))
+          .filter(({ pocket }) => pocket >= pockets)
+          .map(({ pocket, pi }) => ({
+            code: 'DRAW_ROULETTE_POCKET_OFF_WHEEL' as const,
+            path: ['draw', 'bets', index, 'pockets', pi],
+            message: `bet "${bet.id}" covers pocket ${String(pocket)} on a ${String(pockets)}-pocket wheel`,
+          })),
+      );
+    },
+  ),
+  drawRule(
+    'DRAW_ROULETTE_POCKET_REPEATED',
+    'a roulette bet names the same pocket twice',
+    (spec) => {
+      if (spec.draw.kind !== 'roulette') return [];
+      // A repeat would overstate the bet's coverage in the enumeration while
+      // the board showed fewer chips than the maths was paid for — the exact
+      // shape of disagreement between the figure and the picture that the
+      // certified return cannot catch on its own.
+      return spec.draw.bets
+        .map((bet, index) => ({ bet, index }))
+        .filter(({ bet }) => new Set(bet.pockets).size !== bet.pockets.length)
+        .map(({ bet, index }) => ({
+          code: 'DRAW_ROULETTE_POCKET_REPEATED' as const,
+          path: ['draw', 'bets', index, 'pockets'],
+          message: `bet "${bet.id}" names ${String(bet.pockets.length)} pockets but only ${String(new Set(bet.pockets).size)} distinct ones`,
+        }));
+    },
+  ),
+  drawRule(
+    'DRAW_KENO_PICKS_EXCEED_POPULATION',
+    'a keno draw asks for more numbers than exist',
+    (spec) => {
+      if (spec.draw.kind !== 'keno') return [];
+      const { population, picks, draws } = spec.draw;
+      const issues: SpecIssue[] = [];
+      if (picks > population) {
+        issues.push({
+          code: 'DRAW_KENO_PICKS_EXCEED_POPULATION',
+          path: ['draw', 'picks'],
+          message: `picking ${String(picks)} from a population of ${String(population)}`,
+        });
+      }
+      if (draws > population) {
+        issues.push({
+          code: 'DRAW_KENO_PICKS_EXCEED_POPULATION',
+          path: ['draw', 'draws'],
+          message: `drawing ${String(draws)} from a population of ${String(population)}`,
+        });
+      }
+      return issues;
+    },
+  ),
+  drawRule(
+    'DRAW_WHEEL_SEGMENT_ART_MISSING',
+    'a wheel segment has no symbol to render it with',
+    (spec) => {
+      // A wheel is all face. A segment with no art is not a cosmetic gap: the
+      // renderer would have nothing to draw for an outcome the player can land.
+      if (spec.draw.kind !== 'wheel') return [];
+      const symbols = new Set(spec.symbols.map((s) => s.id));
+      return spec.draw.segments
+        .map((segment, index) => ({ segment, index }))
+        .filter(({ segment }) => !symbols.has(segment.symbolId))
+        .map(({ segment, index }) => ({
+          code: 'DRAW_WHEEL_SEGMENT_ART_MISSING' as const,
+          path: ['draw', 'segments', index, 'symbolId'],
+          message: `wheel segment "${segment.id}" renders with unknown symbol "${segment.symbolId}"`,
+        }));
+    },
+  ),
+  drawRule(
+    'DRAW_BINGO_CELL_OFF_CARD',
+    'a bingo pattern uses a cell the card does not have',
+    (spec) => {
+      if (spec.draw.kind !== 'bingo') return [];
+      const size = spec.draw.cardSize;
+      return spec.draw.patterns.flatMap((pattern, index) =>
+        pattern.cells
+          .map((cell, ci) => ({ cell, ci }))
+          .filter(({ cell }) => cell >= size)
+          .map(({ cell, ci }) => ({
+            code: 'DRAW_BINGO_CELL_OFF_CARD' as const,
+            path: ['draw', 'patterns', index, 'cells', ci],
+            message: `pattern "${pattern.id}" uses cell ${String(cell)} on a ${String(size)}-cell card`,
+          })),
+      );
+    },
+  ),
+  drawRule(
+    'DRAW_BINGO_CARD_NOT_RECTANGULAR',
+    'a bingo card does not divide into whole rows',
+    (spec) => {
+      if (spec.draw.kind !== 'bingo') return [];
+      const { cardSize, cardCols } = spec.draw;
+      if (cardSize % cardCols === 0) return [];
+      return [
+        {
+          code: 'DRAW_BINGO_CARD_NOT_RECTANGULAR' as const,
+          path: ['draw', 'cardCols'],
+          // A ragged last row would put the corners somewhere nobody expects,
+          // and every pattern the author wrote by eye would be off by the
+          // remainder.
+          message: `a ${String(cardSize)}-cell card does not divide into rows of ${String(cardCols)}`,
+        },
+      ];
+    },
+  ),
+  drawRule(
+    'DRAW_BINGO_PRECEDENCE_INVERTED',
+    'a bingo pattern pays more than one that outranks it',
+    (spec) => {
+      // Declaration order *is* precedence: the first pattern completed is the
+      // one that pays. A later pattern paying more is unreachable money — the
+      // player completes it, the better one is also complete, and the smaller
+      // prize is what lands. That is a design fault the arithmetic cannot see,
+      // because the RTP comes out perfectly consistent either way.
+      if (spec.draw.kind !== 'bingo') return [];
+      const ids = spec.draw.patterns.map((p) => p.id);
+      return spec.math.rtpConfigs.flatMap((config, index) => {
+        const paid = new Map(config.payouts.map((p) => [p.outcomeId, p.multiplierX]));
+        const issues: SpecIssue[] = [];
+        for (let i = 1; i < ids.length; i++) {
+          const better = paid.get(ids[i - 1] ?? '') ?? 0;
+          const worse = paid.get(ids[i] ?? '') ?? 0;
+          if (worse > better) {
+            issues.push({
+              code: 'DRAW_BINGO_PRECEDENCE_INVERTED',
+              path: ['math', 'rtpConfigs', index, 'payouts'],
+              message:
+                `config "${config.id}" pays ${String(worse)}x for "${String(ids[i])}" but only ` +
+                `${String(better)}x for "${String(ids[i - 1])}", which outranks it`,
+            });
+          }
+        }
+        return issues;
+      });
+    },
+  ),
+  drawRule(
+    'DRAW_GAME_DEFAULT_CONFIG_MISSING',
+    'defaultRtpConfig names a config the spec does not declare',
+    (spec) => {
+      const known = spec.math.rtpConfigs.map((c) => c.id);
+      if (known.includes(spec.math.defaultRtpConfig)) return [];
+      return [
+        {
+          code: 'DRAW_GAME_DEFAULT_CONFIG_MISSING' as const,
+          path: ['math', 'defaultRtpConfig'],
+          message: `default config "${spec.math.defaultRtpConfig}" is not among ${known.join(', ')}`,
+        },
+      ];
+    },
+  ),
+];
+
+/** Every rule code the validator implements, in registration order. */
+export const MEGAWAYS_RULE: SemanticRule = rule(
+  'MEGAWAYS_HEIGHT_EXCEEDS_GRID',
+  'A megaways reel height is taller than the declared grid.',
+  (spec) => {
+    // `grid.rows` is the *maximum* height on a megaways game, and the engine
+    // allocates the cell buffer from it. A taller declared height would write
+    // past the reel's column — the compiler throws on it, but a throw carries
+    // no path, and the self-healing loop needs one.
+    if (spec.payMode.kind !== 'megaways') return [];
+    const max = spec.grid.rows;
+    return spec.payMode.heights
+      .map((height, index) => ({ height, index }))
+      .filter(({ height }) => height.rows > max)
+      .map(({ height, index }) => ({
+        code: 'MEGAWAYS_HEIGHT_EXCEEDS_GRID' as const,
+        path: ['payMode', 'heights', index, 'rows'],
+        message: `height ${String(height.rows)} exceeds the declared grid of ${String(max)} rows`,
+      }));
+  },
+);
+
+export const SEMANTIC_RULE_CODES: readonly SemanticRuleCode[] = [
+  ...SEMANTIC_RULES.map((r) => r.code),
+  MEGAWAYS_RULE.code,
+  ...INSTANT_WIN_RULES.map((r) => r.code),
+  ...DRAW_GAME_RULES.map((r) => r.code),
+];
+
+/**
+ * Runs the rules belonging to the spec's game type.
+ *
+ * Rules are independent by construction: each one reads the whole spec and
+ * reports its own issues, so one broken rule cannot mask another. They are
+ * split by game type because a scratch card has no strips to check and a reel
+ * slot has no prize weights — running either set against the other would only
+ * produce noise.
  */
 export function semanticIssues(spec: GameSpec): SpecIssue[] {
-  return SEMANTIC_RULES.flatMap((r) => r.check(spec));
+  switch (spec.gameType) {
+    case 'reel-slot':
+      return [...SEMANTIC_RULES, MEGAWAYS_RULE].flatMap((r) => r.check(spec));
+    case 'instant-win':
+      return INSTANT_WIN_RULES.flatMap((r) => r.check(spec));
+    case 'draw-game':
+      return DRAW_GAME_RULES.flatMap((r) => r.check(spec));
+    default:
+      throw new Error(`no semantic rules for game type "${String((spec as GameSpec).gameType)}"`);
+  }
 }

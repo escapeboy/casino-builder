@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "e9abd2d47854afd97c69c5e420f20eadc72248832c5cc74377cccb129fa151e0",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: A cast bronze prize wheel gone green with age: raised segment borders, a worn brass pointer, workshop light from one side. Palette: #151a18, #7fae94, #33413a, #c08a3e. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

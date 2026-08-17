@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseGameSpec, validateGameSpec, type GameSpec } from '@slotforge/spec';
+import { asReelSlot, parseGameSpec, validateGameSpec, type ReelSlotSpec } from '@slotforge/spec';
 import classicJson from '../../../examples/classic-5x3.json';
 import minimalJson from '../../../examples/minimal-3x3.json';
 import { analyticRtpForSpec } from '../src/analytic/rtp';
@@ -10,11 +10,11 @@ import { applyTilt, buildTiltModel, countsOf, withStrips } from '../src/strips';
 import { simulateSync } from '../src/simulate';
 import { compileGame } from '@slotforge/engine-core';
 
-const CLASSIC: GameSpec = parseGameSpec(classicJson);
-const MINIMAL: GameSpec = parseGameSpec(minimalJson);
+const CLASSIC: ReelSlotSpec = asReelSlot(parseGameSpec(classicJson));
+const MINIMAL: ReelSlotSpec = asReelSlot(parseGameSpec(minimalJson));
 
 /** Re-weights reel composition away from the dear symbols. Deterministic. */
-function detune(spec: GameSpec, configId: string, tilt: number): GameSpec {
+function detune(spec: ReelSlotSpec, configId: string, tilt: number): ReelSlotSpec {
   const model = buildTiltModel(spec);
   const config = spec.math.rtpConfigs.find((c) => c.id === configId);
   if (!config) throw new Error(`missing rtpConfig ${configId}`);
@@ -44,7 +44,6 @@ describe('S3 gate — analytic tuner convergence', () => {
     const result = tuneAnalytic(detuned, configId);
     const elapsed = performance.now() - started;
 
-     
     console.log(
       `${name}: ${(before / 100).toFixed(3)}% -> ${(result.analyticRtpBps / 100).toFixed(4)}% ` +
         `in ${String(result.iterations.length)} evaluations, ${elapsed.toFixed(0)} ms`,
@@ -97,6 +96,7 @@ describe('S3 gate — analytic tuner convergence', () => {
     expect(report.game.specHash).toMatch(/^[0-9a-f]{64}$/);
 
     // The components must actually add up to the figure being certified.
+    if (report.analytic.method !== 'exact-decomposition') throw new Error('expected a slot report');
     const sum =
       report.analytic.components.basePattern +
       report.analytic.components.baseTotalPay +

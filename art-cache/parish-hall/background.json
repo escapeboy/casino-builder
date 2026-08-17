@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "e6fd47ee4207f9a210a20b287fa7d47afde872c290dc2873bd9edfa9e87f2a32",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: A church hall on a wet evening: trestle tables, a tea urn steaming, paper cards under overhead strip lights. Palette: #171a1e, #9a8756, #2f3339, #a4503c. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

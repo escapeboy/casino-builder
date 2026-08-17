@@ -99,7 +99,11 @@ describe('line evaluation', () => {
   });
 
   it('never lets a wild stand in for a scatter', () => {
-    const grid = gridOf(g, 'J', { 0: ['SC', 'J', 'J'], 1: ['WILD', 'J', 'J'], 2: ['SC', 'J', 'J'] });
+    const grid = gridOf(g, 'J', {
+      0: ['SC', 'J', 'J'],
+      1: ['WILD', 'J', 'J'],
+      2: ['SC', 'J', 'J'],
+    });
     const out = evaluate(grid);
     // Three scatters would be needed to trigger; the wild must not make a third.
     expect(out.triggerCount).toBe(2);

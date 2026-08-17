@@ -1,4 +1,4 @@
-import type { GameSpec, RtpConfig } from '@slotforge/spec';
+import type { ReelSlotSpec, RtpConfig } from '@slotforge/spec';
 
 /** Symbol id -> how many cells it occupies on one reel. */
 export type ReelCounts = Record<string, number>;
@@ -69,7 +69,7 @@ export interface TiltModel {
  * part of how the game *feels*; both are design decisions the RTP tuner has no
  * business quietly rewriting. It moves cells between the regular symbols only.
  */
-export function buildTiltModel(spec: GameSpec): TiltModel {
+export function buildTiltModel(spec: ReelSlotSpec): TiltModel {
   const kindOf = new Map(spec.symbols.map((s) => [s.id, s.kind]));
   const tunable: string[] = [];
   const rawValue = new Map<string, number>();
@@ -113,7 +113,9 @@ export function applyTilt(
     if (present.length === 0) return { ...reel };
 
     const budget = present.reduce((sum, id) => sum + (reel[id] ?? 0), 0);
-    const weights = present.map((id) => (reel[id] ?? 0) * Math.exp(tilt * (model.value.get(id) ?? 0)));
+    const weights = present.map(
+      (id) => (reel[id] ?? 0) * Math.exp(tilt * (model.value.get(id) ?? 0)),
+    );
     const allocated = largestRemainder(present, weights, budget);
 
     const out: ReelCounts = { ...reel };
@@ -166,11 +168,11 @@ export function largestRemainder(
 
 /** Returns a copy of `spec` with new strips on one RTP config. Never mutates the input. */
 export function withStripArrays(
-  spec: GameSpec,
+  spec: ReelSlotSpec,
   rtpConfigId: string,
   baseStrips: readonly (readonly string[])[],
   featureStrips: readonly (readonly string[])[] | null,
-): GameSpec {
+): ReelSlotSpec {
   const rtpConfigs = spec.math.rtpConfigs.map((config): RtpConfig => {
     if (config.id !== rtpConfigId) return config;
     return {
@@ -186,11 +188,11 @@ export function withStripArrays(
 
 /** Convenience wrapper for callers that hold counts rather than strips. */
 export function withStrips(
-  spec: GameSpec,
+  spec: ReelSlotSpec,
   rtpConfigId: string,
   baseCounts: readonly ReelCounts[],
   featureCounts: readonly ReelCounts[] | null,
-): GameSpec {
+): ReelSlotSpec {
   return withStripArrays(
     spec,
     rtpConfigId,

@@ -2,6 +2,7 @@
   "specVersion": "1.0.0",
   "id": "minimal-3x3",
   "name": "Three Reel Classic",
+  "gameType": "reel-slot",
   "grid": {
     "rows": 3,
     "cols": 3
@@ -52,13 +53,7 @@
       "kind": "wild",
       "tier": "special",
       "assetSlot": "sym-w",
-      "substitutesFor": [
-        "C",
-        "L",
-        "P",
-        "B",
-        "S"
-      ]
+      "substitutesFor": ["C", "L", "P", "B", "S"]
     }
   ],
   "paytable": [
@@ -111,43 +106,23 @@
     "lines": [
       {
         "id": "L1",
-        "positions": [
-          1,
-          1,
-          1
-        ]
+        "positions": [1, 1, 1]
       },
       {
         "id": "L2",
-        "positions": [
-          0,
-          0,
-          0
-        ]
+        "positions": [0, 0, 0]
       },
       {
         "id": "L3",
-        "positions": [
-          2,
-          2,
-          2
-        ]
+        "positions": [2, 2, 2]
       },
       {
         "id": "L4",
-        "positions": [
-          0,
-          1,
-          2
-        ]
+        "positions": [0, 1, 2]
       },
       {
         "id": "L5",
-        "positions": [
-          2,
-          1,
-          0
-        ]
+        "positions": [2, 1, 0]
       }
     ]
   },
@@ -1599,9 +1574,7 @@
     }
   ],
   "presentation": {
-    "directors": [
-      "default"
-    ]
+    "directors": ["default"]
   },
   "markets": [
     {

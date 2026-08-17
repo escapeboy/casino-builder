@@ -1,8 +1,12 @@
 node_modules/
 dist/
+dist-shell/
 coverage/
 .vite/
 *.tsbuildinfo
+
+# Visual regression scratch (actual/diff renders) — baselines/ is committed, this is not
+e2e/visual/output/
 
 # Playwright
 playwright-report/

@@ -1,16 +1,32 @@
 import { Application } from 'pixi.js';
 import {
+  compileCard,
+  compileDraw,
   compileGame,
+  createRng,
+  playCard,
+  playDraw,
   playRoundCompiled,
   seedFromString,
   type RoundScenario,
 } from '@slotforge/engine-core';
-import { parseGameSpec, type GameSpec } from '@slotforge/spec';
+import {
+  asReelSlot,
+  parseGameSpec,
+  withGameType,
+  type DrawGameSpec,
+  type InstantWinSpec,
+  type ReelSlotSpec,
+} from '@slotforge/spec';
 import specJson from '../../../../examples/classic-5x3.json';
 import { loadAssetPack, textureBudget, type TextureBudget } from '../../src/assets';
 import { DefaultDirector, directorContextFromSpec, withPresentation } from '../../src/director';
 import { PresentationBus, type PresentationEvent } from '../../src/events';
 import { ScenarioPlayer, TimeScaledScheduler } from '../../src/player';
+import { emitCardRound } from '../../src/card-player';
+import { CardStage } from '../../src/card-stage';
+import { emitDrawRound } from '../../src/draw-player';
+import { DrawStage } from '../../src/draw-stage';
 import { PixiStage } from '../../src/stage';
 
 /**
@@ -89,7 +105,9 @@ const params = new URLSearchParams(window.location.search);
 
 function fail(error: unknown): never {
   const message =
-    error instanceof Error ? `${error.name}: ${error.message}\n${error.stack ?? ''}` : String(error);
+    error instanceof Error
+      ? `${error.name}: ${error.message}\n${error.stack ?? ''}`
+      : String(error);
   harness.error = message;
   harness.state = 'error';
   harness.done = true;
@@ -114,8 +132,185 @@ function percentile(sorted: readonly number[], q: number): number {
   return sorted[index] ?? 0;
 }
 
+/**
+ * `?game=<id>` loads a spec the factory produced under `games/<id>/`; without it
+ * the shell keeps its statically-imported example. The default path is
+ * deliberately unchanged — the S6 visual baselines are recorded against it.
+ */
+async function loadSpecJson(gameId: string | null): Promise<unknown> {
+  if (!gameId) return specJson;
+  const url = `/games/${gameId}/spec.json`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`no spec at ${url} (HTTP ${String(response.status)})`);
+  return response.json();
+}
+
+/**
+ * The scratch-card path.
+ *
+ * Deliberately short and separate from the slot path below: a card has no
+ * reels to stagger, no feature to enter and no timeline to seek through, so it
+ * needs neither the director nor the player. It renders the step the engine
+ * produced, and pressing play draws another card from the next seed.
+ */
+async function runCard(spec: InstantWinSpec, gameId: string | null): Promise<void> {
+  const rtpConfigId = params.get('config') ?? spec.math.defaultRtpConfig;
+  const game = compileCard(spec, rtpConfigId);
+
+  const app = new Application();
+  await app.init({
+    width: 1280,
+    height: 720,
+    background: spec.art.palette.background,
+    antialias: true,
+    resolution: 1,
+    autoDensity: false,
+    preference: 'webgl',
+  });
+  document.getElementById('stage')?.appendChild(app.canvas);
+
+  const pack = await loadAssetPack(
+    params.get('pack') ?? (gameId ? `/games/${gameId}/assets` : `/${spec.id}`),
+  );
+  harness.assetReport = { ...textureBudget(pack), packVersion: pack.manifest.packVersion };
+
+  let play = (): void => undefined;
+  const stage = new CardStage({
+    app,
+    spec,
+    pack,
+    onPlay: () => {
+      play();
+    },
+  });
+  const bus = new PresentationBus();
+  stage.attach(bus);
+
+  let balanceMinor = Number(params.get('balance') ?? '100000');
+  const seedLabel = params.get('seed') ?? 'card-default';
+  let index = 0;
+
+  const draw = (): void => {
+    const scenario = playCard(game, createRng(seedFromString(`${seedLabel}#${String(index)}`)), {
+      roundId: `r${String(index)}`,
+      provenance: { mode: 'live-rng', seed: seedFromString(`${seedLabel}#${String(index)}`) },
+    });
+    harness.scenario = scenario;
+    // Through the bus, not straight to the stage: the log is what the S5
+    // contract check reads, so the view and the check see the same events.
+    harness.eventLog = emitCardRound(scenario, bus);
+    stage.setMeters({ balanceMinor, betMinor: game.totalBet });
+    app.render();
+  };
+
+  play = (): void => {
+    if (balanceMinor < game.totalBet) return;
+    index++;
+    balanceMinor -= game.totalBet;
+    draw();
+    balanceMinor += harness.scenario?.totals.win ?? 0;
+    stage.setMeters({ balanceMinor, betMinor: game.totalBet });
+  };
+
+  draw();
+  harness.replay = () => {
+    play();
+    return Promise.resolve();
+  };
+  harness.ready = true;
+  harness.state = 'settled';
+  harness.done = true;
+}
+
+/**
+ * The draw-game path.
+ *
+ * Same shape as the card path and separate for the same reason: one decided
+ * step, no reels to stagger, no timeline to seek. Keno and a wheel share this
+ * function because they share a step kind — the board they differ on is chosen
+ * inside `DrawStage`, not here.
+ */
+async function runDraw(spec: DrawGameSpec, gameId: string | null): Promise<void> {
+  const rtpConfigId = params.get('config') ?? spec.math.defaultRtpConfig;
+  const game = compileDraw(spec, rtpConfigId);
+
+  const app = new Application();
+  await app.init({
+    width: 1280,
+    height: 720,
+    background: spec.art.palette.background,
+    antialias: true,
+    resolution: 1,
+    autoDensity: false,
+    preference: 'webgl',
+  });
+  document.getElementById('stage')?.appendChild(app.canvas);
+
+  const pack = await loadAssetPack(
+    params.get('pack') ?? (gameId ? `/games/${gameId}/assets` : `/${spec.id}`),
+  );
+  harness.assetReport = { ...textureBudget(pack), packVersion: pack.manifest.packVersion };
+
+  let play = (): void => undefined;
+  const stage = new DrawStage({
+    app,
+    spec,
+    pack,
+    onPlay: () => {
+      play();
+    },
+  });
+  const bus = new PresentationBus();
+  stage.attach(bus);
+
+  let balanceMinor = Number(params.get('balance') ?? '100000');
+  const seedLabel = params.get('seed') ?? 'draw-default';
+  let index = 0;
+
+  const pull = (): void => {
+    const scenario = playDraw(game, createRng(seedFromString(`${seedLabel}#${String(index)}`)), {
+      roundId: `r${String(index)}`,
+      provenance: { mode: 'live-rng', seed: seedFromString(`${seedLabel}#${String(index)}`) },
+    });
+    harness.scenario = scenario;
+    // Through the bus, not straight to the stage: the log is what the S5
+    // contract check reads, so the view and the check see the same events.
+    harness.eventLog = emitDrawRound(scenario, bus);
+    stage.setMeters({ balanceMinor, betMinor: game.totalBet });
+    app.render();
+  };
+
+  play = (): void => {
+    if (balanceMinor < game.totalBet) return;
+    index++;
+    balanceMinor -= game.totalBet;
+    pull();
+    balanceMinor += harness.scenario?.totals.win ?? 0;
+    stage.setMeters({ balanceMinor, betMinor: game.totalBet });
+  };
+
+  pull();
+  harness.replay = () => {
+    play();
+    return Promise.resolve();
+  };
+  harness.ready = true;
+  harness.state = 'settled';
+  harness.done = true;
+}
+
 async function main(): Promise<void> {
-  const spec: GameSpec = parseGameSpec(specJson);
+  const gameId = params.get('game');
+  const loaded = parseGameSpec(withGameType(await loadSpecJson(gameId)));
+  if (loaded.gameType === 'instant-win') {
+    await runCard(loaded, gameId);
+    return;
+  }
+  if (loaded.gameType === 'draw-game') {
+    await runDraw(loaded, gameId);
+    return;
+  }
+  const spec: ReelSlotSpec = asReelSlot(loaded);
   const rtpConfigId = params.get('config') ?? spec.math.defaultRtpConfig;
   const game = compileGame(spec, rtpConfigId);
 
@@ -125,13 +320,17 @@ async function main(): Promise<void> {
     ? decodeScenarioParam(scenarioParam)
     : playRoundCompiled(
         game,
-        seedParam && seedParam.length === 64 ? seedParam : seedFromString(seedParam ?? 'shell-default'),
+        seedParam && seedParam.length === 64
+          ? seedParam
+          : seedFromString(seedParam ?? 'shell-default'),
       );
 
   const director = new DefaultDirector();
-  const scenario = base.presentation
-    ? base
-    : withPresentation(base, director, directorContextFromSpec(spec, rtpConfigId));
+  const directorContext = directorContextFromSpec(spec, rtpConfigId);
+  const present = (round: RoundScenario): RoundScenario =>
+    round.presentation ? round : withPresentation(round, director, directorContext);
+
+  let scenario = present(base);
   harness.scenario = scenario;
 
   const app = new Application();
@@ -146,13 +345,34 @@ async function main(): Promise<void> {
   });
   document.getElementById('stage')?.appendChild(app.canvas);
 
-  const pack = await loadAssetPack(params.get('pack') ?? `/${spec.id}`);
+  const pack = await loadAssetPack(
+    params.get('pack') ?? (gameId ? `/games/${gameId}/assets` : `/${spec.id}`),
+  );
   harness.assetReport = { ...textureBudget(pack), packVersion: pack.manifest.packVersion };
 
-  const stage = new PixiStage({ app, spec, pack });
+  // Declared before the stage so the spin button can reach it; assigned below,
+  // once the player and the scenario plumbing it needs exist.
+  let spin = (): void => undefined;
+  const stage = new PixiStage({
+    app,
+    spec,
+    pack,
+    onSpin: () => {
+      spin();
+    },
+  });
 
-  const firstSpin = scenario.steps.find((step) => step.kind === 'base-spin');
-  if (firstSpin && 'grid' in firstSpin) stage.showGrid(firstSpin.grid);
+  let balanceMinor = Number(params.get('balance') ?? '100000');
+  const showMeters = (): void => {
+    stage.setMeters({ balanceMinor, betMinor: game.totalBet });
+  };
+  showMeters();
+
+  const showOpeningGrid = (round: RoundScenario): void => {
+    const firstSpin = round.steps.find((step) => step.kind === 'base-spin');
+    if (firstSpin && 'grid' in firstSpin) stage.showGrid(firstSpin.grid);
+  };
+  showOpeningGrid(scenario);
 
   // The stage listens to a *view* bus. Live playback forwards into it, and
   // seeking re-emits a prefix of the log into it — the stage cannot tell the
@@ -184,6 +404,27 @@ async function main(): Promise<void> {
     harness.done = true;
   };
 
+  // Successive spins are derived from the opening seed, so a whole session is
+  // reproducible from the URL rather than from wall-clock or Math.random.
+  const seedLabel = seedParam ?? 'shell-default';
+  let spinIndex = 0;
+  spin = (): void => {
+    if (harness.state === 'playing' || balanceMinor < game.totalBet) return;
+    balanceMinor -= game.totalBet;
+    showMeters();
+    spinIndex++;
+    scenario = present(
+      playRoundCompiled(game, seedFromString(`${seedLabel}#${String(spinIndex)}`)),
+    );
+    harness.scenario = scenario;
+    stage.attach(viewBus, scenario);
+    showOpeningGrid(scenario);
+    void play().then(() => {
+      balanceMinor += scenario.totals.win;
+      showMeters();
+    });
+  };
+
   harness.seekTo = (index: number): void => {
     stage.reset();
     viewBus.clear();
@@ -196,8 +437,7 @@ async function main(): Promise<void> {
 
   harness.indexForState = (state: string): number => {
     const log = harness.eventLog;
-    const find = (predicate: (e: PresentationEvent) => boolean): number =>
-      log.findIndex(predicate);
+    const find = (predicate: (e: PresentationEvent) => boolean): number => log.findIndex(predicate);
 
     switch (state) {
       case 'idle':

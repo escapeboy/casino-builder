@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { compileGame } from '@slotforge/engine-core';
-import { parseGameSpec, type GameSpec } from '@slotforge/spec';
+import { asReelSlot, parseGameSpec, type ReelSlotSpec } from '@slotforge/spec';
 import classicJson from '../../../examples/classic-5x3.json';
 import { analyticRtp } from '../src/analytic/rtp';
 import { rtpBpsOf, summarize } from '../src/metrics';
 import { simulate } from '../src/worker/pool';
 
-const CLASSIC: GameSpec = parseGameSpec(classicJson);
+const CLASSIC: ReelSlotSpec = asReelSlot(parseGameSpec(classicJson));
 const CONFIG = 'standard-9650';
 
 /**
@@ -27,7 +27,6 @@ describe('S3 gate — analytic RTP is exact', () => {
     const standardError = (metrics.volatilityIndex / 1.96 / Math.sqrt(rounds)) * 10000;
     const delta = analytic.rtpBps - simulated;
 
-     
     console.log(
       `analytic ${(analytic.rtpBps / 100).toFixed(4)}% vs simulated ${(simulated / 100).toFixed(4)}% ` +
         `over ${(rounds / 1e6).toFixed(0)}M rounds — delta ${delta.toFixed(2)} bps ` +

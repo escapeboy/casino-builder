@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "fa14bd8f77765d484dc5e1bfae8cb639afc562dadd5a8a729c4b9845e7436aa6",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: A corner baccarat table late at night: green baize worn pale at the edges, a wooden shoe, one pencil and a scorecard. Palette: #101a14, #8ba888, #25332b, #b5643f. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

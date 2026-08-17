@@ -28,7 +28,10 @@ export const HexColor = z
  */
 export const SpinCount = z
   .string()
-  .regex(/^(?:[1-9]\d*|[1-9](?:\.\d+)?e[1-9]\d?)$/, 'must be an integer or scientific literal, e.g. "1e8"');
+  .regex(
+    /^(?:[1-9]\d*|[1-9](?:\.\d+)?e[1-9]\d?)$/,
+    'must be an integer or scientific literal, e.g. "1e8"',
+  );
 
 export function parseSpinCount(value: string): number {
   return Number(value);

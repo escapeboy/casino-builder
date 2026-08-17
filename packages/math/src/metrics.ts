@@ -9,7 +9,20 @@
 
 /** Upper bounds, as multiples of the total bet. Bucket 0 is exactly zero. */
 export const WIN_BUCKET_BOUNDS: readonly number[] = [
-  0, 0.5, 1, 2, 3, 5, 10, 20, 50, 100, 250, 500, 1000, Number.POSITIVE_INFINITY,
+  0,
+  0.5,
+  1,
+  2,
+  3,
+  5,
+  10,
+  20,
+  50,
+  100,
+  250,
+  500,
+  1000,
+  Number.POSITIVE_INFINITY,
 ];
 
 export const WIN_BUCKET_LABELS: readonly string[] = [
@@ -159,6 +172,25 @@ export function rtpBpsOf(acc: Accumulator): number {
   if (acc.totalBet === 0n) return 0;
   // Scale by 10^6 in bigint first so the double sees a small, precise number.
   return Number((acc.totalWin * 1000000n) / acc.totalBet) / 100;
+}
+
+/**
+ * The same return, without the 0.01 bps grain `rtpBpsOf` truncates to.
+ *
+ * That grain is irrelevant to a *reported* figure — it is a thousand times
+ * finer than any error bar — but it is not irrelevant to the **difference**
+ * between two figures. Two independent eight-million-round samples of a
+ * cascading game agreed to 0.004 bps, and through `rtpBpsOf` that difference
+ * truncated away to exactly zero: a compliance document reporting `deltaBps: 0`
+ * and `sigmas: 0` reads as a check that does nothing, when what actually
+ * happened was agreement far tighter than the grain could express.
+ *
+ * Both totals sit well below 2^53 even for a 10^9-round sweep, so converting
+ * each side separately is exact and the division is correctly rounded.
+ */
+export function rtpBpsPreciseOf(acc: Accumulator): number {
+  if (acc.totalBet === 0n) return 0;
+  return (Number(acc.totalWin) / Number(acc.totalBet)) * 10000;
 }
 
 export function summarize(acc: Accumulator, totalBetPerRound: number): SimulationMetrics {

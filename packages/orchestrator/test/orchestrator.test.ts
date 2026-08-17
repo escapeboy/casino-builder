@@ -1,14 +1,14 @@
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseGameSpec, validateGameSpec, type GameSpec } from '@slotforge/spec';
+import { asReelSlot, parseGameSpec, validateGameSpec, type ReelSlotSpec } from '@slotforge/spec';
 import classicJson from '../../../examples/classic-5x3.json';
 import { authorSpec, generatePaylines } from '../src/author';
 import { BriefParseError, parseBrief } from '../src/brief';
 import { buildGame } from '../src/build';
 import { StageError, healingLoop, parseFailureLines, type StageFailure } from '../src/healing';
 
-const CLASSIC: GameSpec = parseGameSpec(classicJson);
+const CLASSIC: ReelSlotSpec = asReelSlot(parseGameSpec(classicJson));
 const OUT = resolve(import.meta.dirname, '../../../tmp/orchestrator-test');
 const BRIEF_PATH = resolve(import.meta.dirname, '../../../briefs/frost-vault.md');
 
@@ -250,7 +250,7 @@ describe('self-healing', () => {
    * spec stays structurally valid, but `FEATURE_TRIGGER_UNREACHABLE` fires
    * because the feature can never fire.
    */
-  function breakTriggerReachability(spec: GameSpec): GameSpec {
+  function breakTriggerReachability(spec: ReelSlotSpec): ReelSlotSpec {
     const rtpConfigs = spec.math.rtpConfigs.map((config) => ({
       ...config,
       baseStrips: config.baseStrips.map((strip, reel) =>
@@ -285,7 +285,9 @@ describe('self-healing', () => {
     expect(math, 'the maths stage should have recorded a healing attempt').toBeDefined();
     expect(math?.attempts, 'exactly one self-healing iteration').toHaveLength(1);
     expect(math?.attempts[0]?.repaired).toBe(true);
-    expect(math?.attempts[0]?.failures.map((f) => f.check)).toContain('FEATURE_TRIGGER_UNREACHABLE');
+    expect(math?.attempts[0]?.failures.map((f) => f.check)).toContain(
+      'FEATURE_TRIGGER_UNREACHABLE',
+    );
 
     // And it still converged afterwards.
     expect(result.rtpReports).toHaveLength(1);

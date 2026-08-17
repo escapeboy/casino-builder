@@ -48,7 +48,9 @@ function parseSeed(seedHex: string): Uint32Array {
   }
   // xoshiro is undefined for the all-zero state: it is a fixed point.
   if (words.every((w) => w === 0)) {
-    throw new InvalidSeedError('seed must not be all zeroes — xoshiro256** cannot escape that state');
+    throw new InvalidSeedError(
+      'seed must not be all zeroes — xoshiro256** cannot escape that state',
+    );
   }
   return words;
 }
@@ -126,7 +128,9 @@ function fromWords(s: Uint32Array): Rng {
 
   function nextBelow(bound: number): number {
     if (!Number.isInteger(bound) || bound < 1 || bound > 0x100000000) {
-      throw new RangeError(`nextBelow: bound must be an integer in [1, 2^32], got ${String(bound)}`);
+      throw new RangeError(
+        `nextBelow: bound must be an integer in [1, 2^32], got ${String(bound)}`,
+      );
     }
     if (bound === 1) return 0;
     // Rejection sampling: discard the ragged tail so every value is equally likely.
@@ -176,7 +180,10 @@ function mul64(alo: number, ahi: number, blo: number, bhi: number): [number, num
  * splitmix64 — used only to expand a short label into a full 256-bit seed.
  * Cold path (once per derivation), so the tuple allocation in `mul64` is fine.
  */
-function splitmix64(stateLo: number, stateHi: number): { lo: number; hi: number; nextLo: number; nextHi: number } {
+function splitmix64(
+  stateLo: number,
+  stateHi: number,
+): { lo: number; hi: number; nextLo: number; nextHi: number } {
   let lo = (stateLo + SPLITMIX_GAMMA_LO) >>> 0;
   const carry = lo < stateLo >>> 0 ? 1 : 0;
   let hi = (stateHi + SPLITMIX_GAMMA_HI + carry) >>> 0;

@@ -1,0 +1,275 @@
+{
+  "specVersion": "1.0.0",
+  "id": "bone-and-salt",
+  "name": "Bone and Salt",
+  "bet": {
+    "currencyMinorDigits": 2,
+    "betPerUnit": 100
+  },
+  "art": {
+    "themeId": "bone-and-salt",
+    "description": "A shallow tray of coarse salt under low light: turned bone dice, worn pips, one iron rim.",
+    "palette": {
+      "background": "#14161a",
+      "primary": "#b0a179",
+      "secondary": "#2e3238",
+      "accent": "#8f6b3f",
+      "text": "#f3efe6"
+    },
+    "shapeGrammar": {
+      "low": "card-pip",
+      "high": "artifact"
+    },
+    "assetSlots": [
+      {
+        "id": "sym-bone",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-salt",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "background",
+        "kind": "background",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "id": "reel-frame",
+        "kind": "frame",
+        "width": 1024,
+        "height": 576
+      },
+      {
+        "id": "ui-panel",
+        "kind": "ui",
+        "width": 1280,
+        "height": 132
+      },
+      {
+        "id": "ui-logo",
+        "kind": "ui",
+        "width": 512,
+        "height": 96
+      },
+      {
+        "id": "ui-button-spin",
+        "kind": "ui",
+        "width": 160,
+        "height": 160
+      }
+    ]
+  },
+  "sound": [
+    {
+      "id": "reveal",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-small",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-big",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "ambient-loop",
+      "kind": "music",
+      "required": false
+    }
+  ],
+  "presentation": {
+    "directors": ["default"]
+  },
+  "markets": [
+    {
+      "id": "MT",
+      "outcome": {
+        "mode": "live-rng"
+      },
+      "rtpConfig": "standard-9350",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 120
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    },
+    {
+      "id": "US-CLASS2",
+      "outcome": {
+        "mode": "pool",
+        "poolSize": 50000
+      },
+      "rtpConfig": "standard-9350",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 120
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    }
+  ],
+  "gameType": "draw-game",
+  "draw": {
+    "kind": "dice",
+    "count": 3,
+    "sides": 10
+  },
+  "symbols": [
+    {
+      "id": "BONE",
+      "name": "Bone Die",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-bone"
+    },
+    {
+      "id": "SALT",
+      "name": "Salt Tray",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-salt"
+    }
+  ],
+  "math": {
+    "rtpConfigs": [
+      {
+        "id": "standard-9350",
+        "targetRtpBps": 9350,
+        "toleranceBps": 5,
+        "volatility": "high",
+        "maxWinCapX": 500,
+        "payoutStep": 0.25,
+        "payouts": [
+          {
+            "outcomeId": "sum-3",
+            "multiplierX": 123
+          },
+          {
+            "outcomeId": "sum-4",
+            "multiplierX": 41
+          },
+          {
+            "outcomeId": "sum-5",
+            "multiplierX": 16.5
+          },
+          {
+            "outcomeId": "sum-6",
+            "multiplierX": 7.25
+          },
+          {
+            "outcomeId": "sum-7",
+            "multiplierX": 3.25
+          },
+          {
+            "outcomeId": "sum-8",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-9",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-10",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-11",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-12",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-13",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-14",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-15",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-16",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-17",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-18",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-19",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-20",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-21",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-22",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-23",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-24",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-25",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "sum-26",
+            "multiplierX": 3.25
+          },
+          {
+            "outcomeId": "sum-27",
+            "multiplierX": 7.5
+          },
+          {
+            "outcomeId": "sum-28",
+            "multiplierX": 16.5
+          },
+          {
+            "outcomeId": "sum-29",
+            "multiplierX": 41
+          },
+          {
+            "outcomeId": "sum-30",
+            "multiplierX": 123
+          }
+        ]
+      }
+    ],
+    "defaultRtpConfig": "standard-9350"
+  }
+}

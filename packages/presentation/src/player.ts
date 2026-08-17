@@ -1,4 +1,8 @@
-import { isSpinStep, type PresentationStepScript, type RoundScenario } from '@slotforge/engine-core';
+import {
+  isSpinStep,
+  type PresentationStepScript,
+  type RoundScenario,
+} from '@slotforge/engine-core';
 import { PresentationBus, type PresentationEvent } from './events';
 
 export class PresentationContractError extends Error {
@@ -185,6 +189,37 @@ export class ScenarioPlayer {
             stepIndex: step.index,
             featureId: step.featureId,
             featureWin: step.featureWin,
+          });
+          break;
+        case 'cascade':
+          this.#bus.emit({
+            type: 'cascade:stepped',
+            stepIndex: step.index,
+            cascadeNumber: step.cascadeNumber,
+            cleared: step.cleared,
+            grid: step.grid,
+            multiplier: step.multiplier,
+            amount: step.win,
+          });
+          break;
+        case 'hold-respin':
+          this.#bus.emit({
+            type: 'hold:respun',
+            stepIndex: step.index,
+            respinNumber: step.respinNumber,
+            respinsRemaining: step.respinsRemaining,
+            grid: step.grid,
+            locked: step.locked,
+            landed: step.landed,
+          });
+          break;
+        case 'hold-award':
+          this.#bus.emit({
+            type: 'hold:awarded',
+            stepIndex: step.index,
+            lockedCount: step.lockedCount,
+            filledGrid: step.filledGrid,
+            amount: step.win,
           });
           break;
         case 'cap-applied':

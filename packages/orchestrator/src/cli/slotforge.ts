@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { GameSpecSchema } from '@slotforge/spec';
+import { GameSpecSchema, withGameType } from '@slotforge/spec';
 import { buildGame } from '../build';
 import { parseBrief } from '../brief';
 
@@ -18,6 +18,8 @@ function usage(): string {
     '',
     'options:',
     '  --cross-check-spins <n>   rounds for the analytic cross-check (default 1e8)',
+    '  --art stub|openai|cached  symbol art source (default stub; openai needs OPENAI_API_KEY)',
+    '  --art-cache <dir>         root of the committed art cache (default art-cache)',
     '  --quiet                   only print the summary',
   ].join('\n');
 }
@@ -36,9 +38,22 @@ async function build(argv: readonly string[]): Promise<number> {
   }
 
   const outRoot = arg(argv, '--out') ?? 'games';
-  const markets = arg(argv, '--market')?.split(',').map((m) => m.trim()).filter(Boolean);
+  const markets = arg(argv, '--market')
+    ?.split(',')
+    .map((m) => m.trim())
+    .filter(Boolean);
   const crossCheckSpins = Number(arg(argv, '--cross-check-spins') ?? '100000000');
   const quiet = argv.includes('--quiet');
+
+  const art = arg(argv, '--art') ?? 'stub';
+  if (art !== 'stub' && art !== 'openai' && art !== 'cached') {
+    process.stderr.write(`unknown --art mode "${art}"\n${usage()}\n`);
+    return 64;
+  }
+  if (art === 'openai' && !process.env.OPENAI_API_KEY) {
+    process.stderr.write('--art openai needs OPENAI_API_KEY in the environment\n');
+    return 64;
+  }
 
   const source = briefPath
     ? { brief: parseBrief(readFileSync(resolve(briefPath), 'utf8')) }
@@ -46,7 +61,9 @@ async function build(argv: readonly string[]): Promise<number> {
         // Structural parse only. Semantic validation belongs to the pipeline,
         // which can *repair* strip-level problems — rejecting them here would
         // mean the self-healing loop never sees the failures it exists for.
-        spec: GameSpecSchema.parse(JSON.parse(readFileSync(resolve(specPath!), 'utf8')) as unknown),
+        spec: GameSpecSchema.parse(
+          withGameType(JSON.parse(readFileSync(resolve(specPath!), 'utf8')) as unknown),
+        ),
       };
 
   const started = Date.now();
@@ -55,6 +72,8 @@ async function build(argv: readonly string[]): Promise<number> {
     ...(markets ? { markets } : {}),
     outRoot,
     crossCheckSpins,
+    art,
+    ...(arg(argv, '--art-cache') ? { artCacheRoot: arg(argv, '--art-cache') } : {}),
     fullyAutonomous: argv.includes('--fully-autonomous'),
     onEvent: quiet
       ? undefined

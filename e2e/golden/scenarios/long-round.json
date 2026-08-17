@@ -3,7 +3,8 @@
   "describes": "a round of 20 or more steps",
   "seed": "4d3e1a267c664ab9ebdc0d2c91bd4976fe17d4b8c205c877520d04e091e49973",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r4d3e1a267c664ab9",
     "provenance": {

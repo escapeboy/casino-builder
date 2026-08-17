@@ -3,10 +3,10 @@ import {
   PoolExhaustedError,
   PoolIntegrityError,
   PoolSource,
-  compileGame,
-  playRoundCompiled,
+  compileRound,
+  createRng,
 } from '@slotforge/engine-core';
-import { parseGameSpec, type GameSpec } from '@slotforge/spec';
+import { asReelSlot, parseGameSpec, type ReelSlotSpec } from '@slotforge/spec';
 import classicJson from '../../../examples/classic-5x3.json';
 import {
   POOL_HEADER_BYTES,
@@ -20,9 +20,9 @@ import { generatePool, sealManifest } from '../src/pool/generate';
 import { sha256Hex } from '../src/hash';
 import { formatPoolGateReport, runPoolGates } from '../src/pool/gates';
 
-const SPEC: GameSpec = parseGameSpec(classicJson);
+const SPEC: ReelSlotSpec = asReelSlot(parseGameSpec(classicJson));
 const CONFIG = 'standard-9650';
-const GAME = compileGame(SPEC, CONFIG);
+const GAME = compileRound(SPEC, CONFIG);
 const SIZE = 20_000;
 
 // Generated once — it is the fixture every test below inspects.
@@ -165,7 +165,7 @@ describe('pool gates', () => {
   });
 
   it('catch a pool bound to a different spec', () => {
-    const otherSpec: GameSpec = {
+    const otherSpec: ReelSlotSpec = {
       ...SPEC,
       name: `${SPEC.name} (edited)`,
     };
@@ -216,7 +216,11 @@ describe('PoolSource', () => {
   it('materialises exactly what the seed determines', () => {
     const source = new PoolSource({ game: GAME, pool: descriptor });
     const drawn = source.drawAt(42);
-    const replayed = playRoundCompiled(GAME, POOL.tickets[42]!.seed);
+    const seed = POOL.tickets[42]!.seed;
+    const replayed = GAME.playRound(createRng(seed), {
+      roundId: drawn.roundId,
+      provenance: drawn.provenance,
+    });
     expect(drawn.steps).toEqual(replayed.steps);
     expect(drawn.totals).toEqual(replayed.totals);
   });

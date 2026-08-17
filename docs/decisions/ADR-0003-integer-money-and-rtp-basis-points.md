@@ -23,7 +23,7 @@ and RTP targets/tolerances.
 `RoundScenario.totals` is an integer in the same unit.
 
 **Paytable entries: integer coin multipliers, not money.** A payout of `1000`
-for five `H1` means 1000 × the *per-unit* bet. `paysOn: 'line' | 'total'`
+for five `H1` means 1000 × the _per-unit_ bet. `paysOn: 'line' | 'total'`
 selects the base: line pays multiply `betPerUnit`, scatter pays multiply the
 whole bet. Both operands are integers, so every product is exact — no rounding
 rule is needed anywhere in evaluation, which also removes a whole class of

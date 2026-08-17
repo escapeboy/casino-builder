@@ -5,6 +5,10 @@
 #     byte-identically from its seed, and each case still exhibits the behaviour
 #     it was curated for
 #   * visual regression over 8 canonical states, pixelmatch at a 0.1% threshold
+#   * visual regression over every *game type* — six draw kinds, four pay modes,
+#     instant-win, cascades and hold-and-spin — photographed from real factory
+#     output, with a parity check that reads the kinds off the schema so a new
+#     one fails this gate until it has a baseline
 #   * asset load audit: every declared slot 200s, no WebGL errors, texture
 #     budget respected, and a missing pack fails loudly rather than silently
 #   * performance smoke: 60 fps median in real time, JS heap under ceiling
@@ -27,17 +31,57 @@ install_browser() {
 }
 
 check_baselines() {
-  local dir="$REPO_ROOT/e2e/visual/baselines"
-  [ -d "$dir" ] || gate_fail "no visual baselines — generate with SLOTFORGE_UPDATE_VISUAL=1"
+  local label="$1" dir="$2" least="$3"
+  [ -d "$dir" ] || gate_fail "no $label baselines — generate with SLOTFORGE_UPDATE_VISUAL=1"
   local count distinct
-  count=$(find "$dir" -name '*.png' | wc -l | tr -d ' ')
-  [ "$count" -ge 8 ] || gate_fail "expected at least 8 visual baselines, found $count"
+  count=$(find "$dir" -maxdepth 1 -name '*.png' | wc -l | tr -d ' ')
+  [ "$count" -ge "$least" ] || gate_fail "expected at least $least $label baselines, found $count"
   # Identical baselines would mean the seek machinery is not actually producing
   # different frames, and the whole visual gate would be vacuous.
   distinct=$(shasum -a 256 "$dir"/*.png | awk '{print $1}' | sort -u | wc -l | tr -d ' ')
   [ "$distinct" -eq "$count" ] \
-    || gate_fail "only $distinct of $count visual baselines are distinct frames"
-  gate_info "$count distinct visual baselines"
+    || gate_fail "only $distinct of $count $label baselines are distinct frames"
+  gate_info "$count distinct $label baselines"
+}
+
+check_all_baselines() {
+  check_baselines "canonical-state" "$REPO_ROOT/e2e/visual/baselines" 8
+  check_baselines "game-type" "$REPO_ROOT/e2e/visual/baselines/game-types" 13
+}
+
+# --- visual fixtures -------------------------------------------------------
+#
+# Real factory output, so what the gate photographs is what the factory ships.
+#
+# Every game type here was built, certified and released without a single gate
+# ever rendering it — the canonical-state suite loads the default spec and has
+# never loaded anything else. What that hid: a wheel with no wheel drawn, bingo
+# showing the caller's board instead of the card, baccarat as a row of six bare
+# digits, and megaways reels hanging from the top of an oversized frame. None of
+# those is a number, so no maths gate could ever have caught one.
+FIXTURE_GAMES="frost-vault nightjar-bazaar lichen-and-lead kilnwright quarry-and-quartz tallow-and-tin foil-and-flame harbour-ledger verdigris-wheel marble-orbit bone-and-salt parish-hall salt-and-shoe"
+# Enough for the three measured mechanics to certify at all — ADR-0006 sizes the
+# sample from the tolerance and refuses anything smaller — and no more. These
+# builds exist to be photographed; their maths is s08 and s09's business.
+FIXTURE_SPINS=4000000
+
+build_fixtures() {
+  pnpm --filter @slotforge/orchestrator build >/dev/null \
+    || gate_fail "could not build the orchestrator CLI"
+  local id
+  for id in $FIXTURE_GAMES; do
+    # `--art cached`, not the stub. The whole point of this suite is that what
+    # is photographed is what the factory ships, and what ships is the generated
+    # pack — committed under `art-cache/` (ADR-0011), so this stays offline,
+    # free and byte-identical. A missing theme fails here, which is correct:
+    # a game type nobody has drawn art for is not one this gate can vouch for.
+    node "$REPO_ROOT/packages/orchestrator/dist/cli.mjs" build --brief "briefs/$id.md" \
+      --out "$REPO_ROOT/games" --cross-check-spins "$FIXTURE_SPINS" \
+      --art cached --art-cache "$REPO_ROOT/art-cache" \
+      --fully-autonomous --quiet >/dev/null \
+      || gate_fail "could not build the visual fixture $id"
+  done
+  gate_info "$(echo "$FIXTURE_GAMES" | wc -w | tr -d ' ') fixture games built"
 }
 
 # --- fault injection -------------------------------------------------------
@@ -61,6 +105,7 @@ expect_pass() {
 
 golden_check() { pnpm vitest run packages/presentation/test/golden.test.ts; }
 visual_check() { npx playwright test e2e/visual-regression.spec.ts; }
+game_type_visual_check() { npx playwright test e2e/game-type-visual.spec.ts; }
 contract_check() { npx playwright test e2e/presentation-contract.spec.ts; }
 
 fault_texture() {
@@ -101,11 +146,28 @@ fault_payout() {
 
 run_step "presentation typechecks"   pnpm --filter @slotforge/presentation exec tsc --noEmit
 run_step "golden corpus (50 cases)"  golden_check
-run_step "visual baselines present"  check_baselines
+run_step "visual baselines present"  check_all_baselines
 run_step "playwright browser"        install_browser
 run_step "presentation contract"     contract_check
 run_step "visual regression"         visual_check
+# Before the fixture builds, not after. The performance smoke asserts a 60 fps
+# median in *real time*, so it measures the machine as much as the renderer, and
+# this gate now spends about eighty seconds of CPU building thirteen games. The
+# measurement is taken before that step so this gate's own new work is not part
+# of what it times.
+#
+# It does not make the number stable, and that was worth finding out rather than
+# assuming: moving it changed 19.2 ms to 19.7 ms. The drift comes from the whole
+# run-all sequence ahead of s06, not from these builds. Measured on one machine:
+# ~16 ms and green when s06 runs alone, 19–25 ms and red at the tail of a full
+# run. Same code both times.
+#
+# The threshold is untouched, and should stay untouched until someone decides
+# what this test is for — a 60 fps assertion in real time cannot distinguish a
+# slow renderer from a busy machine, and right now it is reporting the second.
 run_step "assets + performance"      npx playwright test e2e/quality.spec.ts
+run_step "visual fixture games"      build_fixtures
+run_step "every game type rendered"  game_type_visual_check
 run_step "fault: corrupted texture"  fault_texture
 run_step "fault: corrupted payout"   fault_payout
 

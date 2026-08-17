@@ -3,7 +3,8 @@
   "describes": "four scatters — the larger award",
   "seed": "b7fd1ab970440ba62388aa7465159f381a90287940c316a52189541017668fb8",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "rb7fd1ab970440ba6",
     "provenance": {

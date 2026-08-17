@@ -8,14 +8,14 @@ import {
   seedFromString,
   type RoundScenario,
 } from '@slotforge/engine-core';
-import { canonicalJson, parseGameSpec, type GameSpec } from '@slotforge/spec';
+import { asReelSlot, canonicalJson, parseGameSpec, type ReelSlotSpec } from '@slotforge/spec';
 import specJson from '../../../examples/classic-5x3.json';
 import { DefaultDirector, directorContextFromSpec } from '../src/director';
 import { verifyEventLog, formatViolations } from '../src/contract';
 import type { PresentationEvent } from '../src/events';
 import { ScenarioPlayer, TimeScaledScheduler } from '../src/player';
 
-const SPEC: GameSpec = parseGameSpec(specJson);
+const SPEC: ReelSlotSpec = asReelSlot(parseGameSpec(specJson));
 const CONFIG = 'standard-9650';
 const GAME = compileGame(SPEC, CONFIG);
 const BET = GAME.totalBet;
@@ -168,8 +168,7 @@ export const GOLDEN_CATEGORIES: readonly Category[] = [
   {
     id: 'feature-trigger-four',
     describes: 'four scatters — the larger award',
-    match: (s) =>
-      s.steps.some((st) => st.kind === 'feature-enter' && st.triggerCount >= 4),
+    match: (s) => s.steps.some((st) => st.kind === 'feature-enter' && st.triggerCount >= 4),
   },
   {
     id: 'feature-retrigger',
@@ -179,14 +178,12 @@ export const GOLDEN_CATEGORIES: readonly Category[] = [
   {
     id: 'feature-dry',
     describes: 'a feature that pays little',
-    match: (s) =>
-      s.steps.some((st) => st.kind === 'feature-exit' && st.featureWin <= 5 * BET),
+    match: (s) => s.steps.some((st) => st.kind === 'feature-exit' && st.featureWin <= 5 * BET),
   },
   {
     id: 'feature-big-win',
     describes: 'a feature paying 100x bet or more',
-    match: (s) =>
-      s.steps.some((st) => st.kind === 'feature-exit' && st.featureWin >= 100 * BET),
+    match: (s) => s.steps.some((st) => st.kind === 'feature-exit' && st.featureWin >= 100 * BET),
   },
   {
     id: 'long-round',
@@ -244,7 +241,10 @@ function bucketOf(win: number): string {
   return (BUCKETS.find((b) => multiple <= b.max) ?? BUCKETS[BUCKETS.length - 1]!).label;
 }
 
-function scenarioFor(seed: string): { scenario: RoundScenario; script: ReturnType<DefaultDirector['direct']> } {
+function scenarioFor(seed: string): {
+  scenario: RoundScenario;
+  script: ReturnType<DefaultDirector['direct']>;
+} {
   const bare = playRoundCompiled(GAME, seed);
   const script = DIRECTOR.direct(bare, CONTEXT);
   return { scenario: { ...bare, presentation: script }, script };
@@ -255,7 +255,7 @@ async function eventLogFor(scenario: RoundScenario): Promise<PresentationEvent[]
   return [...(await player.play())];
 }
 
-function specFingerprint(spec: GameSpec): string {
+function specFingerprint(spec: ReelSlotSpec): string {
   const config = spec.math.rtpConfigs.find((c) => c.id === CONFIG);
   const body = canonicalJson({
     grid: spec.grid,
@@ -336,7 +336,9 @@ function curate(): GoldenCase[] {
   const cases = [...behaviours.values()];
 
   // Stratified fill, round-robin across buckets in a fixed order.
-  const order = BUCKETS.map((b) => b.label).filter((label) => (byBucket.get(label)?.length ?? 0) > 0);
+  const order = BUCKETS.map((b) => b.label).filter(
+    (label) => (byBucket.get(label)?.length ?? 0) > 0,
+  );
   const cursors = new Map(order.map((label) => [label, 0]));
   let exhausted = false;
   while (cases.length < CORPUS_SIZE && !exhausted) {
@@ -408,98 +410,100 @@ async function writeCorpus(): Promise<GoldenIndex> {
 const UPDATE = process.env.SLOTFORGE_UPDATE_GOLDEN === '1';
 
 describe('golden scenario corpus', () => {
-  it(
-    'is present, current, and every snapshot still replays exactly',
-    async () => {
-      if (UPDATE || !existsSync(INDEX_PATH) || !existsSync(SCENARIO_DIR)) {
-        const written = await writeCorpus();
-        console.log(
-          `wrote ${String(written.size)} golden cases ` +
-            `(${String(written.cases.filter((c) => c.kind === 'behaviour').length)} behaviours, ` +
-            `${String(written.cases.filter((c) => c.kind === 'coverage').length)} coverage) to e2e/golden/`,
-        );
-        if (!UPDATE) {
-          throw new Error(
-            'golden corpus was missing and has been generated — review the diff and re-run',
-          );
-        }
-      }
-
-      const index = JSON.parse(readFileSync(INDEX_PATH, 'utf8')) as GoldenIndex;
-
-      expect(
-        index.specFingerprint,
-        'the maths changed since the corpus was curated — regenerate with SLOTFORGE_UPDATE_GOLDEN=1 and review the diff',
-      ).toBe(specFingerprint(SPEC));
-
-      expect(index.size, 'the S6 corpus is 50 cases').toBe(CORPUS_SIZE);
-      expect(index.cases).toHaveLength(CORPUS_SIZE);
-
-      // Every behaviour category is either represented, or recorded as absent.
-      const behaviourIds = new Set(index.cases.filter((c) => c.kind === 'behaviour').map((c) => c.id));
-      const unaccounted = GOLDEN_CATEGORIES.map((c) => c.id).filter(
-        (id) => !behaviourIds.has(id) && !index.absentBehaviours.includes(id),
+  it('is present, current, and every snapshot still replays exactly', async () => {
+    if (UPDATE || !existsSync(INDEX_PATH) || !existsSync(SCENARIO_DIR)) {
+      const written = await writeCorpus();
+      console.log(
+        `wrote ${String(written.size)} golden cases ` +
+          `(${String(written.cases.filter((c) => c.kind === 'behaviour').length)} behaviours, ` +
+          `${String(written.cases.filter((c) => c.kind === 'coverage').length)} coverage) to e2e/golden/`,
       );
-      expect(unaccounted, 'a category is neither in the corpus nor recorded as absent').toEqual([]);
-
-      // "This game cannot do X" is a claim, so it gets re-checked.
-      for (const id of index.absentBehaviours) {
-        const category = GOLDEN_CATEGORIES.find((c) => c.id === id);
-        expect(category, `unknown absent behaviour ${id}`).toBeDefined();
-        expect(category?.required ?? true, `${id} is required and cannot be absent`).toBe(false);
-        let found = false;
-        for (let i = 0; i < 200_000 && !found; i++) {
-          const { scenario, script } = scenarioFor(seedFromString(`absent-check-${String(i)}`));
-          found = category?.match(scenario, script) ?? false;
-        }
-        expect(found, `"${id}" was recorded as unreachable but a seed produces it`).toBe(false);
-      }
-
-      // No case is a duplicate of another.
-      expect(new Set(index.cases.map((c) => c.seed)).size).toBe(CORPUS_SIZE);
-
-      // On-disk snapshots and the index agree about what exists.
-      const files = readdirSync(SCENARIO_DIR).filter((f) => f.endsWith('.json')).sort();
-      expect(files).toEqual(index.cases.map((c) => `${c.id}.json`).sort());
-
-      for (const entry of index.cases) {
-        const snapshot = JSON.parse(
-          readFileSync(join(SCENARIO_DIR, `${entry.id}.json`), 'utf8'),
-        ) as GoldenSnapshot;
-
-        // 1. The scenario replays byte-identically from its seed.
-        const { scenario } = scenarioFor(entry.seed);
-        expect(JSON.stringify(scenario), `scenario drift in ${entry.id}`).toBe(
-          JSON.stringify(snapshot.scenario),
+      if (!UPDATE) {
+        throw new Error(
+          'golden corpus was missing and has been generated — review the diff and re-run',
         );
-
-        // 2. The event log the player produces matches the snapshot.
-        const log = await eventLogFor(scenario);
-        expect(JSON.stringify(log), `event log drift in ${entry.id}`).toBe(
-          JSON.stringify(snapshot.eventLog),
-        );
-
-        // 3. The log is a faithful retelling — the snapshot cannot enshrine a
-        //    contract violation just because it was recorded that way.
-        const violations = verifyEventLog(log, scenario);
-        expect(violations, `${entry.id}: ${formatViolations(violations)}`).toEqual([]);
-
-        // 4. The index's summary of the case is accurate.
-        expect(scenario.roundId).toBe(entry.roundId);
-        expect(scenario.totals.win).toBe(entry.totalWin);
-        expect(scenario.steps).toHaveLength(entry.steps);
-        expect(log).toHaveLength(entry.events);
       }
-    },
-    600_000,
-  );
+    }
+
+    const index = JSON.parse(readFileSync(INDEX_PATH, 'utf8')) as GoldenIndex;
+
+    expect(
+      index.specFingerprint,
+      'the maths changed since the corpus was curated — regenerate with SLOTFORGE_UPDATE_GOLDEN=1 and review the diff',
+    ).toBe(specFingerprint(SPEC));
+
+    expect(index.size, 'the S6 corpus is 50 cases').toBe(CORPUS_SIZE);
+    expect(index.cases).toHaveLength(CORPUS_SIZE);
+
+    // Every behaviour category is either represented, or recorded as absent.
+    const behaviourIds = new Set(
+      index.cases.filter((c) => c.kind === 'behaviour').map((c) => c.id),
+    );
+    const unaccounted = GOLDEN_CATEGORIES.map((c) => c.id).filter(
+      (id) => !behaviourIds.has(id) && !index.absentBehaviours.includes(id),
+    );
+    expect(unaccounted, 'a category is neither in the corpus nor recorded as absent').toEqual([]);
+
+    // "This game cannot do X" is a claim, so it gets re-checked.
+    for (const id of index.absentBehaviours) {
+      const category = GOLDEN_CATEGORIES.find((c) => c.id === id);
+      expect(category, `unknown absent behaviour ${id}`).toBeDefined();
+      expect(category?.required ?? true, `${id} is required and cannot be absent`).toBe(false);
+      let found = false;
+      for (let i = 0; i < 200_000 && !found; i++) {
+        const { scenario, script } = scenarioFor(seedFromString(`absent-check-${String(i)}`));
+        found = category?.match(scenario, script) ?? false;
+      }
+      expect(found, `"${id}" was recorded as unreachable but a seed produces it`).toBe(false);
+    }
+
+    // No case is a duplicate of another.
+    expect(new Set(index.cases.map((c) => c.seed)).size).toBe(CORPUS_SIZE);
+
+    // On-disk snapshots and the index agree about what exists.
+    const files = readdirSync(SCENARIO_DIR)
+      .filter((f) => f.endsWith('.json'))
+      .sort();
+    expect(files).toEqual(index.cases.map((c) => `${c.id}.json`).sort());
+
+    for (const entry of index.cases) {
+      const snapshot = JSON.parse(
+        readFileSync(join(SCENARIO_DIR, `${entry.id}.json`), 'utf8'),
+      ) as GoldenSnapshot;
+
+      // 1. The scenario replays byte-identically from its seed.
+      const { scenario } = scenarioFor(entry.seed);
+      expect(JSON.stringify(scenario), `scenario drift in ${entry.id}`).toBe(
+        JSON.stringify(snapshot.scenario),
+      );
+
+      // 2. The event log the player produces matches the snapshot.
+      const log = await eventLogFor(scenario);
+      expect(JSON.stringify(log), `event log drift in ${entry.id}`).toBe(
+        JSON.stringify(snapshot.eventLog),
+      );
+
+      // 3. The log is a faithful retelling — the snapshot cannot enshrine a
+      //    contract violation just because it was recorded that way.
+      const violations = verifyEventLog(log, scenario);
+      expect(violations, `${entry.id}: ${formatViolations(violations)}`).toEqual([]);
+
+      // 4. The index's summary of the case is accurate.
+      expect(scenario.roundId).toBe(entry.roundId);
+      expect(scenario.totals.win).toBe(entry.totalWin);
+      expect(scenario.steps).toHaveLength(entry.steps);
+      expect(log).toHaveLength(entry.events);
+    }
+  }, 600_000);
 
   it('covers a spread of outcomes, not just the extremes', () => {
     const index = JSON.parse(readFileSync(INDEX_PATH, 'utf8')) as GoldenIndex;
     const buckets = new Set(index.cases.map((c) => c.winBucket));
     // A corpus concentrated in one or two bands would pass every contract test
     // while exercising almost none of the presentation.
-    expect(buckets.size, `win buckets covered: ${[...buckets].join(', ')}`).toBeGreaterThanOrEqual(5);
+    expect(buckets.size, `win buckets covered: ${[...buckets].join(', ')}`).toBeGreaterThanOrEqual(
+      5,
+    );
     expect(index.cases.filter((c) => c.totalWin === 0).length).toBeGreaterThan(0);
     expect(index.cases.filter((c) => c.totalWin >= 50 * BET).length).toBeGreaterThan(0);
   });

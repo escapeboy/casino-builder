@@ -40,8 +40,8 @@ fails (2).
 - Structural (Zod) and semantic validation are reported as separate `stage`s.
   Semantic rules only run on a structurally valid spec, because running them on
   garbage produces confident, wrong paths.
-- Negative cases assert the expected issue is *present* with the right pointer,
-  not that it is the *only* issue. Some mutations legitimately cascade (renaming
+- Negative cases assert the expected issue is _present_ with the right pointer,
+  not that it is the _only_ issue. Some mutations legitimately cascade (renaming
   a paytable symbol both orphans the entry and un-pays the symbol); demanding
   exactly one issue would encode cascade behaviour that has no reason to be
   stable.
@@ -50,7 +50,7 @@ fails (2).
 
 ## Related
 
-Zod reports `unrecognized_keys` once at the *parent* object. That is a worse
+Zod reports `unrecognized_keys` once at the _parent_ object. That is a worse
 pointer than the rest of the validator produces, so `fromZodError` expands it
 into one issue per offending key. Localization is a property of the whole
 validator, not of the rules we happened to write ourselves.

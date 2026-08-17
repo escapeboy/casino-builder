@@ -3,7 +3,8 @@
   "describes": "a full five-symbol run",
   "seed": "0e5ba9ab0165ba54f6e7b5c7abd6cd74dd39c923c9c267882036a048d5455166",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r0e5ba9ab0165ba54",
     "provenance": {

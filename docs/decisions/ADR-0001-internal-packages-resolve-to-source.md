@@ -46,7 +46,7 @@ artifacts never depend on unbuilt siblings either.
 **Bad / accepted risk**
 
 - The packages are not publishable as-is. That is fine: they are private
-  (`"private": true`) and the shipped artifact is a *game build*, not a library.
+  (`"private": true`) and the shipped artifact is a _game build_, not a library.
   If publishing is ever needed, add a `tsup` step + `publishConfig.exports` at
   that point.
 - Consumers pay transpile cost on every test run. Measured at S0 this is ~150 ms

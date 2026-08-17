@@ -38,7 +38,11 @@ function isAssetSlotEntry(value: unknown): value is AssetSlotEntry {
 function isAssetPackManifest(value: unknown): value is AssetPackManifest {
   if (typeof value !== 'object' || value === null) return false;
   const manifest = value as Record<string, unknown>;
-  return Array.isArray(manifest.slots) && manifest.slots.length > 0 && manifest.slots.every(isAssetSlotEntry);
+  return (
+    Array.isArray(manifest.slots) &&
+    manifest.slots.length > 0 &&
+    manifest.slots.every(isAssetSlotEntry)
+  );
 }
 
 export class AssetLoadError extends Error {

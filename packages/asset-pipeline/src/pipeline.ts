@@ -150,7 +150,13 @@ export async function buildAssetPack(options: BuildPackOptions): Promise<BuildPa
   const frameOf = (slotId: string): PackSlot['frame'] => {
     const placed = pack?.placed.find((p) => p.id === slotId);
     if (!placed) return null;
-    return { sheet: 'symbols.sheet.json', x: placed.x, y: placed.y, w: placed.width, h: placed.height };
+    return {
+      sheet: 'symbols.sheet.json',
+      x: placed.x,
+      y: placed.y,
+      w: placed.width,
+      h: placed.height,
+    };
   };
 
   const packSlots: PackSlot[] = rasters

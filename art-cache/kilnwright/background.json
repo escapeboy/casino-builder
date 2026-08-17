@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "b10d37c6f2ffadf61d4be0c80fdcaf31f0abb79b37b3fe003f70780618c09536",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: A potter's kiln yard at firing heat: stacked saggars, running glaze, brick throwing back the light in bands. Palette: #1a1512, #a8794a, #372d26, #cf6b3c. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

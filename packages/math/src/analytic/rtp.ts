@@ -1,5 +1,5 @@
 import { compileGame, type CompiledGame } from '@slotforge/engine-core';
-import { getRtpConfig, type GameSpec } from '@slotforge/spec';
+import { getRtpConfig, type ReelSlotSpec } from '@slotforge/spec';
 import { gridCountDistribution } from './distributions';
 import { expectedPatternWin } from './lines';
 
@@ -32,7 +32,7 @@ export interface AnalyticRtp {
 /** Expected total-bet pays (scatters) for one spin on the given strips. */
 function expectedTotalPayWin(g: CompiledGame, strips: readonly Int16Array[]): number {
   let expected = 0;
-  const stride = g.cols + 1;
+  const stride = g.payoutStride;
 
   for (const symbol of g.totalPaySymbols) {
     const dist = gridCountDistribution(g, strips, symbol);
@@ -90,7 +90,10 @@ function expectedFeatureSpins(
   };
 
   // f[awarded][remaining]
-  const f: Float64Array[] = Array.from({ length: maxTotal + 1 }, () => new Float64Array(maxTotal + 2));
+  const f: Float64Array[] = Array.from(
+    { length: maxTotal + 1 },
+    () => new Float64Array(maxTotal + 2),
+  );
 
   // Fill by increasing "budget" = remaining + (maxTotal - awarded): every
   // transition strictly decreases it, so this ordering is well-founded.
@@ -125,6 +128,31 @@ function expectedFeatureSpins(
  * not smuggle one in.
  */
 export function analyticRtp(g: CompiledGame): AnalyticRtp {
+  // The decomposition rests on reels being independent columns, and on a round
+  // being a fixed number of independent spins. Both mechanics below break one
+  // of those, so every figure past this point would be a confident, exact
+  // answer about a game nobody is shipping. Refusing is the only safe
+  // behaviour: a silently wrong RTP in a compliance package is worse than a
+  // build that will not start (ADR-0014).
+  if (g.cascade) {
+    throw new Error(
+      `"${g.spec.id}" cascades, so its return cannot be decomposed: the second grid depends on ` +
+        'the whole first one. Use the measured method (ADR-0014) instead.',
+    );
+  }
+  if (g.payMode === 'cluster') {
+    throw new Error(
+      `"${g.spec.id}" pays clusters, so its return cannot be decomposed: a cluster is a connected ` +
+        'region of the whole grid and adjacency crosses columns. Use the measured method (ADR-0014).',
+    );
+  }
+  if (g.holdAndSpin) {
+    throw new Error(
+      `"${g.spec.id}" holds and spins, so its return cannot be decomposed: locked cells carry ` +
+        'state across respins. Use the measured method (ADR-0014) instead.',
+    );
+  }
+
   const basePattern = expectedPatternWin(g, g.baseStrips);
   const baseTotalPay = expectedTotalPayWin(g, g.baseStrips);
   let expectedWin = basePattern + baseTotalPay;
@@ -161,7 +189,8 @@ export function analyticRtp(g: CompiledGame): AnalyticRtp {
       }
       if (award <= 0) continue;
       triggerProbability += p;
-      expectedSpins += p * expectedFeatureSpins(g, featureTrigger, Math.min(award, feature.maxTotalSpins));
+      expectedSpins +=
+        p * expectedFeatureSpins(g, featureTrigger, Math.min(award, feature.maxTotalSpins));
     }
 
     const featureWin = expectedSpins * perSpin;
@@ -185,7 +214,7 @@ export function analyticRtp(g: CompiledGame): AnalyticRtp {
 }
 
 /** Convenience wrapper that compiles the spec for you. */
-export function analyticRtpForSpec(spec: GameSpec, rtpConfigId: string): AnalyticRtp {
+export function analyticRtpForSpec(spec: ReelSlotSpec, rtpConfigId: string): AnalyticRtp {
   getRtpConfig(spec, rtpConfigId); // fail fast with a good message
   return analyticRtp(compileGame(spec, rtpConfigId));
 }

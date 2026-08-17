@@ -1,0 +1,298 @@
+{
+  "specVersion": "1.0.0",
+  "id": "wheel-of-embers",
+  "name": "Wheel of Embers",
+  "gameType": "draw-game",
+  "bet": {
+    "currencyMinorDigits": 2,
+    "betPerUnit": 100
+  },
+  "draw": {
+    "kind": "wheel",
+    "segments": [
+      {
+        "id": "ember-1",
+        "label": "1x",
+        "weight": 3000,
+        "symbolId": "E1"
+      },
+      {
+        "id": "ember-2",
+        "label": "2x",
+        "weight": 1800,
+        "symbolId": "E2"
+      },
+      {
+        "id": "ember-5",
+        "label": "5x",
+        "weight": 700,
+        "symbolId": "E5"
+      },
+      {
+        "id": "ember-20",
+        "label": "20x",
+        "weight": 120,
+        "symbolId": "E20"
+      },
+      {
+        "id": "ember-75",
+        "label": "75x",
+        "weight": 20,
+        "symbolId": "E75"
+      },
+      {
+        "id": "ember-250",
+        "label": "250x",
+        "weight": 4,
+        "symbolId": "E250"
+      },
+      {
+        "id": "ash",
+        "label": "Ash",
+        "weight": 4356,
+        "symbolId": "ASH"
+      }
+    ]
+  },
+  "symbols": [
+    {
+      "id": "E1",
+      "name": "1x",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-e1"
+    },
+    {
+      "id": "E2",
+      "name": "2x",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-e2"
+    },
+    {
+      "id": "E5",
+      "name": "5x",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-e5"
+    },
+    {
+      "id": "E20",
+      "name": "20x",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-e20"
+    },
+    {
+      "id": "E75",
+      "name": "75x",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-e75"
+    },
+    {
+      "id": "E250",
+      "name": "250x",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-e250"
+    },
+    {
+      "id": "ASH",
+      "name": "Ash",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-ash"
+    }
+  ],
+  "math": {
+    "defaultRtpConfig": "standard-9400",
+    "rtpConfigs": [
+      {
+        "id": "standard-9400",
+        "targetRtpBps": 9400,
+        "toleranceBps": 5,
+        "volatility": "medium",
+        "maxWinCapX": 400,
+        "payoutStep": 0.5,
+        "payouts": [
+          {
+            "outcomeId": "ember-1",
+            "multiplierX": 0.5
+          },
+          {
+            "outcomeId": "ember-2",
+            "multiplierX": 1.5
+          },
+          {
+            "outcomeId": "ember-5",
+            "multiplierX": 3
+          },
+          {
+            "outcomeId": "ember-20",
+            "multiplierX": 12.5
+          },
+          {
+            "outcomeId": "ember-75",
+            "multiplierX": 48.5
+          },
+          {
+            "outcomeId": "ember-250",
+            "multiplierX": 157.5
+          },
+          {
+            "outcomeId": "ash",
+            "multiplierX": 0
+          }
+        ]
+      }
+    ]
+  },
+  "art": {
+    "themeId": "wheel-of-embers",
+    "description": "A forge wheel in blackened iron and ember orange: cast segments, banked coals, one lit rim.",
+    "palette": {
+      "background": "#1a1210",
+      "primary": "#e07b39",
+      "secondary": "#3a2a24",
+      "accent": "#f2c14e",
+      "text": "#f6efe6"
+    },
+    "shapeGrammar": {
+      "low": "ornamented-glyph",
+      "high": "artifact"
+    },
+    "assetSlots": [
+      {
+        "id": "sym-e1",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-e2",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-e5",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-e20",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-e75",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-e250",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-ash",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "background",
+        "kind": "background",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "id": "reel-frame",
+        "kind": "frame",
+        "width": 1024,
+        "height": 576
+      },
+      {
+        "id": "ui-panel",
+        "kind": "ui",
+        "width": 1280,
+        "height": 132
+      },
+      {
+        "id": "ui-logo",
+        "kind": "ui",
+        "width": 512,
+        "height": 96
+      },
+      {
+        "id": "ui-button-spin",
+        "kind": "ui",
+        "width": 160,
+        "height": 160
+      }
+    ]
+  },
+  "sound": [
+    {
+      "id": "reveal",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-small",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-big",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "ambient-loop",
+      "kind": "music",
+      "required": false
+    }
+  ],
+  "presentation": {
+    "directors": ["default"]
+  },
+  "markets": [
+    {
+      "id": "MT",
+      "outcome": {
+        "mode": "live-rng"
+      },
+      "rtpConfig": "standard-9400",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 150
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    },
+    {
+      "id": "US-CLASS2",
+      "outcome": {
+        "mode": "pool",
+        "poolSize": 50000
+      },
+      "rtpConfig": "standard-9400",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 150
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    }
+  ]
+}

@@ -18,7 +18,7 @@ export function expectedPatternWin(g: CompiledGame, strips: readonly Int16Array[
 
 function payout(g: CompiledGame, symbol: number, count: number): number {
   if (count < 1 || count > g.cols) return 0;
-  return g.payouts[symbol * (g.cols + 1) + count] ?? 0;
+  return g.payouts[symbol * g.payoutStride + count] ?? 0;
 }
 
 /* ------------------------------------------------------------------- lines */
@@ -38,7 +38,10 @@ function expectedLinesWin(g: CompiledGame, strips: readonly Int16Array[]): numbe
     if (g.isScatter[c0] === 1) continue;
 
     perLine +=
-      p0 * (g.isWild[c0] === 1 ? wildHeadedLine(g, c0, marginals, match, wild) : plainLine(g, c0, match));
+      p0 *
+      (g.isWild[c0] === 1
+        ? wildHeadedLine(g, c0, marginals, match, wild)
+        : plainLine(g, c0, match));
   }
 
   return perLine * g.lines.length * g.betPerUnit;
@@ -131,6 +134,19 @@ function wildHeadedLine(
   return expected;
 }
 
+/**
+ * The reel-height cases to average over: one per declared height for a megaways
+ * grid, or the single fixed height otherwise.
+ */
+export function heightCases(g: CompiledGame): { rows: number; probability: number }[] {
+  const table = g.heights;
+  if (!table) return [{ rows: g.rows, probability: 1 }];
+  return [...table.rows].map((rows, i) => ({
+    rows,
+    probability: ((table.upTo[i] ?? 0) - (i > 0 ? (table.upTo[i - 1] ?? 0) : 0)) / table.total,
+  }));
+}
+
 /* -------------------------------------------------------------------- ways */
 
 /**
@@ -152,19 +168,35 @@ function expectedWaysWin(g: CompiledGame, strips: readonly Int16Array[]): number
 
     for (const strip of strips) {
       const length = strip.length;
-      let sum = 0;
-      let misses = 0;
-      for (let stop = 0; stop < length; stop++) {
-        let hits = 0;
-        for (let row = 0; row < g.rows; row++) {
-          const cell = strip[(stop + row) % length] ?? -1;
-          if (cell >= 0 && g.matchMask[cell * n + target] === 1) hits++;
+      let mean = 0;
+      let miss = 0;
+
+      // Averaged over the reel's height distribution. A fixed grid is the
+      // one-entry case, so this is the same arithmetic it always was.
+      //
+      // Averaging *per reel* is exactly what keeps the decomposition valid: the
+      // ways identity needs `E[h_r]` and `P(h_r = 0)` and nothing more, and a
+      // reel's height is independent of every other reel's. A mechanic whose
+      // shape coupled two columns — cluster pays — could not be folded in this
+      // way, which is why it needs ADR-0014's measured method and this does not.
+      for (const { rows, probability } of heightCases(g)) {
+        let sum = 0;
+        let misses = 0;
+        for (let stop = 0; stop < length; stop++) {
+          let hits = 0;
+          for (let row = 0; row < rows; row++) {
+            const cell = strip[(stop + row) % length] ?? -1;
+            if (cell >= 0 && g.matchMask[cell * n + target] === 1) hits++;
+          }
+          sum += hits;
+          if (hits === 0) misses++;
         }
-        sum += hits;
-        if (hits === 0) misses++;
+        mean += probability * (sum / length);
+        miss += probability * (misses / length);
       }
-      meanHits.push(sum / length);
-      missProb.push(misses / length);
+
+      meanHits.push(mean);
+      missProb.push(miss);
     }
 
     let product = 1;

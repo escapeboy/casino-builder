@@ -6,7 +6,7 @@
   "generatorRequiresNetwork": false,
   "scorer": "threshold-passthrough",
   "scorerIsRealJudgement": false,
-  "packHash": "e042354a5332d779d21e31a37fdc7240e5bf990428ff624675aa1a4b115dcf45",
+  "packHash": "57b4d18fa8e3c39b95af9e452a30f18c39bcc0616560c2977bbdaabb784fbc23",
   "sheets": [
     {
       "file": "symbols.sheet.json",
@@ -56,7 +56,7 @@
         "h": 256
       },
       "occupancy": 0.8529052734375,
-      "bytes": 5888
+      "bytes": 7072
     },
     {
       "id": "sym-l",
@@ -72,7 +72,7 @@
         "h": 256
       },
       "occupancy": 0.8529052734375,
-      "bytes": 5388
+      "bytes": 7627
     },
     {
       "id": "sym-p",
@@ -88,7 +88,7 @@
         "h": 256
       },
       "occupancy": 0.8529052734375,
-      "bytes": 5750
+      "bytes": 7298
     },
     {
       "id": "sym-s",
@@ -120,7 +120,7 @@
         "h": 256
       },
       "occupancy": 0.8807373046875,
-      "bytes": 8086
+      "bytes": 10490
     }
   ]
 }

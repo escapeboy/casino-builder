@@ -49,7 +49,7 @@ never claim judgement it did not receive.
 "visual interest" — any of these would produce a plausible number that a reader
 would take for an assessment. A metric that correlates with nothing is worse than
 an absent one, because it launders an unmade decision into a compliance artefact.
-The machine validators already cover the things that *are* mechanically decidable
+The machine validators already cover the things that _are_ mechanically decidable
 (empty, clipped, invisible at play size, wrong dimensions, no alpha). What is left
 — whether the art is any good — is not decidable here, and the honest move is to
 say so in the manifest rather than to invent a proxy.
@@ -67,7 +67,7 @@ out of gates.
 - Generated packs are **byte-reproducible** and committed. Gate s07 regenerates
   them and fails if the hash moves, so a committed pack can never drift from the
   pipeline that claims to have produced it.
-- `packHash` covers the manifest body *and* every file's bytes, so a repack with
+- `packHash` covers the manifest body _and_ every file's bytes, so a repack with
   identical metadata but different pixels is a different pack.
 - The hand-made SVG fixtures are gone. S5/S6 now run against the pipeline's real
   output, which is what makes the S7 gate's last two steps meaningful.

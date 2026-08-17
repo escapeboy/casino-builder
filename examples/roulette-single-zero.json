@@ -1,0 +1,222 @@
+{
+  "specVersion": "1.0.0",
+  "id": "marble-orbit",
+  "name": "Marble Orbit",
+  "bet": {
+    "currencyMinorDigits": 2,
+    "betPerUnit": 100
+  },
+  "art": {
+    "themeId": "marble-orbit",
+    "description": "A lacquered roulette pit in oxblood and bone: turned wood, brass fret, one ivory marble catching the light.",
+    "palette": {
+      "background": "#1b1113",
+      "primary": "#b08d5a",
+      "secondary": "#3d2226",
+      "accent": "#9e2b25",
+      "text": "#f4ece0"
+    },
+    "shapeGrammar": {
+      "low": "ornamented-glyph",
+      "high": "artifact"
+    },
+    "assetSlots": [
+      {
+        "id": "sym-straight",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-colour",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-column",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "background",
+        "kind": "background",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "id": "reel-frame",
+        "kind": "frame",
+        "width": 1024,
+        "height": 576
+      },
+      {
+        "id": "ui-panel",
+        "kind": "ui",
+        "width": 1280,
+        "height": 132
+      },
+      {
+        "id": "ui-logo",
+        "kind": "ui",
+        "width": 512,
+        "height": 96
+      },
+      {
+        "id": "ui-button-spin",
+        "kind": "ui",
+        "width": 160,
+        "height": 160
+      }
+    ]
+  },
+  "sound": [
+    {
+      "id": "reveal",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-small",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-big",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "ambient-loop",
+      "kind": "music",
+      "required": false
+    }
+  ],
+  "presentation": {
+    "directors": ["default"]
+  },
+  "markets": [
+    {
+      "id": "MT",
+      "outcome": {
+        "mode": "live-rng"
+      },
+      "rtpConfig": "single-zero",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 36
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    },
+    {
+      "id": "UKGC",
+      "outcome": {
+        "mode": "pool",
+        "poolSize": 50000
+      },
+      "rtpConfig": "single-zero",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 36
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    }
+  ],
+  "gameType": "draw-game",
+  "draw": {
+    "kind": "roulette",
+    "pockets": 37,
+    "bets": [
+      {
+        "id": "straight",
+        "label": "Straight Up",
+        "pockets": [17],
+        "weight": 1,
+        "symbolId": "STRAIGHT"
+      },
+      {
+        "id": "colour",
+        "label": "Red",
+        "pockets": [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36],
+        "weight": 1,
+        "symbolId": "COLOUR"
+      },
+      {
+        "id": "column",
+        "label": "First Column",
+        "pockets": [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34],
+        "weight": 1,
+        "symbolId": "COLUMN"
+      }
+    ]
+  },
+  "symbols": [
+    {
+      "id": "STRAIGHT",
+      "name": "Straight Up",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-straight"
+    },
+    {
+      "id": "COLOUR",
+      "name": "Red",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-colour"
+    },
+    {
+      "id": "COLUMN",
+      "name": "Column",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-column"
+    }
+  ],
+  "math": {
+    "rtpConfigs": [
+      {
+        "id": "single-zero",
+        "targetRtpBps": 9730,
+        "toleranceBps": 5,
+        "volatility": "medium",
+        "maxWinCapX": 36,
+        "payoutStep": 1,
+        "payouts": [
+          {
+            "outcomeId": "straight-win",
+            "multiplierX": 36
+          },
+          {
+            "outcomeId": "straight-lose",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "colour-win",
+            "multiplierX": 2
+          },
+          {
+            "outcomeId": "colour-lose",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "column-win",
+            "multiplierX": 3
+          },
+          {
+            "outcomeId": "column-lose",
+            "multiplierX": 0
+          }
+        ]
+      }
+    ],
+    "defaultRtpConfig": "single-zero"
+  }
+}

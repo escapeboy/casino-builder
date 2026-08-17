@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "20db000208e050aa46079716d9acc4657fd02620536ba3bbebf95e5c2383851c",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: Hammered iron and ember orange against soot black; heat-glow edges, heavy shapes, nothing delicate. Palette: #140d0a, #e2803a, #4a4038, #c93a24. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

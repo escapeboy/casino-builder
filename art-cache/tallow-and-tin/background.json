@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "2d3ea9ba21f4f28a2b7b607d88a471a7e24cdf08ca6e9116e8e96dc64ed2a105",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: A chandler's night workshop: rows of tin moulds, cooling tallow, one oil lamp throwing long shadows across the bench. Palette: #191512, #b39258, #37302a, #d9744a. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

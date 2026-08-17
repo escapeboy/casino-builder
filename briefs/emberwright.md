@@ -32,21 +32,90 @@ number to hold players through the droughts.
     "stripLength": 600
   },
   "symbols": [
-    { "id": "RIV", "name": "Rivet", "kind": "regular", "tier": "low", "weight": 11, "payouts": { "3": 4, "4": 12, "5": 40 } },
-    { "id": "NAI", "name": "Nail", "kind": "regular", "tier": "low", "weight": 10, "payouts": { "3": 4, "4": 12, "5": 40 } },
-    { "id": "TON", "name": "Tongs", "kind": "regular", "tier": "low", "weight": 9, "payouts": { "3": 6, "4": 18, "5": 60 } },
-    { "id": "BEL", "name": "Bellows", "kind": "regular", "tier": "low", "weight": 8, "payouts": { "3": 8, "4": 24, "5": 80 } },
-    { "id": "H3", "name": "Anvil", "kind": "regular", "tier": "high", "weight": 5, "payouts": { "3": 20, "4": 70, "5": 260 } },
-    { "id": "H2", "name": "Quench Barrel", "kind": "regular", "tier": "high", "weight": 3, "payouts": { "3": 40, "4": 150, "5": 600 } },
-    { "id": "H1", "name": "Emberwright", "kind": "regular", "tier": "high", "weight": 2, "payouts": { "3": 80, "4": 320, "5": 1400 } },
-    { "id": "WILD", "name": "Forge Mark", "kind": "wild", "tier": "special", "weight": 1, "reels": [1, 2, 3] },
-    { "id": "SC", "name": "Cinder", "kind": "scatter", "tier": "special", "weight": 1, "paysOn": "total", "payouts": { "3": 3, "4": 15, "5": 60 } }
+    {
+      "id": "RIV",
+      "name": "Rivet",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 11,
+      "payouts": { "3": 4, "4": 12, "5": 40 }
+    },
+    {
+      "id": "NAI",
+      "name": "Nail",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 10,
+      "payouts": { "3": 4, "4": 12, "5": 40 }
+    },
+    {
+      "id": "TON",
+      "name": "Tongs",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 9,
+      "payouts": { "3": 6, "4": 18, "5": 60 }
+    },
+    {
+      "id": "BEL",
+      "name": "Bellows",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 8,
+      "payouts": { "3": 8, "4": 24, "5": 80 }
+    },
+    {
+      "id": "H3",
+      "name": "Anvil",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 5,
+      "payouts": { "3": 20, "4": 70, "5": 260 }
+    },
+    {
+      "id": "H2",
+      "name": "Quench Barrel",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 3,
+      "payouts": { "3": 40, "4": 150, "5": 600 }
+    },
+    {
+      "id": "H1",
+      "name": "Emberwright",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 2,
+      "payouts": { "3": 80, "4": 320, "5": 1400 }
+    },
+    {
+      "id": "WILD",
+      "name": "Forge Mark",
+      "kind": "wild",
+      "tier": "special",
+      "weight": 1,
+      "reels": [1, 2, 3]
+    },
+    {
+      "id": "SC",
+      "name": "Cinder",
+      "kind": "scatter",
+      "tier": "special",
+      "weight": 1,
+      "paysOn": "total",
+      "payouts": { "3": 3, "4": 15, "5": 60 }
+    }
   ],
   "feature": {
     "triggerSymbolId": "SC",
     "awards": { "3": 12, "4": 20, "5": 30 },
     "winMultiplier": 5,
-    "retrigger": { "enabled": true, "minCount": 3, "awards": { "3": 8, "4": 12, "5": 20 }, "maxTotalSpins": 150 }
+    "retrigger": {
+      "enabled": true,
+      "minCount": 3,
+      "awards": { "3": 8, "4": 12, "5": 20 },
+      "maxTotalSpins": 150
+    }
   },
   "art": {
     "themeId": "emberwright",

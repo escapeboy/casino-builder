@@ -58,7 +58,10 @@ export interface HealingOptions<T> {
    * or null when it does not know how to fix this — which ends the loop
    * immediately rather than burning the remaining attempts on a repeat.
    */
-  repair: (failures: readonly StageFailure[], attempt: number) => Promise<string | null> | (string | null);
+  repair: (
+    failures: readonly StageFailure[],
+    attempt: number,
+  ) => Promise<string | null> | (string | null);
   readonly onAttempt?: (attempt: HealingAttempt) => void;
 }
 
@@ -122,7 +125,9 @@ export function parseFailureLines(output: string, stage: string): StageFailure[]
     const marker = line.indexOf('SLOTFORGE_FAILURE ');
     if (marker < 0) continue;
     try {
-      const parsed = JSON.parse(line.slice(marker + 'SLOTFORGE_FAILURE '.length)) as Partial<StageFailure>;
+      const parsed = JSON.parse(
+        line.slice(marker + 'SLOTFORGE_FAILURE '.length),
+      ) as Partial<StageFailure>;
       failures.push({
         stage: parsed.stage ?? stage,
         check: parsed.check ?? 'unknown',

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseGameSpec, type AssetSlot, type GameSpec } from '@slotforge/spec';
+import { asReelSlot, parseGameSpec, type AssetSlot, type ReelSlotSpec } from '@slotforge/spec';
 import classicJson from '../../../examples/classic-5x3.json';
 import minimalJson from '../../../examples/minimal-3x3.json';
 import { packIntoSmallestSheet, packMaxRects } from '../src/packer';
@@ -11,11 +11,11 @@ import { StubGenerator } from '../src/stub-generator';
 import { validateAsset } from '../src/validators';
 import type { AssetGenerator, GeneratedAsset } from '../src/types';
 
-const CLASSIC: GameSpec = parseGameSpec(classicJson);
-const MINIMAL: GameSpec = parseGameSpec(minimalJson);
+const CLASSIC: ReelSlotSpec = asReelSlot(parseGameSpec(classicJson));
+const MINIMAL: ReelSlotSpec = asReelSlot(parseGameSpec(minimalJson));
 const OUT = resolve(import.meta.dirname, '../../../tmp/asset-test');
 
-function slotFor(spec: GameSpec, id: string): AssetSlot {
+function slotFor(spec: ReelSlotSpec, id: string): AssetSlot {
   const slot = spec.art.assetSlots.find((s) => s.id === id);
   if (!slot) throw new Error(`no slot ${id}`);
   return slot;
@@ -55,10 +55,16 @@ describe('stub generator', () => {
     const classic = await new StubGenerator().generate({ spec: CLASSIC, theme: CLASSIC.art });
     const minimal = await new StubGenerator().generate({ spec: MINIMAL, theme: MINIMAL.art });
     // minimal-3x3 uses gemstone/artifact grammar; classic uses glyph/motif.
-    const classicSymbols = classic.filter((a) => a.kind === 'symbol').map((a) => a.svg).join();
-    const minimalSymbols = minimal.filter((a) => a.kind === 'symbol').map((a) => a.svg).join();
-    expect(classicSymbols).toContain('<path');       // ornamented-glyph
-    expect(minimalSymbols).toContain('<polygon');    // gemstone
+    const classicSymbols = classic
+      .filter((a) => a.kind === 'symbol')
+      .map((a) => a.svg)
+      .join();
+    const minimalSymbols = minimal
+      .filter((a) => a.kind === 'symbol')
+      .map((a) => a.svg)
+      .join();
+    expect(classicSymbols).toContain('<path'); // ornamented-glyph
+    expect(minimalSymbols).toContain('<polygon'); // gemstone
     expect(minimalSymbols).not.toContain('stroke-width="5"');
   });
 
@@ -87,17 +93,23 @@ describe('rasterisation and validation', () => {
     [
       'ASSET_TOO_SPARSE',
       'a symbol that barely marks its tile',
-      (svg: string) => svg.replace(/<rect[^>]*rx="28"[^>]*\/>/, '').replace(/<text[\s\S]*?<\/text>/, ''),
+      (svg: string) =>
+        svg.replace(/<rect[^>]*rx="28"[^>]*\/>/, '').replace(/<text[\s\S]*?<\/text>/, ''),
     ],
     [
       'ASSET_ILLEGIBLE',
       'a symbol that renders nothing at all',
-      () => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"></svg>',
+      () =>
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"></svg>',
     ],
     [
       'ASSET_CLIPPED',
       'artwork that reaches the tile edge',
-      (svg: string) => svg.replace('x="12" y="12" width="232" height="232"', 'x="0" y="0" width="256" height="256"'),
+      (svg: string) =>
+        svg.replace(
+          'x="12" y="12" width="232" height="232"',
+          'x="0" y="0" width="256" height="256"',
+        ),
     ],
   ])('rejects %s — %s', async (code, _describes, corrupt) => {
     const generator = new CorruptingGenerator('sym-h1', corrupt);
@@ -132,7 +144,11 @@ describe('rasterisation and validation', () => {
       }
     }
     try {
-      await buildAssetPack({ spec: CLASSIC, outDir: join(OUT, 'multi'), generator: new MultiCorrupt() });
+      await buildAssetPack({
+        spec: CLASSIC,
+        outDir: join(OUT, 'multi'),
+        generator: new MultiCorrupt(),
+      });
       expect.unreachable('should have thrown');
     } catch (error) {
       const slots = new Set((error as AssetPipelineError).issues.map((i) => i.slotId));
@@ -177,29 +193,48 @@ describe('maxrects packer', () => {
       for (let j = i + 1; j < result.placed.length; j++) {
         const b = result.placed[j]!;
         const overlap =
-          a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+          a.x < b.x + b.width &&
+          a.x + a.width > b.x &&
+          a.y < b.y + b.height &&
+          a.y + a.height > b.y;
         expect(overlap, `${a.id} overlaps ${b.id}`).toBe(false);
       }
     }
   });
 
   it('is deterministic and independent of input order', () => {
-    const inputs = Array.from({ length: 16 }, (_, i) => ({ id: `s${String(i)}`, width: 100, height: 80 }));
+    const inputs = Array.from({ length: 16 }, (_, i) => ({
+      id: `s${String(i)}`,
+      width: 100,
+      height: 80,
+    }));
     const a = packMaxRects(inputs, 512, 512);
     const b = packMaxRects([...inputs].reverse(), 512, 512);
-    const key = (r: typeof a) => r.placed.map((p) => `${p.id}@${String(p.x)},${String(p.y)}`).sort().join('|');
+    const key = (r: typeof a) =>
+      r.placed
+        .map((p) => `${p.id}@${String(p.x)},${String(p.y)}`)
+        .sort()
+        .join('|');
     expect(key(b)).toBe(key(a));
   });
 
   it('reports what did not fit instead of dropping it', () => {
-    const inputs = Array.from({ length: 10 }, (_, i) => ({ id: `s${String(i)}`, width: 200, height: 200 }));
+    const inputs = Array.from({ length: 10 }, (_, i) => ({
+      id: `s${String(i)}`,
+      width: 200,
+      height: 200,
+    }));
     const result = packMaxRects(inputs, 256, 256);
     expect(result.placed).toHaveLength(1);
     expect(result.rejected).toHaveLength(9);
   });
 
   it('finds the smallest power-of-two sheet that fits', () => {
-    const inputs = Array.from({ length: 10 }, (_, i) => ({ id: `s${String(i)}`, width: 256, height: 256 }));
+    const inputs = Array.from({ length: 10 }, (_, i) => ({
+      id: `s${String(i)}`,
+      width: 256,
+      height: 256,
+    }));
     const result = packIntoSmallestSheet(inputs);
     expect(result).not.toBeNull();
     expect(result!.width).toBe(1024);
@@ -208,7 +243,11 @@ describe('maxrects packer', () => {
   });
 
   it('returns null rather than silently dropping sprites it cannot fit', () => {
-    const huge = Array.from({ length: 400 }, (_, i) => ({ id: `s${String(i)}`, width: 512, height: 512 }));
+    const huge = Array.from({ length: 400 }, (_, i) => ({
+      id: `s${String(i)}`,
+      width: 512,
+      height: 512,
+    }));
     expect(packIntoSmallestSheet(huge, 1024)).toBeNull();
   });
 });
@@ -234,7 +273,9 @@ describe('a full pack', () => {
     // Every symbol has a frame in the sheet; furniture does not.
     const symbols = result.manifest.slots.filter((s) => s.kind === 'symbol');
     expect(symbols.every((s) => s.frame !== null)).toBe(true);
-    expect(result.manifest.slots.filter((s) => s.kind !== 'symbol').every((s) => s.frame === null)).toBe(true);
+    expect(
+      result.manifest.slots.filter((s) => s.kind !== 'symbol').every((s) => s.frame === null),
+    ).toBe(true);
     expect(existsSync(join(dir, 'symbols.sheet.json'))).toBe(true);
 
     rmSync(dir, { recursive: true, force: true });

@@ -1,6 +1,6 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import { compileGame } from '@slotforge/engine-core';
-import { parseGameSpec } from '@slotforge/spec';
+import { asReelSlot, parseGameSpec } from '@slotforge/spec';
 import { createAccumulator } from '../metrics';
 import { runShard, type ShardRange } from '../simulate';
 
@@ -11,7 +11,7 @@ export interface SimulateWorkerData {
 }
 
 const data = workerData as SimulateWorkerData;
-const game = compileGame(parseGameSpec(data.spec), data.rtpConfigId);
+const game = compileGame(asReelSlot(parseGameSpec(data.spec)), data.rtpConfigId);
 
 const acc = createAccumulator();
 for (const shard of data.shards) {

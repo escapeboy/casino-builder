@@ -3,7 +3,8 @@
   "describes": "a win under 2x bet",
   "seed": "fff8106fb1e092f60c42eb40cd9f83db6e8f6c86e5a80a1a7416f2be3a40fea0",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "rfff8106fb1e092f6",
     "provenance": {

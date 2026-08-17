@@ -79,6 +79,10 @@ run_step "node/pnpm versions"        check_node_major
 run_step "pnpm install"              install_deps
 run_step "workspace layout"          check_workspace_layout
 run_step "pnpm ci:all"               pnpm ci:all
+# `format:check` shipped in package.json and no gate ever called it, so it had
+# never once passed — 138 files out of style, including files nobody had
+# touched. A declared check nothing runs is not a check.
+run_step "pnpm format:check"         pnpm format:check
 run_step "no scratch tests"          check_no_scratch_tests
 run_step "gate-runner convention"    check_gate_convention
 

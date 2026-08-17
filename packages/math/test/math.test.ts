@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compileGame } from '@slotforge/engine-core';
-import { parseGameSpec, validateGameSpec, type GameSpec } from '@slotforge/spec';
+import { asReelSlot, parseGameSpec, validateGameSpec, type ReelSlotSpec } from '@slotforge/spec';
 import classicJson from '../../../examples/classic-5x3.json';
 import {
   bucketFor,
@@ -26,7 +26,7 @@ import {
 import { hashSpec } from '../src/hash';
 import { simulate } from '../src/worker/pool';
 
-const SPEC: GameSpec = parseGameSpec(classicJson);
+const SPEC: ReelSlotSpec = asReelSlot(parseGameSpec(classicJson));
 const CONFIG = 'standard-9650';
 
 describe('strip construction', () => {

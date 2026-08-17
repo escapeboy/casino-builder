@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compileGame, createRng, seedFromString, type CompiledGame } from '@slotforge/engine-core';
-import { parseGameSpec, type GameSpec } from '@slotforge/spec';
+import { asReelSlot, parseGameSpec, type ReelSlotSpec } from '@slotforge/spec';
 import classicJson from '../../../examples/classic-5x3.json';
 import minimalJson from '../../../examples/minimal-3x3.json';
 import { gridCountDistribution, windowCountDistribution } from '../src/analytic/distributions';
@@ -8,13 +8,13 @@ import { analyticRtp } from '../src/analytic/rtp';
 import { rtpBpsOf, summarize } from '../src/metrics';
 import { simulateSync } from '../src/simulate';
 
-const CLASSIC: GameSpec = parseGameSpec(classicJson);
-const MINIMAL: GameSpec = parseGameSpec(minimalJson);
+const CLASSIC: ReelSlotSpec = asReelSlot(parseGameSpec(classicJson));
+const MINIMAL: ReelSlotSpec = asReelSlot(parseGameSpec(minimalJson));
 
-function waysSpec(): GameSpec {
+function waysSpec(): ReelSlotSpec {
   const raw = structuredClone(classicJson) as unknown as Record<string, unknown>;
   raw.payMode = { kind: 'ways', betUnits: 25 };
-  return parseGameSpec(raw);
+  return asReelSlot(parseGameSpec(raw));
 }
 
 /**
@@ -30,7 +30,6 @@ function expectAgreement(g: CompiledGame, rounds: number, sigmas = 4, label = ''
   const standardError = (metrics.volatilityIndex / 1.96 / Math.sqrt(rounds)) * 10000;
   const delta = Math.abs(analytic.rtpBps - simulated);
 
-   
   console.log(
     `${label || g.spec.id}: analytic ${(analytic.rtpBps / 100).toFixed(4)}% vs ` +
       `simulated ${(simulated / 100).toFixed(4)}% over ${(rounds / 1e6).toFixed(0)}M ` +

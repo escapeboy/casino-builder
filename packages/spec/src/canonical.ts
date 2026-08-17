@@ -11,7 +11,9 @@ export function canonicalJson(value: unknown): string {
 function canonicalize(value: unknown): unknown {
   if (value === null || typeof value !== 'object') {
     if (typeof value === 'number' && !Number.isFinite(value)) {
-      throw new TypeError(`canonicalJson: non-finite number (${String(value)}) is not serializable`);
+      throw new TypeError(
+        `canonicalJson: non-finite number (${String(value)}) is not serializable`,
+      );
     }
     if (typeof value === 'bigint') {
       throw new TypeError('canonicalJson: bigint is not serializable — convert to string first');

@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "83d595e4bd4a6ddb6125e29cdcca607e0e3ca01fdc828677ced3a807ba3855b3",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: A shallow tray of coarse salt under low light: turned bone dice, worn pips, one iron rim. Palette: #14161a, #b0a179, #2e3238, #8f6b3f. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

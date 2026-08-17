@@ -3,7 +3,8 @@
   "describes": "free spins entered and exited",
   "seed": "d2421a2e0320a47d9d0ffb26dcd6e0ee3654e843a83083dcdf7e74995072bfe2",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "rd2421a2e0320a47d",
     "provenance": {

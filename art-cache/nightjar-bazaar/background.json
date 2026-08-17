@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "c71050b16c58370556cb21bfe9a3a653dc159ad69749962d071aa28e678d644c",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: A lantern-lit night bazaar: warm brass and spice-orange light pooled against deep indigo dark, hanging cloth, crowded and welcoming. Palette: #131a2b, #e0a24b, #3a4a6b, #d4574a. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

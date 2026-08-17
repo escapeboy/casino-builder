@@ -1,7 +1,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { compileGame } from '@slotforge/engine-core';
-import { parseGameSpec, pointer, validateGameSpec, type GameSpec } from '@slotforge/spec';
+import {
+  asReelSlot,
+  parseGameSpec,
+  pointer,
+  validateGameSpec,
+  type ReelSlotSpec,
+} from '@slotforge/spec';
 import { tuneAnalytic } from '../analytic/tuner';
 import { rtpBpsOf, summarize } from '../metrics';
 import { buildRtpReport } from '../report';
@@ -79,7 +85,7 @@ function parseArgs(argv: readonly string[]): Args {
   return args;
 }
 
-function loadSpec(path: string): GameSpec | number {
+function loadSpec(path: string): ReelSlotSpec | number {
   const raw: unknown = JSON.parse(readFileSync(path, 'utf8'));
   const validated = validateGameSpec(raw);
   if (!validated.ok) {
@@ -89,7 +95,7 @@ function loadSpec(path: string): GameSpec | number {
     }
     return 2;
   }
-  return validated.spec;
+  return asReelSlot(validated.spec);
 }
 
 async function main(): Promise<number> {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { canonicalJson } from '../src/canonical';
-import { betUnits, getRtpConfig, totalBetMinor } from '../src/accessors';
+import { asReelSlot, betUnits, getRtpConfig, totalBetMinor } from '../src/accessors';
 import { pointer, validateGameSpec } from '../src/validate';
 import { arr, at, cloneExample, loadExample, type RawSpec } from './helpers';
 
@@ -19,7 +19,7 @@ describe('example specs', () => {
   it('classic-5x3 has the shape the brief asks for', () => {
     const result = validateGameSpec(loadExample('classic-5x3'));
     if (!result.ok) throw new Error('classic-5x3 must validate');
-    const spec = result.spec;
+    const spec = asReelSlot(result.spec);
 
     expect(spec.grid).toEqual({ rows: 3, cols: 5 });
     expect(betUnits(spec)).toBe(20);
@@ -38,9 +38,9 @@ describe('example specs', () => {
   it('minimal-3x3 exercises the no-feature path on a different grid', () => {
     const result = validateGameSpec(loadExample('minimal-3x3'));
     if (!result.ok) throw new Error('minimal-3x3 must validate');
-    expect(result.spec.grid).toEqual({ rows: 3, cols: 3 });
-    expect(result.spec.features.freeSpins).toBeUndefined();
-    expect(betUnits(result.spec)).toBe(5);
+    expect(asReelSlot(result.spec).grid).toEqual({ rows: 3, cols: 3 });
+    expect(asReelSlot(result.spec).features.freeSpins).toBeUndefined();
+    expect(betUnits(asReelSlot(result.spec))).toBe(5);
   });
 
   it('applies declared defaults (paysOn, toleranceBps, useStripSet, required)', () => {
@@ -53,9 +53,9 @@ describe('example specs', () => {
     const result = validateGameSpec(raw);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.spec.paytable[0]?.paysOn).toBe('line');
+    expect(asReelSlot(result.spec).paytable[0]?.paysOn).toBe('line');
     expect(result.spec.math.rtpConfigs[0]?.toleranceBps).toBe(5);
-    expect(result.spec.features.freeSpins?.useStripSet).toBe('freeSpin');
+    expect(asReelSlot(result.spec).features.freeSpins?.useStripSet).toBe('freeSpin');
     expect(result.spec.sound[0]?.required).toBe(false);
   });
 });

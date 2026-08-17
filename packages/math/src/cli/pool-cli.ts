@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { compileGame, PoolSource } from '@slotforge/engine-core';
-import { parseGameSpec, pointer, validateGameSpec, type GameSpec } from '@slotforge/spec';
+import { compileRound, PoolSource } from '@slotforge/engine-core';
+import {
+  asReelSlot,
+  parseGameSpec,
+  pointer,
+  validateGameSpec,
+  type ReelSlotSpec,
+} from '@slotforge/spec';
 import { withinTolerance } from '../metrics';
 import { generatePool, writePool } from '../pool/generate';
 import { formatPoolGateReport, runPoolGates } from '../pool/gates';
@@ -29,7 +35,7 @@ function arg(argv: readonly string[], name: string): string | undefined {
   return index >= 0 ? argv[index + 1] : undefined;
 }
 
-function loadSpec(path: string): GameSpec {
+function loadSpec(path: string): ReelSlotSpec {
   const raw: unknown = JSON.parse(readFileSync(resolve(path), 'utf8'));
   const result = validateGameSpec(raw);
   if (!result.ok) {
@@ -39,7 +45,7 @@ function loadSpec(path: string): GameSpec {
     }
     process.exit(2);
   }
-  return parseGameSpec(raw);
+  return asReelSlot(parseGameSpec(raw));
 }
 
 function cmdGenerate(argv: readonly string[]): number {
@@ -108,7 +114,7 @@ function cmdVerify(argv: readonly string[]): number {
 
   // Independent of the gate's own replay: draw every ticket through PoolSource
   // and reproduce the manifest aggregate exactly.
-  const game = compileGame(spec, loaded.manifest.rtpConfigId);
+  const game = compileRound(spec, loaded.manifest.rtpConfigId);
   const source = new PoolSource({ game, pool: loaded.descriptor });
   let replayed = 0n;
   for (let i = 0; i < loaded.tickets.length; i++) {

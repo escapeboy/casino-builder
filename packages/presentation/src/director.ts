@@ -8,7 +8,7 @@ import {
   type WinPresentation,
   type WinTier,
 } from '@slotforge/engine-core';
-import { betUnits, getRtpConfig, type GameSpec } from '@slotforge/spec';
+import { betUnits, getRtpConfig, type ReelSlotSpec } from '@slotforge/spec';
 
 /**
  * Everything a director is allowed to know. Deliberately small: a director makes
@@ -22,7 +22,7 @@ export interface DirectorContext {
   readonly triggerMinCount?: number;
 }
 
-export function directorContextFromSpec(spec: GameSpec, rtpConfigId: string): DirectorContext {
+export function directorContextFromSpec(spec: ReelSlotSpec, rtpConfigId: string): DirectorContext {
   const config = getRtpConfig(spec, rtpConfigId);
   const feature = spec.features.freeSpins;
   const minCount = feature

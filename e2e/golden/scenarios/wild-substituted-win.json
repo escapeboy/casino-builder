@@ -3,7 +3,8 @@
   "describes": "a wild standing in for another symbol",
   "seed": "b9c510eff7744abd174474bb28a9b7b67d90b3392be0784b6de9d9ddd65c0d85",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "rb9c510eff7744abd",
     "provenance": {

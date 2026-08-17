@@ -37,14 +37,17 @@ function watchErrors(page: Page): string[] {
     errors.push(`requestfailed: ${request.url()} ${request.failure()?.errorText ?? ''}`);
   });
   page.on('response', (response) => {
-    if (response.status() >= 400) errors.push(`http ${String(response.status())}: ${response.url()}`);
+    if (response.status() >= 400)
+      errors.push(`http ${String(response.status())}: ${response.url()}`);
   });
   return errors;
 }
 
 async function runRound(page: Page, seed: string): Promise<HarnessState> {
   await page.goto(`/?seed=${seed}&headlessFast=1`);
-  await page.waitForFunction(() => window.__slotforge?.done === true, undefined, { timeout: 60_000 });
+  await page.waitForFunction(() => window.__slotforge?.done === true, undefined, {
+    timeout: 60_000,
+  });
   return page.evaluate(() => ({
     done: window.__slotforge.done,
     error: window.__slotforge.error,

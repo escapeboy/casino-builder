@@ -6,7 +6,7 @@
   "generatorRequiresNetwork": false,
   "scorer": "threshold-passthrough",
   "scorerIsRealJudgement": false,
-  "packHash": "38b06fdcc56a7506002e36fa094dad5265c6c0e32665aeb9d8fd9f509ff1dcdb",
+  "packHash": "29e1d3c3683808d27ac9a1b45aa4a86d5a8b518f09159ecbc6dc6c818e8dd601",
   "sheets": [
     {
       "file": "symbols.sheet.json",
@@ -50,7 +50,7 @@
         "h": 256
       },
       "occupancy": 0.8529052734375,
-      "bytes": 4287
+      "bytes": 7087
     },
     {
       "id": "sym-h1",
@@ -130,7 +130,7 @@
         "h": 256
       },
       "occupancy": 0.8529052734375,
-      "bytes": 4034
+      "bytes": 7243
     },
     {
       "id": "sym-k",
@@ -146,7 +146,7 @@
         "h": 256
       },
       "occupancy": 0.8529052734375,
-      "bytes": 4398
+      "bytes": 7262
     },
     {
       "id": "sym-q",
@@ -162,7 +162,7 @@
         "h": 256
       },
       "occupancy": 0.8529052734375,
-      "bytes": 4844
+      "bytes": 7604
     },
     {
       "id": "sym-sc",
@@ -178,7 +178,7 @@
         "h": 256
       },
       "occupancy": 0.8807373046875,
-      "bytes": 8078
+      "bytes": 9953
     },
     {
       "id": "sym-wild",
@@ -194,7 +194,37 @@
         "h": 256
       },
       "occupancy": 0.8807373046875,
-      "bytes": 8038
+      "bytes": 9680
+    },
+    {
+      "id": "ui-button-spin",
+      "kind": "ui",
+      "file": "ui-button-spin.png",
+      "width": 160,
+      "height": 160,
+      "frame": null,
+      "occupancy": 0.66328125,
+      "bytes": 6659
+    },
+    {
+      "id": "ui-logo",
+      "kind": "ui",
+      "file": "ui-logo.png",
+      "width": 512,
+      "height": 96,
+      "frame": null,
+      "occupancy": 0.8678181966145834,
+      "bytes": 11280
+    },
+    {
+      "id": "ui-panel",
+      "kind": "ui",
+      "file": "ui-panel.png",
+      "width": 1280,
+      "height": 132,
+      "frame": null,
+      "occupancy": 1,
+      "bytes": 1297
     }
   ]
 }

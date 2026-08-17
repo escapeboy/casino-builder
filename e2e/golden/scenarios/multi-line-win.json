@@ -3,7 +3,8 @@
   "describes": "three or more paying lines at once",
   "seed": "ac565abe32050d9cc07b1d1125c08bcccb5f08b56efe5d6b1d435e7700123fc8",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "rac565abe32050d9c",
     "provenance": {

@@ -14,6 +14,8 @@ export const PACKAGE_NAME = '@slotforge/engine-core' as const;
 
 export * from './rng';
 export * from './compile';
+export * from './cascade';
+export * from './hold-and-spin';
 export * from './evaluate';
 export * from './machine';
 export * from './scenario';
@@ -21,3 +23,8 @@ export * from './spin';
 export * from './round';
 export * from './source';
 export * from './pool-source';
+export * from './outcome-space';
+export * from './baccarat';
+export * from './draw';
+export * from './instant-win';
+export * from './engine';

@@ -1,0 +1,208 @@
+{
+  "specVersion": "1.0.0",
+  "id": "keno-10-spot",
+  "name": "Keno Ten Spot",
+  "gameType": "draw-game",
+  "bet": {
+    "currencyMinorDigits": 2,
+    "betPerUnit": 100
+  },
+  "draw": {
+    "kind": "keno",
+    "population": 80,
+    "picks": 10,
+    "draws": 20
+  },
+  "symbols": [
+    {
+      "id": "BALL",
+      "name": "Drawn Ball",
+      "kind": "regular",
+      "tier": "high",
+      "assetSlot": "sym-ball"
+    },
+    {
+      "id": "SPOT",
+      "name": "Held Spot",
+      "kind": "regular",
+      "tier": "low",
+      "assetSlot": "sym-spot"
+    }
+  ],
+  "math": {
+    "defaultRtpConfig": "standard-9200",
+    "rtpConfigs": [
+      {
+        "id": "standard-9200",
+        "targetRtpBps": 9200,
+        "toleranceBps": 5,
+        "volatility": "very-high",
+        "maxWinCapX": 50000,
+        "payoutStep": 1,
+        "payouts": [
+          {
+            "outcomeId": "hit-0",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "hit-1",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "hit-2",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "hit-3",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "hit-4",
+            "multiplierX": 0
+          },
+          {
+            "outcomeId": "hit-5",
+            "multiplierX": 5
+          },
+          {
+            "outcomeId": "hit-6",
+            "multiplierX": 21
+          },
+          {
+            "outcomeId": "hit-7",
+            "multiplierX": 118
+          },
+          {
+            "outcomeId": "hit-8",
+            "multiplierX": 1151
+          },
+          {
+            "outcomeId": "hit-9",
+            "multiplierX": 11540
+          },
+          {
+            "outcomeId": "hit-10",
+            "multiplierX": 46158
+          }
+        ]
+      }
+    ]
+  },
+  "art": {
+    "themeId": "keno-ten-spot",
+    "description": "A lottery hall board in lacquered green and brass: numbered tiles, warm bulbs, no gloss.",
+    "palette": {
+      "background": "#10241d",
+      "primary": "#c9a227",
+      "secondary": "#2c4a3c",
+      "accent": "#c4533f",
+      "text": "#f2efe4"
+    },
+    "shapeGrammar": {
+      "low": "card-pip",
+      "high": "artifact"
+    },
+    "assetSlots": [
+      {
+        "id": "sym-ball",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "sym-spot",
+        "kind": "symbol",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "id": "background",
+        "kind": "background",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "id": "reel-frame",
+        "kind": "frame",
+        "width": 1024,
+        "height": 576
+      },
+      {
+        "id": "ui-panel",
+        "kind": "ui",
+        "width": 1280,
+        "height": 132
+      },
+      {
+        "id": "ui-logo",
+        "kind": "ui",
+        "width": 512,
+        "height": 96
+      },
+      {
+        "id": "ui-button-spin",
+        "kind": "ui",
+        "width": 160,
+        "height": 160
+      }
+    ]
+  },
+  "sound": [
+    {
+      "id": "reveal",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-small",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "win-big",
+      "kind": "sfx",
+      "required": true
+    },
+    {
+      "id": "ambient-loop",
+      "kind": "music",
+      "required": false
+    }
+  ],
+  "presentation": {
+    "directors": ["default"]
+  },
+  "markets": [
+    {
+      "id": "MT",
+      "outcome": {
+        "mode": "live-rng"
+      },
+      "rtpConfig": "standard-9200",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 46000
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    },
+    {
+      "id": "US-CLASS2",
+      "outcome": {
+        "mode": "pool",
+        "poolSize": 50000
+      },
+      "rtpConfig": "standard-9200",
+      "presentation": {
+        "director": "default",
+        "maxWinCapDisplay": 1100
+      },
+      "compliance": {
+        "simSpins": "1e7",
+        "reportFormat": "json"
+      }
+    }
+  ]
+}

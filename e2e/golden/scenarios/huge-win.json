@@ -3,7 +3,8 @@
   "describes": "a round paying 200x bet or more",
   "seed": "1007d2ec5861041881df375cea3a5fbc1039d069c43821904e6e43d881b00053",
   "scenario": {
-    "contractVersion": "round-scenario/1.0.0",
+    "contractVersion": "round-scenario/2.0.0",
+    "gameType": "reel-slot",
     "gameId": "classic-5x3",
     "roundId": "r1007d2ec58610418",
     "provenance": {

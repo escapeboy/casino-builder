@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "512c56daa86f9b8146c3544d39263b7442de616adf36f8984dc14b76fef4e78b",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: Wet grey stone and kelp green under shallow water; soft, matte, unhurried, with sand-pale highlights. Palette: #101c18, #6fae86, #41616b, #d98f4a. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

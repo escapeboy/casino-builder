@@ -36,22 +36,98 @@ for people; the factory reads only this block.
     "stripLength": 400
   },
   "symbols": [
-    { "id": "N9", "name": "Nine", "kind": "regular", "tier": "low", "weight": 9, "payouts": { "3": 5, "4": 15, "5": 50 } },
-    { "id": "N10", "name": "Ten", "kind": "regular", "tier": "low", "weight": 9, "payouts": { "3": 5, "4": 15, "5": 50 } },
-    { "id": "NJ", "name": "Jack", "kind": "regular", "tier": "low", "weight": 8, "payouts": { "3": 8, "4": 20, "5": 70 } },
-    { "id": "NQ", "name": "Queen", "kind": "regular", "tier": "low", "weight": 8, "payouts": { "3": 8, "4": 25, "5": 90 } },
-    { "id": "H4", "name": "Frost Lock", "kind": "regular", "tier": "high", "weight": 6, "payouts": { "3": 15, "4": 45, "5": 160 } },
-    { "id": "H3", "name": "Ice Core", "kind": "regular", "tier": "high", "weight": 5, "payouts": { "3": 20, "4": 60, "5": 220 } },
-    { "id": "H2", "name": "Cold Ledger", "kind": "regular", "tier": "high", "weight": 4, "payouts": { "3": 30, "4": 90, "5": 320 } },
-    { "id": "H1", "name": "Glacier Bond", "kind": "regular", "tier": "high", "weight": 3, "payouts": { "3": 50, "4": 150, "5": 500 } },
-    { "id": "WILD", "name": "Rime Sigil", "kind": "wild", "tier": "special", "weight": 1, "reels": [1, 2, 3] },
-    { "id": "SC", "name": "Vault Key", "kind": "scatter", "tier": "special", "weight": 1, "paysOn": "total", "payouts": { "3": 2, "4": 8, "5": 25 } }
+    {
+      "id": "N9",
+      "name": "Nine",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 9,
+      "payouts": { "3": 5, "4": 15, "5": 50 }
+    },
+    {
+      "id": "N10",
+      "name": "Ten",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 9,
+      "payouts": { "3": 5, "4": 15, "5": 50 }
+    },
+    {
+      "id": "NJ",
+      "name": "Jack",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 8,
+      "payouts": { "3": 8, "4": 20, "5": 70 }
+    },
+    {
+      "id": "NQ",
+      "name": "Queen",
+      "kind": "regular",
+      "tier": "low",
+      "weight": 8,
+      "payouts": { "3": 8, "4": 25, "5": 90 }
+    },
+    {
+      "id": "H4",
+      "name": "Frost Lock",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 6,
+      "payouts": { "3": 15, "4": 45, "5": 160 }
+    },
+    {
+      "id": "H3",
+      "name": "Ice Core",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 5,
+      "payouts": { "3": 20, "4": 60, "5": 220 }
+    },
+    {
+      "id": "H2",
+      "name": "Cold Ledger",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 4,
+      "payouts": { "3": 30, "4": 90, "5": 320 }
+    },
+    {
+      "id": "H1",
+      "name": "Glacier Bond",
+      "kind": "regular",
+      "tier": "high",
+      "weight": 3,
+      "payouts": { "3": 50, "4": 150, "5": 500 }
+    },
+    {
+      "id": "WILD",
+      "name": "Rime Sigil",
+      "kind": "wild",
+      "tier": "special",
+      "weight": 1,
+      "reels": [1, 2, 3]
+    },
+    {
+      "id": "SC",
+      "name": "Vault Key",
+      "kind": "scatter",
+      "tier": "special",
+      "weight": 1,
+      "paysOn": "total",
+      "payouts": { "3": 2, "4": 8, "5": 25 }
+    }
   ],
   "feature": {
     "triggerSymbolId": "SC",
     "awards": { "3": 8, "4": 12, "5": 20 },
     "winMultiplier": 2,
-    "retrigger": { "enabled": true, "minCount": 3, "awards": { "3": 5, "4": 8, "5": 10 }, "maxTotalSpins": 80 }
+    "retrigger": {
+      "enabled": true,
+      "minCount": 3,
+      "awards": { "3": 5, "4": 8, "5": 10 },
+      "maxTotalSpins": 80
+    }
   },
   "art": {
     "themeId": "frost-vault",
@@ -77,7 +153,7 @@ for people; the factory reads only this block.
       "id": "US-CLASS2",
       "outcome": { "mode": "pool", "poolSize": 200000 },
       "rtpConfig": "standard-9620",
-      "presentation": { "director": "default", "maxWinCapDisplay": 2500 },
+      "presentation": { "director": "default", "maxWinCapDisplay": 125 },
       "compliance": { "simSpins": "1e7", "reportFormat": "json" }
     }
   ]

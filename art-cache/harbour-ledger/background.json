@@ -1,0 +1,6 @@
+{
+  "model": "gpt-image-1",
+  "quality": "high",
+  "promptHash": "84c9474077241415129d75bf90b0f5418c29e47745f9cdff2497a3fcc9cdb75c",
+  "prompt": "Background art for a casino slot machine, wide landscape. An atmospheric empty scene: depth, soft light, texture. The centre must stay calm, uncluttered and darker — game symbols will be drawn on top of it and must stay readable, so keep detail to the edges. Low contrast, muted, nothing bright or busy in the middle. Theme: A dockside counting room in ruled paper and oxidised brass: ledger grids, tally pins, one green-shaded lamp. Palette: #111d1f, #c2a24c, #27403f, #b8543c. No text, no lettering, no logo, no characters, no objects in the centre, no reels, no frame, no user interface. Fully opaque, fills the whole canvas."
+}

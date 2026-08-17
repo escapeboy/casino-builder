@@ -2,7 +2,7 @@ import { availableParallelism } from 'node:os';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
-import type { GameSpec } from '@slotforge/spec';
+import { asReelSlot, type GameSpec } from '@slotforge/spec';
 import { createAccumulator, mergeAccumulators, type Accumulator } from '../metrics';
 import { SHARD_COUNT, planShards, type ShardRange } from '../simulate';
 
@@ -100,7 +100,7 @@ export async function simulate(
   if (options.singleThreaded) {
     const { compileGame } = await import('@slotforge/engine-core');
     const { runShard } = await import('../simulate');
-    const game = compileGame(spec, rtpConfigId);
+    const game = compileGame(asReelSlot(spec), rtpConfigId);
     const acc = createAccumulator();
     for (const shard of shards) runShard(game, shard.seed, shard.rounds, acc);
     return acc;

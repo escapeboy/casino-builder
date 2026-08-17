@@ -38,10 +38,11 @@ describe('round state machine', () => {
 
   it('rejects every illegal transition', () => {
     const pairs = illegalTransitionPairs();
-    // 6 states -> 36 ordered pairs. 7 are legal: idle->spinning,
-    // spinning->evaluating, evaluating->presenting, presenting->{feature,settled},
-    // feature->{spinning,settled}. Everything else must be rejected.
-    expect(pairs).toHaveLength(ROUND_STATES.length * ROUND_STATES.length - 7);
+    // 7 states -> 49 ordered pairs. 10 are legal: idle->spinning,
+    // spinning->evaluating, evaluating->presenting,
+    // presenting->{cascading,feature,settled}, cascading->evaluating,
+    // feature->{spinning,feature,settled}. Everything else must be rejected.
+    expect(pairs).toHaveLength(ROUND_STATES.length * ROUND_STATES.length - 10);
 
     for (const [from, to] of pairs) {
       const m = new RoundMachine();
@@ -51,6 +52,7 @@ describe('round state machine', () => {
         spinning: ['spinning'],
         evaluating: ['spinning', 'evaluating'],
         presenting: ['spinning', 'evaluating', 'presenting'],
+        cascading: ['spinning', 'evaluating', 'presenting', 'cascading'],
         feature: ['spinning', 'evaluating', 'presenting', 'feature'],
         settled: ['spinning', 'evaluating', 'presenting', 'settled'],
       };
@@ -89,7 +91,9 @@ describe('round state machine', () => {
     for (let i = 0; i < 500; i++) {
       // playRoundCompiled calls assertSettled internally; reaching here at all
       // means the machine accepted the ordering the round drove it through.
-      expect(playRoundCompiled(g, seedFromString(`machine-${String(i)}`)).steps.length).toBeGreaterThan(0);
+      expect(
+        playRoundCompiled(g, seedFromString(`machine-${String(i)}`)).steps.length,
+      ).toBeGreaterThan(0);
     }
   });
 });

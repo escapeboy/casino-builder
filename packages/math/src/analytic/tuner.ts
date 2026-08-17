@@ -1,5 +1,5 @@
 import { compileGame, type CompiledGame } from '@slotforge/engine-core';
-import { getRtpConfig, type GameSpec } from '@slotforge/spec';
+import { getRtpConfig, type ReelSlotSpec } from '@slotforge/spec';
 import {
   applyTilt,
   buildTiltModel,
@@ -30,7 +30,7 @@ export interface AnalyticTuneOptions {
 
 export interface AnalyticTuneResult {
   readonly ok: boolean;
-  readonly spec: GameSpec;
+  readonly spec: ReelSlotSpec;
   readonly rtpConfigId: string;
   readonly targetBps: number;
   readonly toleranceBps: number;
@@ -54,7 +54,7 @@ export interface AnalyticTuneResult {
  * which is the only reason the cross-check means anything.
  */
 export function tuneAnalytic(
-  spec: GameSpec,
+  spec: ReelSlotSpec,
   rtpConfigId: string,
   options: AnalyticTuneOptions = {},
 ): AnalyticTuneResult {
@@ -76,7 +76,7 @@ export function tuneAnalytic(
     readonly tilt: number;
     readonly base: string[][];
     readonly feature: string[][] | null;
-    readonly spec: GameSpec;
+    readonly spec: ReelSlotSpec;
     readonly game: CompiledGame;
     readonly rtpBps: number;
   }
@@ -87,7 +87,9 @@ export function tuneAnalytic(
     // would silently start from a different game.
     const base =
       baseOverride ??
-      (tilt === 0 ? config.baseStrips.map((s) => [...s]) : stripsFrom(applyTilt(baseCounts, model, tilt)));
+      (tilt === 0
+        ? config.baseStrips.map((s) => [...s])
+        : stripsFrom(applyTilt(baseCounts, model, tilt)));
     const feature =
       tilt === 0 || !featureCounts
         ? (config.freeSpinStrips?.map((s) => [...s]) ?? null)

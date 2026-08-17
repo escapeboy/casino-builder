@@ -1,5 +1,5 @@
-import { PoolSource, compileGame, type PoolDescriptor } from '@slotforge/engine-core';
-import { canonicalJson, getRtpConfig, type GameSpec } from '@slotforge/spec';
+import { PoolSource, compileRound, type PoolDescriptor } from '@slotforge/engine-core';
+import { canonicalJson, rtpTargetOf, type GameSpec } from '@slotforge/spec';
 import { hashSpec, sha256Hex } from '../hash';
 import { withinTolerance } from '../metrics';
 import {
@@ -169,8 +169,11 @@ export function runPoolGates(input: PoolGateInput): PoolGateReport {
 
   /* ------------------------------------- replay: aggregate + integrity */
 
-  const game = compileGame(input.spec, manifest.rtpConfigId);
-  const config = getRtpConfig(input.spec, manifest.rtpConfigId);
+  // Everything below is game-type agnostic: a pool is a bag of seeds, and
+  // replaying one needs a bet, a ceiling and a way to play the seed. What the
+  // seed turns into — a spin or a scratch card — the gate never has to know.
+  const game = compileRound(input.spec, manifest.rtpConfigId);
+  const config = rtpTargetOf(input.spec, manifest.rtpConfigId);
   const descriptor: PoolDescriptor = {
     poolId: manifest.poolId,
     poolHash,
@@ -222,7 +225,9 @@ export function runPoolGates(input: PoolGateInput): PoolGateReport {
     );
     return { poolId: manifest.poolId, ok: false, checks };
   }
-  checks.push(ok('ticket-replay', `all ${String(tickets.length)} tickets replay to their recorded win`));
+  checks.push(
+    ok('ticket-replay', `all ${String(tickets.length)} tickets replay to their recorded win`),
+  );
 
   const replayedBet = BigInt(tickets.length) * BigInt(game.totalBet);
   const manifestWin = BigInt(manifest.aggregate.totalWinMinor);
@@ -315,7 +320,9 @@ export function formatPoolGateReport(report: PoolGateReport): string {
   return report.checks
     .map((c) => {
       const head = `${c.ok ? 'PASS' : 'FAIL'}  ${c.check}: ${c.detail}`;
-      return c.ok ? head : `${head}\n        expected: ${c.expected ?? ''}\n        actual:   ${c.actual ?? ''}`;
+      return c.ok
+        ? head
+        : `${head}\n        expected: ${c.expected ?? ''}\n        actual:   ${c.actual ?? ''}`;
     })
     .join('\n');
 }

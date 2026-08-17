@@ -1,4 +1,4 @@
-import type { GameSpec, PaytableEntry } from '@slotforge/spec';
+import type { PaytableEntry, ReelSlotSpec } from '@slotforge/spec';
 import type { TiltModel } from './strips';
 
 /**
@@ -29,7 +29,7 @@ function payoutSignature(entry: PaytableEntry | undefined): string {
  * are identical are dropped — swapping J for Q when they pay the same moves
  * nothing at all.
  */
-export function valueLadder(spec: GameSpec, model: TiltModel): LadderStep[] {
+export function valueLadder(spec: ReelSlotSpec, model: TiltModel): LadderStep[] {
   const byValue = [...model.tunable].sort(
     (a, b) => (model.value.get(a) ?? 0) - (model.value.get(b) ?? 0),
   );

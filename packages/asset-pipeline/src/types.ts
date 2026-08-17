@@ -37,7 +37,12 @@ export interface RasterAsset {
   readonly width: number;
   readonly height: number;
   /** Bounding box of non-transparent pixels, after trimming. */
-  readonly trimmed: { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number };
+  readonly trimmed: {
+    readonly left: number;
+    readonly top: number;
+    readonly right: number;
+    readonly bottom: number;
+  };
   /** Fraction of the canvas covered by pixels above the alpha threshold. */
   readonly occupancy: number;
   readonly hasAlpha: boolean;

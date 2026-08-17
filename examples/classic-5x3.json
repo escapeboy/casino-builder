@@ -2,6 +2,7 @@
   "specVersion": "1.0.0",
   "id": "classic-5x3",
   "name": "Sands of Anubis",
+  "gameType": "reel-slot",
   "grid": {
     "rows": 3,
     "cols": 5
@@ -73,16 +74,7 @@
       "kind": "wild",
       "tier": "special",
       "assetSlot": "sym-wild",
-      "substitutesFor": [
-        "J",
-        "Q",
-        "K",
-        "A",
-        "H4",
-        "H3",
-        "H2",
-        "H1"
-      ]
+      "substitutesFor": ["J", "Q", "K", "A", "H4", "H3", "H2", "H1"]
     },
     {
       "id": "SC",
@@ -189,203 +181,83 @@
     "lines": [
       {
         "id": "L1",
-        "positions": [
-          1,
-          1,
-          1,
-          1,
-          1
-        ]
+        "positions": [1, 1, 1, 1, 1]
       },
       {
         "id": "L2",
-        "positions": [
-          0,
-          0,
-          0,
-          0,
-          0
-        ]
+        "positions": [0, 0, 0, 0, 0]
       },
       {
         "id": "L3",
-        "positions": [
-          2,
-          2,
-          2,
-          2,
-          2
-        ]
+        "positions": [2, 2, 2, 2, 2]
       },
       {
         "id": "L4",
-        "positions": [
-          0,
-          1,
-          2,
-          1,
-          0
-        ]
+        "positions": [0, 1, 2, 1, 0]
       },
       {
         "id": "L5",
-        "positions": [
-          2,
-          1,
-          0,
-          1,
-          2
-        ]
+        "positions": [2, 1, 0, 1, 2]
       },
       {
         "id": "L6",
-        "positions": [
-          0,
-          0,
-          1,
-          0,
-          0
-        ]
+        "positions": [0, 0, 1, 0, 0]
       },
       {
         "id": "L7",
-        "positions": [
-          2,
-          2,
-          1,
-          2,
-          2
-        ]
+        "positions": [2, 2, 1, 2, 2]
       },
       {
         "id": "L8",
-        "positions": [
-          1,
-          0,
-          0,
-          0,
-          1
-        ]
+        "positions": [1, 0, 0, 0, 1]
       },
       {
         "id": "L9",
-        "positions": [
-          1,
-          2,
-          2,
-          2,
-          1
-        ]
+        "positions": [1, 2, 2, 2, 1]
       },
       {
         "id": "L10",
-        "positions": [
-          1,
-          0,
-          1,
-          0,
-          1
-        ]
+        "positions": [1, 0, 1, 0, 1]
       },
       {
         "id": "L11",
-        "positions": [
-          1,
-          2,
-          1,
-          2,
-          1
-        ]
+        "positions": [1, 2, 1, 2, 1]
       },
       {
         "id": "L12",
-        "positions": [
-          0,
-          1,
-          1,
-          1,
-          0
-        ]
+        "positions": [0, 1, 1, 1, 0]
       },
       {
         "id": "L13",
-        "positions": [
-          2,
-          1,
-          1,
-          1,
-          2
-        ]
+        "positions": [2, 1, 1, 1, 2]
       },
       {
         "id": "L14",
-        "positions": [
-          0,
-          1,
-          0,
-          1,
-          0
-        ]
+        "positions": [0, 1, 0, 1, 0]
       },
       {
         "id": "L15",
-        "positions": [
-          2,
-          1,
-          2,
-          1,
-          2
-        ]
+        "positions": [2, 1, 2, 1, 2]
       },
       {
         "id": "L16",
-        "positions": [
-          1,
-          1,
-          0,
-          1,
-          1
-        ]
+        "positions": [1, 1, 0, 1, 1]
       },
       {
         "id": "L17",
-        "positions": [
-          1,
-          1,
-          2,
-          1,
-          1
-        ]
+        "positions": [1, 1, 2, 1, 1]
       },
       {
         "id": "L18",
-        "positions": [
-          0,
-          2,
-          0,
-          2,
-          0
-        ]
+        "positions": [0, 2, 0, 2, 0]
       },
       {
         "id": "L19",
-        "positions": [
-          2,
-          0,
-          2,
-          0,
-          2
-        ]
+        "positions": [2, 0, 2, 0, 2]
       },
       {
         "id": "L20",
-        "positions": [
-          0,
-          2,
-          2,
-          2,
-          0
-        ]
+        "positions": [0, 2, 2, 2, 0]
       }
     ]
   },
@@ -5533,6 +5405,24 @@
         "kind": "frame",
         "width": 1024,
         "height": 576
+      },
+      {
+        "id": "ui-panel",
+        "kind": "ui",
+        "width": 1280,
+        "height": 132
+      },
+      {
+        "id": "ui-logo",
+        "kind": "ui",
+        "width": 512,
+        "height": 96
+      },
+      {
+        "id": "ui-button-spin",
+        "kind": "ui",
+        "width": 160,
+        "height": 160
       }
     ]
   },
@@ -5569,9 +5459,7 @@
     }
   ],
   "presentation": {
-    "directors": [
-      "default"
-    ]
+    "directors": ["default"]
   },
   "markets": [
     {
@@ -5598,7 +5486,7 @@
       "rtpConfig": "standard-9650",
       "presentation": {
         "director": "default",
-        "maxWinCapDisplay": 5000
+        "maxWinCapDisplay": 350
       },
       "compliance": {
         "simSpins": "1e7",

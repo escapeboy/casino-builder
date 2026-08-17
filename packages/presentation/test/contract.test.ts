@@ -6,7 +6,7 @@ import {
   seedFromString,
   type RoundScenario,
 } from '@slotforge/engine-core';
-import { parseGameSpec, type GameSpec } from '@slotforge/spec';
+import { asReelSlot, parseGameSpec, type ReelSlotSpec } from '@slotforge/spec';
 import specJson from '../../../examples/classic-5x3.json';
 import { DefaultDirector, directorContextFromSpec, withPresentation } from '../src/director';
 import type { PresentationEvent } from '../src/events';
@@ -16,7 +16,7 @@ import { formatViolations, verifyEventLog } from '../src/contract';
 // The director and the player are pure — they are tested here in Node.
 // The browser gate (S5) proves the *rendered* shell emits the same log.
 
-const SPEC: GameSpec = parseGameSpec(specJson);
+const SPEC: ReelSlotSpec = asReelSlot(parseGameSpec(specJson));
 const CONFIG = 'standard-9650';
 const GAME = compileGame(SPEC, CONFIG);
 const CONTEXT = directorContextFromSpec(SPEC, CONFIG);
@@ -78,7 +78,9 @@ describe('DefaultDirector', () => {
   });
 
   it('presents every win the scenario contains, with the scenario amount', () => {
-    const scenario = findScenario((s) => s.steps.some((st) => isSpinStep(st) && st.wins.length >= 2));
+    const scenario = findScenario((s) =>
+      s.steps.some((st) => isSpinStep(st) && st.wins.length >= 2),
+    );
     for (const step of scenario.steps) {
       if (!isSpinStep(step)) continue;
       const scripted = scenario.presentation?.steps[step.index]?.wins ?? [];
@@ -118,7 +120,9 @@ describe('the presentation contract (constitution #5)', () => {
 
   it('matches on rounds with features, retriggers and caps', async () => {
     const withFeature = findScenario((s) => s.steps.some((st) => st.kind === 'feature-enter'));
-    const withRetrigger = findScenario((s) => s.steps.some((st) => st.kind === 'feature-retrigger'));
+    const withRetrigger = findScenario((s) =>
+      s.steps.some((st) => st.kind === 'feature-retrigger'),
+    );
     for (const scenario of [withFeature, withRetrigger]) {
       assertLogMatchesScenario(await play(scenario), scenario);
     }
@@ -137,7 +141,9 @@ describe('the presentation contract (constitution #5)', () => {
   });
 
   it('refuses a script whose win amounts disagree with the scenario', async () => {
-    const scenario = findScenario((s) => s.steps.some((st) => isSpinStep(st) && st.wins.length > 0));
+    const scenario = findScenario((s) =>
+      s.steps.some((st) => isSpinStep(st) && st.wins.length > 0),
+    );
     const stepIndex = scenario.steps.findIndex((st) => isSpinStep(st) && st.wins.length > 0);
     const script = structuredClone(scenario.presentation!) as unknown as {
       steps: { wins?: { amount: number }[] }[];
